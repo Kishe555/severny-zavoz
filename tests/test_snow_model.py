@@ -44,6 +44,17 @@ class SnowArtifactTests(unittest.TestCase):
             self.assertTrue(part[f'base_q10'].le(part[f'base_q50']).all())
             self.assertTrue(part[f'snow_q50'].le(part[f'snow_q90']).all())
 
+    def test_ground_data_is_available_for_every_supported_gauge_and_pilot(self):
+        manifest=json.loads((ROOT/'data/snow_depth/manifest.json').read_text())
+        expected={f'gauge_{c}.csv' for c in all_gauges()}|{'yakutsk_crossing.csv'}
+        self.assertEqual(set(manifest['files']),expected)
+        self.assertEqual(manifest['stored_units'],'cm')
+        for c in STATIONS:
+            path=ROOT/f'data/weather/gauges/gauge_{c}.csv'
+            w=pd.read_csv(path)
+            self.assertFalse(w.temperature_2m_mean.isna().any())
+            self.assertFalse(w.date.duplicated().any())
+            self.assertGreaterEqual(w.date.max(),'2018-05-20')
 
     def test_historical_snow_uses_past_model_and_leaves_absent_closing_unavailable(self):
         ordinary=FC.forecast('gauge_1018',2018,72,'open')

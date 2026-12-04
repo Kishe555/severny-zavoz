@@ -237,5 +237,20 @@ class AvailabilityAndRetentionTests(unittest.TestCase):
             self.assertEqual(snow.features("gauge_3219", 2027, issue)["snow_on_ice_observed"], 0)
 
 
+class SavedOfficialDataTests(unittest.TestCase):
+    def test_snapshot_preserves_all_regions_and_has_verifiable_originals(self):
+        snapshot = H.load_snapshot()
+        self.assertEqual(snapshot.get("schema_version"), 1)
+        rows = H.coverage(snapshot=snapshot)
+        self.assertEqual({r["region"] for r in rows}, set(REGIONS))
+        self.assertTrue(all(r["observations"] or r["bulletins"] for r in rows), rows)
+        for digest in {r["raw_sha256"] for r in snapshot.get("observations", [])+snapshot.get("bulletins", [])}:
+            raw = gzip.decompress((H.DIRECTORY/"raw"/f"{digest}.gz").read_bytes())
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        known = set(H.registry())
+        self.assertTrue(all(r["point_id"] in known for r in snapshot["observations"]))
+
+
+
 if __name__ == "__main__":
     unittest.main()
