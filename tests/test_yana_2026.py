@@ -34,9 +34,21 @@ class Yana2026Tests(unittest.TestCase):
         ids = {s['id'] for s in self.s['sources']}
         for row in self.s['calendar']:
             self.assertTrue(row['source'].strip())
-            self.assertTrue('СИНТЕТИЧЕСКОЕ' in row['source'] or any(i in row['source'] for i in ids), row['source'])
+            ok = ('СИНТЕТИЧЕСКОЕ' in row['source'] or row['source'].startswith('Модель навигации')
+                  or any(i in row['source'] for i in ids))
+            self.assertTrue(ok, row['source'])
         for item in self.s['orders']+self.s['inventory']:
             self.assertIn('СИНТЕТИЧЕСКОЕ', item['basis'])
+
+    def test_rift_depths_come_from_forecast_and_state_assumption(self):
+        rows = [r for r in self.s['calendar'] if r['route_id'] == 'yana_river' and r['published_on'] == '2026-09-20']
+        self.assertEqual(len(rows), 21)
+        for r in rows:
+            self.assertIn('ДОПУЩЕНИЕ', r['source'])
+            self.assertIn('GloFAS', r['source'])
+        depths = [r['depth_m'] for r in rows]
+        self.assertGreater(depths[0], 3.1)   # 21.09 большие суда ещё идут в полную загрузку
+        self.assertLess(depths[7], 3.1)      # к 28.09 прогноз уводит перекат ниже осадки 2,9 + 0,2 м
 
     def test_real_fleet_draft_and_air_tariff(self):
         routes = {r['id']: r for r in self.s['routes']}
@@ -60,14 +72,29 @@ class Yana2026Tests(unittest.TestCase):
         self.assertNotIn('Закрытие', reason(self.s))
         later = deepcopy(self.s); later['as_of'] = '2026-09-22'
         self.assertIn('Закрытие', reason(later))
-        # LORP (05.10): шуга у Нижнеянска закрывает Яну; на 20.09 это ещё неизвестно.
-        self.assertGreater(cap(self.s, 'yana_lighter', '2026-10-06'), 0)
+        # LORP (05.10): шуга у Нижнеянска закрывает Яну; на 20.09 это ещё не опубликовано.
+        def lorp(scenario):
+            _, audit = capacities(scenario)
+            return [r for r in audit if r['route_id'] == 'yana_lighter' and 'LORP' in r['source']]
+        self.assertEqual(lorp(self.s), [])
         frozen = deepcopy(self.s); frozen['as_of'] = '2026-10-05'; frozen['horizon_days'] = 10
+        self.assertTrue(lorp(frozen))
         self.assertEqual(cap(frozen, 'yana_lighter', '2026-10-06'), 0)
 
+    def test_newer_forecast_replaces_older_one(self):
+        def depth(scenario, when):
+            as_of = scenario['as_of']
+            rows = [r for r in scenario['calendar'] if r['route_id'] == 'yana_river' and r['date'] == when
+                    and r['published_on'] <= as_of]
+            return max(rows, key=lambda r: r['published_on'])
+        later = deepcopy(self.s); later['as_of'] = '2026-09-25'
+        self.assertEqual(depth(self.s, '2026-09-30')['published_on'], '2026-09-20')
+        self.assertEqual(depth(later, '2026-09-30')['published_on'], '2026-09-25')
+
     def test_shallow_water_cuts_big_ships_but_not_lighters(self):
-        self.assertEqual(cap(self.s, 'yana_river', '2026-09-28'), 0)
-        self.assertGreater(cap(self.s, 'yana_lighter', '2026-09-28'), 0)
+        # 26.09: плечо 2 суток, прогноз глубины ниже 3,1 м — большие суда идут с недогрузом.
+        self.assertLess(cap(self.s, 'yana_river', '2026-09-26'), 0.5*1200)
+        self.assertEqual(cap(self.s, 'yana_lighter', '2026-09-26'), 400)
 
     def test_correction_delivers_more_critical_cargo_and_keeps_balance(self):
         base, prop = self.result['baseline'], self.result['proposal']

@@ -18,6 +18,7 @@
 | --- | --- |
 | `okno/northern_supply.py` | Оптимизация оставшегося плана на сети «плечо × день»: заявки, запасы и потребление в посёлках, факт исполнения, общие мощности, осадка от загрузки и запас под килем, резервные плечи (авиация, зимник). Цели строго по порядку: дефицит и недопоставка грузов 1-й категории → то же для 2-й → стоимость. Сравнение «исходный план» / «корректировка» с причинами рекомендаций |
 | `okno/northern_conditions.py` | Подключение прогноза уровня (`low_water`), спутника и погоды на площадках |
+| `okno/navigation_forecast.py` | Прогнозы для Яны и Индигирки: расход на 1–21 сут → глубина перекатов (явное допущение), дата начала ледовых явлений и ледостава. Метод и качество — [docs/NAVIGATION_FORECAST.md](docs/NAVIGATION_FORECAST.md), метрики — `reports/navigation_forecast/metrics.md` |
 | `okno/northern_supply_io.py` | Импорт/экспорт CSV, отчёт о решении, сохранение варианта для согласования |
 | `data/northern_supply/` | Сценарии: демо Лены (15.08.2023) и [Яна и Индигирка, навигация 2026](data/northern_supply/YANA_2026.md) (собирается `scripts/build_yana_2026.py`); шаблоны CSV: заявки, запасы, исполнение, календарь ограничений |
 | `app/northern_dashboard.py` | Экран логиста (Streamlit) |
@@ -43,7 +44,7 @@
 ## Что предстоит сделать
 
 1. ~~Сценарий М3 для Яны/Индигирки 2026~~ — готов, см. `data/northern_supply/YANA_2026.md`.
-2. Прогноз уровня (`low_water`) для постов Яны и Индигирки; оценка качества.
+2. ~~Прогнозы мелководья и ледостава для Яны и Индигирки~~ — готовы и встроены в календарь сценария, см. `docs/NAVIGATION_FORECAST.md`. Для пилота нужны реальные глубины перекатов и уровни постов.
 3. Ретро-проверка на навигации 2026: «как было» и «как было бы».
 4. Описание обмена с ФГИС (JSON-схемы), пилот и эффект в двух сценариях.
 
@@ -54,6 +55,7 @@ python3 -m venv .venv
 .venv/bin/pip install pandas numpy scipy catboost scikit-learn requests beautifulsoup4 pytest \
     streamlit plotly fastapi uvicorn
 .venv/bin/python -m pytest -q tests                     # тесты
+.venv/bin/python scripts/evaluate_navigation_forecast.py # качество прогнозов Яны и Индигирки
 .venv/bin/streamlit run app/northern_dashboard.py       # экран логиста (М3)
 .venv/bin/python map_server.py                          # карта связей, http://localhost:3000
 ```

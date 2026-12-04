@@ -5,9 +5,12 @@
 хранения и перевалки, координаты пунктов, плановый конец баровой навигации.
 
 Синтетика (помечена в каждой строке): объёмы и сроки заявок, запасы и
-потребление получателей, выделенные мощности флота, речные тарифы, глубины
-по дням. Глубины — количественная версия опубликованных качественных сигналов
-(«снижение воды на ближайшую неделю»), а не замеры.
+потребление получателей, выделенные мощности флота, речные тарифы, глубина бара.
+
+Перекаты Яны и Индигирки — прогноз okno/navigation_forecast.py, выпускаемый
+каждые 5 суток: глубина по нижней границе прогноза расхода GloFAS (пересчёт
+расхода в глубину — явное допущение), закрытие — с медианной даты начала
+ледовых явлений. Опубликованные факты (S09, LORP) добавляются отдельными версиями.
 
 Календарь хранится версиями по дате публикации: модель на дату решения видит
 только версии, опубликованные не позже этой даты.
@@ -17,8 +20,13 @@
 from datetime import date, timedelta
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from okno import navigation_forecast as NF  # noqa: E402
+
 OUT = ROOT / 'data/northern_supply/yana_2026.json'
 SYN = 'СИНТЕТИЧЕСКОЕ допущение'
 
@@ -147,19 +155,15 @@ EXECUTION = [dict(id='EXEC-COAL-1', order_id='YANA-COAL', route_id='sea_yana', q
 
 START, END = date(2026, 9, 10), date(2026, 10, 15)
 BAR = ('sea_yana', 'sea_indigirka')
-RIFTS = {'yana_river': 0.0, 'yana_lighter': 0.0, 'indigirka_river': -0.1, 'indigirka_lighter': -0.1}
+RIFTS = {'yana_river': 'Яна', 'yana_lighter': 'Яна', 'indigirka_river': 'Индигирка', 'indigirka_lighter': 'Индигирка'}
+# Даты выпуска прогноза перекатов и ледовых явлений (каждые 5 суток с начала периода).
+ISSUES = [date(2026, 9, 10)+timedelta(days=5*i) for i in range(6)]
 
 
 def days(a=START, b=END):
     d = a
     while d <= b:
         yield d; d += timedelta(days=1)
-
-
-def falling(d, start_day, start_m, step_m, floor_m):
-    """Линейное снижение глубины от start_day, не ниже floor_m (синтетика)."""
-    k = max(0, (d-start_day).days)
-    return round(max(floor_m, start_m-step_m*k), 2)
 
 
 def row(rid, d, published, depth, closed, source, cap=None):
@@ -169,44 +173,59 @@ def row(rid, d, published, depth, closed, source, cap=None):
                 source=source)
 
 
+def rift_rows(issue):
+    """Перекаты по прогнозу, выпущенному в день issue: глубина по нижней границе (10 %)
+    прогноза расхода, закрытие — с медианной даты начала ледовых явлений."""
+    rows = []
+    for river in ('Яна', 'Индигирка'):
+        depth = NF.depth_forecast(river, issue)
+        ice = NF.navigation_end(river, issue)
+        close = issue+timedelta(days=1) if ice['reached'] else ice['q50']
+        rating = NF.ratings()[river]
+        source = (f'Модель навигации, выпуск {issue:%d.%m}: глубина переката по 10 % прогноза расхода GloFAS '
+                  f'(ячейка {NF.POINTS[rating.point]["name"]}); {rating.basis}. '
+                  f'Начало ледовых явлений: 10/50/90 % — {ice["q10"]:%d.%m}/{ice["q50"]:%d.%m}/{ice["q90"]:%d.%m}, '
+                  f'закрытие с медианы; {NF.ICE_BASIS.format(gauge=ice["gauge"], point=NF.POINTS[ice["point"]]["name"])}')
+        if issue == date(2026, 9, 20):
+            source += '; качественно совпадает с S08 (прогноз снижения воды)'
+        if issue == date(2026, 9, 25):
+            source += '; в этот день введены ограничения по осадке (S03)'
+        for f in depth.itertuples():
+            if f.date > END:
+                break
+            for rid, r in RIFTS.items():
+                if r == river:
+                    rows.append(row(rid, f.date, issue.isoformat(), round(float(f.depth_low), 2), f.date >= close, source))
+    return rows
+
+
 def calendar():
     rows = []
     # V0, 10.09: исходный навигационный план. Плановый конец баровой навигации 30.09 — S03/S09.
-    v0 = f'{SYN}: исходный план навигации; конец баровой навигации 30.09 — S03, S09'
+    # Бар зависит от моря и нагона; прогноза для него нет — плановая глубина и опубликованные даты.
+    v0 = f'{SYN}: плановая глубина бара; конец баровой навигации 30.09 — S03, S09'
     for d in days():
         for rid in BAR:
             rows.append(row(rid, d, '2026-09-10', 3.2, d > date(2026, 9, 30), v0))
-        for rid, shift in RIFTS.items():
-            rows.append(row(rid, d, '2026-09-10', round(3.0+shift, 2), d > date(2026, 10, 10), v0))
-        rows.append(row('lena_down', d, '2026-09-10', 4.0, False, v0))
+        rows.append(row('lena_down', d, '2026-09-10', 4.0, False, f'{SYN}: глубина Лены вне рассмотрения'))
         for rid in ('air_kuyga', 'air_white', 'air_chokurdakh'):
             rows.append(row(rid, d, '2026-09-10', None, False, f'{SYN}: ёмкость рейсов'))
-    # V1, 20.09: S08 — прогноз снижения воды на неделю; глубины — синтетическая количественная версия.
-    v1 = f'{SYN}: глубины по прогнозу снижения воды S08 (20.09)'
-    for d in days(date(2026, 9, 21)):
-        for rid in BAR:
-            rows.append(row(rid, d, '2026-09-20', falling(d, date(2026, 9, 21), 3.1, 0.1, 2.4), d > date(2026, 9, 30), v1))
-        for rid, shift in RIFTS.items():
-            depth = falling(d, date(2026, 9, 21), 2.9+shift, 0.08, 2.1+shift)
-            rows.append(row(rid, d, '2026-09-20', depth, d > date(2026, 10, 10), v1))
-    # V2, 22.09: S09 — опубликован календарь закрытия: бар закрывается с 30.09.
-    v2 = f'S09: закрытие баровых участков с 30.09; глубины — {SYN}'
+    # Перекаты Яны и Индигирки: версии прогноза 10.09, 15.09, ..., 05.10 (okno/navigation_forecast.py).
+    for issue in ISSUES:
+        rows += rift_rows(issue)
+    # S09, 22.09: опубликован календарь закрытия: бар закрывается с 30.09.
+    v2 = f'S09: закрытие баровых участков с 30.09; глубина — {SYN}'
     for d in days(date(2026, 9, 23)):
         for rid in BAR:
-            rows.append(row(rid, d, '2026-09-22', falling(d, date(2026, 9, 21), 3.1, 0.1, 2.4), d >= date(2026, 9, 30), v2))
-    # V3, 25.09: S03 — введены ограничения по осадке; глубины ниже прогноза.
-    v3 = f'S03: ограничения по осадке с 25.09; глубины — {SYN}'
-    for d in days(date(2026, 9, 26)):
-        for rid in BAR:
-            rows.append(row(rid, d, '2026-09-25', falling(d, date(2026, 9, 26), 2.5, 0.05, 2.3), d >= date(2026, 9, 30), v3))
-        for rid, shift in RIFTS.items():
-            rows.append(row(rid, d, '2026-09-25', falling(d, date(2026, 9, 26), 2.3+shift, 0.05, 1.9+shift),
-                            d > date(2026, 10, 10), v3))
-    # V4, 05.10: LORP — ранний ледостав и шуга у Нижнеянска с 05.10: Яна закрыта.
+            rows.append(row(rid, d, '2026-09-22', 3.2, d >= date(2026, 9, 30), v2))
+    # LORP, 05.10: ранний ледостав и шуга у Нижнеянска с 05.10: Яна закрыта (факт).
     v4 = 'LORP: ранний ледостав и шуга 8 баллов у Нижнеянска с 05.10'
+    published = {(r['route_id'], r['date'], r['published_on']) for r in rows}
     for d in days(date(2026, 10, 6)):
         for rid in ('yana_river', 'yana_lighter'):
-            rows.append(row(rid, d, '2026-10-05', 1.9, True, v4))
+            if (rid, d.isoformat(), '2026-10-05') in published:  # заменяем строку модели того же дня
+                rows = [r for r in rows if (r['route_id'], r['date'], r['published_on']) != (rid, d.isoformat(), '2026-10-05')]
+            rows.append(row(rid, d, '2026-10-05', None, True, v4))
     return rows
 
 
