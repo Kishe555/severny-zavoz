@@ -2,6 +2,7 @@
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
+import html
 import json
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from app.lena_case_map import html as map_html
 
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
 COLORS=['#24659b','#219b8a','#9bbd52','#d89e53','#9268b4']
-CARGO_LABELS={'food':'Продовольствие','diesel':'Дизельное топливо','medicine':'Медицинские грузы'}
+CARGO_LABELS={'food':'Продовольствие','diesel':'Дизельное топливо','medicine':'Медицинские грузы','coal':'Уголь','build':'Стройматериалы'}
 NAMES={'order_id':'Заявка','cargo':'Груз','origin':'Откуда','destination':'Куда','quantity_t':'Объём, т',
        'departure':'Отправка','arrival':'Прибытие','route_id':'Плечо','mode':'Транспорт','cost_rub':'Расходы, ₽',
        'already_delivered_t':'Уже доставлено, т','delivered_t':'Всего доставлено, т','on_time_t':'В срок, т',
@@ -59,14 +60,26 @@ def table(rows,nodes=None,routes=None):
     return frame.rename(columns=NAMES)
 
 
+BUNDLED={'Лена: Жатай и Сангар (демо 2023)':ROOT/'data/northern_supply/lena_demo.json',
+         'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+
+
+def _reset_dates():
+    # A new scenario brings its own decision date and horizon; setting the widget
+    # values (not only deleting keys) also updates the browser-side widgets.
+    chosen=load_scenario(BUNDLED[st.session_state['case_bundled']])
+    st.session_state['case_as_of']=pd.Timestamp(chosen['as_of']).date()
+    st.session_state['case_horizon']=int(chosen['horizon_days'])
+
+
 def render():
-    st.set_page_config(page_title='Северный завоз · Лена',page_icon='🌊',layout='wide')
+    st.set_page_config(page_title='Северный завоз · корректировка плана',page_icon='🌊',layout='wide')
     st.markdown('''<style>.block-container{padding-top:2rem}h1{font-size:2rem}div[data-testid="stMetric"]{background:#f1f7fa;border:1px solid #e1eaf0;border-radius:10px;padding:14px}div[data-testid="stMetricLabel"]{font-size:14px}.case-eyebrow{letter-spacing:2px;color:#427b8c;font-size:13px;font-weight:600}</style>''',unsafe_allow_html=True)
     with st.sidebar:
-        st.subheader('Северный завоз · Лена')
-        st.caption('Нижний Бестях · Якутск · Жатай · Сангар')
+        st.subheader('Северный завоз')
         seed=st.session_state.get('case_upload_seed',0)
-        use_demo=st.checkbox('Демонстрационный сценарий',True,key='case_use_demo')
+        use_demo=st.checkbox('Готовый сценарий',True,key='case_use_demo')
+        bundled=st.selectbox('Сценарий',list(BUNDLED),key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
         file=None
         if not use_demo:file=st.file_uploader('Сценарий JSON',type=['json'],key=f'case_scenario_{seed}')
         try:
@@ -75,10 +88,13 @@ def render():
             if file is not None:
                 if file.size>2_000_000:raise ValueError('JSON ограничен 2 МБ')
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
-            else:scenario=load_scenario()
+            else:scenario=load_scenario(BUNDLED[bundled])
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Сценарий: {exc}');st.stop()
-        scenario['as_of']=str(st.date_input('Дата решения',pd.Timestamp(scenario['as_of']).date(),key='case_as_of'))
-        scenario['horizon_days']=st.slider('Горизонт, суток',1,21,int(scenario['horizon_days']),key='case_horizon')
+        st.caption(' · '.join(n['name'] for n in scenario['nodes']))
+        st.session_state.setdefault('case_as_of',pd.Timestamp(scenario['as_of']).date())
+        st.session_state.setdefault('case_horizon',int(scenario['horizon_days']))
+        scenario['as_of']=str(st.date_input('Дата решения',key='case_as_of'))
+        scenario['horizon_days']=st.slider('Горизонт, суток',1,21,key='case_horizon')
         uploads={}
         with st.expander('План и факт: импорт CSV'):
             st.caption('Заменяет выбранную таблицу сценария. Кодировка UTF-8; порядок столбцов — по шаблону.')
@@ -97,12 +113,12 @@ def render():
         gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
         st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
         st.caption('Потенциальный заказчик — АО «Росатом Арктика». Партнёрство и финансирование не подтверждены.')
-    st.markdown('<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · ПИЛОТ НА ЛЕНЕ</div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'М1 использует реальный архив Лены. Это не план Росатома и не доказанная экономия.')
+                   'Реальные источники — на вкладке «Отчёт». Это не план Росатома и не доказанная экономия.')
     else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
