@@ -43,6 +43,18 @@ class NetworkTests(unittest.TestCase):
     def test_reference_network_cannot_claim_optimization_readiness(self):
         self.assert_invalid(lambda n: n["routes"][0].update(ready_for_optimization=True))
 
+    def test_lena_tributaries_are_connected_to_the_input_hub(self):
+        network = load_network()
+        reached = {"ust_kut"}
+        for _ in network["points"]:
+            reached.update(r["destination"] for r in network["routes"]
+                           if r["origin"] in reached and "lena" in r.get("basins", []))
+        self.assertTrue({"nyurba", "vilyuysk", "khandyga", "sangar", "tiksi"} <= reached)
+        self.assertTrue(all(p.get("coordinate_source") for p in network["points"]))
+
+    def test_unknown_basin_is_rejected(self):
+        self.assert_invalid(lambda n: n["routes"][0].update(basins=["missing"]))
+
 
 if __name__ == "__main__":
     unittest.main()

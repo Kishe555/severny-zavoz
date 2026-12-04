@@ -12,6 +12,23 @@ LOCATIONS={'nizhny_bestyakh':(61.9655,129.9223),'yakutsk':(62.0311,129.7229),
            'zhatay':(62.159,129.827),'sangar':(63.9241,127.4674)}
 
 
+def weather_envelope(point_id, as_of=None):
+    """Share map forecasts with M3; normal timestamp/coordinate checks still apply."""
+    from .map_weather import point_path
+    candidates=[read_json(RUNTIME/f'weather_{point_id}.json'),
+                read_json(point_path(RUNTIME/'map_weather',{'id':point_id}))]
+    now=datetime.now(timezone.utc)
+    cutoff=min(now,datetime.combine(date.fromisoformat(str(as_of)[:10]),datetime.max.time(),tzinfo=timezone.utc)) if as_of else now
+    valid=[]
+    for candidate in candidates:
+        try:
+            fetched=datetime.fromisoformat(candidate['fetched_at'].replace('Z','+00:00'))
+            handling_wind.parse(candidate,cutoff)
+            if fetched.tzinfo is not None:valid.append((fetched,candidate))
+        except (KeyError,ValueError,TypeError,AttributeError):pass
+    return max(valid,key=lambda item:item[0])[1] if valid else {}
+
+
 def model_forecast(issue):
     # Lazy import lets the planner and CSV validation work without ML startup.
     from .low_water import forecast

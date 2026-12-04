@@ -1,12 +1,14 @@
-"""Read-only map API. Forecasting and optimization can be added as Python services."""
+"""Reference transport map and regularly refreshed point weather forecasts."""
 
 import json
 import os
 from pathlib import Path
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from okno.map_weather import WeatherService
 
 ROOT = Path(__file__).resolve().parent
 NETWORK_PATH = ROOT / "data/routes/yakutia.json"
@@ -16,6 +18,7 @@ def load_network(path: Path = NETWORK_PATH) -> dict:
     network = json.loads(path.read_text(encoding="utf-8"))
     points = {p["id"]: p for p in network["points"]}
     sources = {s["id"] for s in network["sources"]}
+    basins = {b["id"] for b in network.get("basins", [])}
     if len(points) != len(network["points"]):
         raise ValueError("Duplicate point IDs")
     routes = network["routes"]
@@ -33,6 +36,8 @@ def load_network(path: Path = NETWORK_PATH) -> dict:
             raise ValueError("Unknown endpoint")
         if not route["source_ids"] or not set(route["source_ids"]) <= sources:
             raise ValueError("Unknown source")
+        if basins and (not route.get("basins") or not set(route["basins"]) <= basins):
+            raise ValueError("Unknown river basin")
         if route["ready_for_optimization"] or route["geometry_kind"] != "schematic_connection":
             raise ValueError("This dataset contains schematic reference connections only")
     return network
@@ -53,27 +58,52 @@ def as_geojson(network: dict) -> dict:
     return {"type": "FeatureCollection", "features": features}
 
 
-app = FastAPI(title="Северный завоз · Карта Якутии", version="0.1.0")
+def create_app(weather=None):
+    weather = weather or WeatherService(load_network,
+        interval_seconds=float(os.environ.get("MAP_WEATHER_REFRESH_MINUTES", "120")) * 60,
+        directory=os.environ.get("MAP_WEATHER_DIRECTORY", str(ROOT / "data/northern_supply/runtime/map_weather")))
+
+    @asynccontextmanager
+    async def lifespan(app):
+        if os.environ.get("OKNO_MAP_WEATHER_AUTO_REFRESH", "1") == "1":
+            weather.start()
+        try:
+            yield
+        finally:
+            weather.stop()
+
+    app = FastAPI(title="Северный завоз · Карта бассейнов", version="0.2.0", lifespan=lifespan)
+    app.state.weather = weather
+
+    @app.get("/api/health")
+    def health():
+        network = load_network()
+        return {"status": "ok", "points": len(network["points"]), "connections": len(network["routes"]),
+                "weather_auto_refresh": weather.auto_refresh}
+
+    @app.get("/api/network")
+    def get_network():
+        return load_network()
+
+    @app.get("/api/network.geojson")
+    def get_geojson():
+        return JSONResponse(as_geojson(load_network()), media_type="application/geo+json",
+                            headers={"Content-Disposition": 'attachment; filename="yakutia-reference-network.geojson"'})
+
+    @app.get("/api/weather")
+    def get_weather():
+        return JSONResponse(weather.snapshot(), headers={"Cache-Control": "no-store"})
+
+    @app.post("/api/weather/refresh", status_code=202)
+    def refresh_weather():
+        return {"started": weather.request_refresh(force=True),
+                "notice": "Повторная загрузка одной точки ограничена интервалом 5 минут."}
+
+    app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
+    return app
 
 
-@app.get("/api/health")
-def health():
-    network = load_network()
-    return {"status": "ok", "points": len(network["points"]), "connections": len(network["routes"])}
-
-
-@app.get("/api/network")
-def get_network():
-    return load_network()
-
-
-@app.get("/api/network.geojson")
-def get_geojson():
-    return JSONResponse(as_geojson(load_network()), media_type="application/geo+json",
-                        headers={"Content-Disposition": 'attachment; filename="yakutia-reference-network.geojson"'})
-
-
-app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
+app = create_app()
 
 if __name__ == "__main__":
     import argparse
