@@ -1,0 +1,16 @@
+{
+  "base_commit": "4f8033c02a01b6eb5f12835c8616967e8c3784de",
+  "tests": 53,
+  "tests_passed": true,
+  "browser_checked": true,
+  "scenario_count": 7,
+  "dependencies": {
+    "streamlit": "1.68.0",
+    "catboost": "1.2.10",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "plotly": "7.2.0"
+  },
+  "note": "Synthetic logistics; real archived Lena model. No real-world savings established."
+}

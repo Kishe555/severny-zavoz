@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+.streamlit/secrets.toml
+.claude/
+data/handling_wind/
+data/flood/refresh/locks/
+# Модель корректировки: локальные решения и оперативные загрузки
+data/northern_supply/decisions/
+data/northern_supply/runtime/

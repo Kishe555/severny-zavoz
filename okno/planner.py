@@ -135,7 +135,7 @@ def compare_ml_weekly_plans(forecast, issue_day, p: Params, *, end_day=300,avail
     """Plan the remaining order using only the forecast issued by decision day.
 
     Ordinary ML spreads the order over its median closing window. Economic ML
-    retains the existing M3 cost-sorting optimiser. Both use the same sampled
+    retains the M3 cost-sorting optimiser. Both use the same sampled
     closure scenarios, capacity, transit time and common cost ledger. This is
     a current plan; later weekly decisions will need a fresh forecast.
     """

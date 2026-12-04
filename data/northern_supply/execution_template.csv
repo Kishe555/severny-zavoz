@@ -1,0 +1,2 @@
+﻿id,order_id,route_id,quantity_t,departed_on,expected_arrival_on,arrived_on,reported_on,cost_rub
+EXEC-01,MED-01,crossing,2,2023-08-15,2023-08-16,,2023-08-15,7500

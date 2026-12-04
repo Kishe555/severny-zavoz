@@ -1,0 +1,4 @@
+﻿id,cargo,cargo_name,quantity_t,origin,destination,release_on,due_on,priority,planned_departure,planned_route,emergency_routes,change_rub_t
+FOOD-01,food,Продовольствие,30,nizhny_bestyakh,sangar,2023-08-14,2023-08-22,1,2023-08-18,lena_to_zhatay|lena_to_sangar,crossing|air_sangar,500
+FUEL-01,diesel,Дизельное топливо,50,nizhny_bestyakh,zhatay,2023-08-14,2023-08-21,1,2023-08-17,lena_to_zhatay,crossing|road_zhatay,350
+MED-01,medicine,Медицинские грузы,5,nizhny_bestyakh,sangar,2023-08-13,2023-08-22,1,2023-08-18,crossing|air_sangar,,1000

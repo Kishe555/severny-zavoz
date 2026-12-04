@@ -12,6 +12,32 @@ from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 from scipy.sparse import coo_matrix
 
 
+def solve_service_first(solve, objective, upper, terminal):
+    """Shared M3 primitive: minimise unavoidable shortfall before monetary cost.
+
+    ``terminal`` can be an individual backlog or a constrained aggregate slack.
+    The caller owns balance equations. Bounds are copied so rolling runs cannot
+    leak decisions into another comparison. Returns result and unavoidable gap.
+    """
+    upper = np.asarray(upper, dtype=float).copy()
+    upper[terminal] = 0
+    result = solve(objective, upper)
+    shortfall = 0.
+    if not result.success and result.status == 2:
+        upper[terminal] = np.inf
+        service_objective = np.zeros(len(upper))
+        service_objective[terminal] = 1
+        service_result = solve(service_objective, upper)
+        if not service_result.success:
+            raise RuntimeError(f'Economic service optimisation failed: {service_result.message}')
+        shortfall = max(0., float(service_result.x[terminal]))
+        upper[terminal] = shortfall + 1e-7
+        result = solve(objective, upper)
+    if not result.success:
+        raise RuntimeError(f'Economic cost optimisation failed: {result.message}')
+    return result, shortfall
+
+
 @dataclass(frozen=True)
 class EconomicAction:
     dispatch: float
@@ -152,23 +178,7 @@ class EconomicPlanner:
         objective[overflow:overflow+n] = cfg.yak_overflow_cost_per_ton_day-cfg.yak_holding_cost_per_ton_day
         objective[pending:pending+n] = cfg.shortage_penalty_per_ton_day
         terminal = pending+n-1
-        upper[terminal] = 0
-        result = solve(objective, upper)
-        shortfall = 0.
-        if not result.success and result.status == 2:
-            # Do not manufacture savings by choosing to abandon a cheap order.
-            # When delivery is impossible, maximise delivered tonnes first.
-            upper[terminal] = np.inf
-            service_objective = np.zeros(size)
-            service_objective[terminal] = 1
-            service_result = solve(service_objective, upper)
-            if not service_result.success:
-                raise RuntimeError(f'Economic service optimisation failed: {service_result.message}')
-            shortfall = max(0., float(service_result.x[terminal]))
-            upper[terminal] = shortfall+1e-7
-            result = solve(objective, upper)
-        if not result.success:
-            raise RuntimeError(f'Economic cost optimisation failed: {result.message}')
+        result, shortfall = solve_service_first(solve, objective, upper, terminal)
         values = np.maximum(result.x, 0)
         status = 'optimal' if shortfall < 1e-6 else 'optimal_with_unavoidable_shortfall'
         plan = {}

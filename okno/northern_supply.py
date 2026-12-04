@@ -1,0 +1,466 @@
+"""Lena supply case: causal plan/fact, inventory risk and shared-capacity M3.
+
+The LP uses the existing EconomicPlanner service-first primitive. Quantities are
+continuous tonnes, not whole vehicles. Operational data must be supplied by an
+operator; the bundled scenario is entirely synthetic. Gauge levels never become
+channel depths or navigation permissions here.
+"""
+from collections import defaultdict
+from copy import deepcopy
+from datetime import date, timedelta
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
+
+from .economic_planner import solve_service_first
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / 'data/northern_supply/lena_demo.json'
+EPS = 1e-6
+
+
+def engine_fingerprint():
+    paths=[Path(__file__),Path(__file__).with_name('economic_planner.py')]
+    return hashlib.sha256(b''.join(path.read_bytes() for path in paths)).hexdigest()
+
+
+def day(value):
+    return date.fromisoformat(str(value)[:10])
+
+
+def finite(value, name, *, positive=False):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f'{name}: нужно конечное число')
+    if value < 0 or (positive and value <= 0):
+        raise ValueError(f'{name}: значение должно быть {"положительным" if positive else "неотрицательным"}')
+    return float(value)
+
+
+def validate(scenario):
+    s = deepcopy(scenario)
+    if s.get('schema_version') != 1 or not isinstance(s.get('synthetic'), bool):
+        raise ValueError('Нужны schema_version=1 и явный synthetic=true/false')
+    for key in ('base_date', 'as_of'):
+        day(s[key])
+    if day(s['as_of']) < day(s['base_date']):
+        raise ValueError('Решение предшествует начальному состоянию')
+    h = s['horizon_days']
+    if isinstance(h, bool) or not isinstance(h, int) or not 1 <= h <= 21:
+        raise ValueError('Горизонт должен быть целым числом от 1 до 21 суток')
+    if not 1 <= len(s['orders']) <= 20 or not 1 <= len(s['nodes']) <= 20 or not 1 <= len(s['routes']) <= 30:
+        raise ValueError('Размер пилота: 1–20 заявок, 1–20 узлов, 1–30 связей')
+    for name in ('nodes', 'routes', 'orders', 'execution'):
+        values = [r['id'] for r in s.get(name, [])]
+        if len(values) != len(set(values)):
+            raise ValueError(f'{name}: повторные идентификаторы')
+    nodes = {n['id']: n for n in s['nodes']}
+    routes = {r['id']: r for r in s['routes']}
+    orders = {o['id']: o for o in s['orders']}
+    for n in nodes.values():
+        for k in ('storage_capacity_t', 'handling_capacity_t_day', 'holding_rub_t_day', 'idle_rub_t_day'):
+            finite(n[k], k)
+        if not -90 <= float(n['lat']) <= 90 or not -180 <= float(n['lon']) <= 180:
+            raise ValueError('Некорректные координаты узла')
+    for r in routes.values():
+        if r['origin'] not in nodes or r['destination'] not in nodes or r['origin'] == r['destination']:
+            raise ValueError('Неизвестный или совпадающий конец связи')
+        if r['mode'] not in ('river', 'road_ferry', 'road', 'air', 'rail'):
+            raise ValueError('Неизвестный вид транспорта')
+        if type(r['duration_days']) is not int or not 1 <= r['duration_days'] <= 14:
+            raise ValueError('Длительность плеча — целое число 1–14 суток')
+        for k in ('capacity_t_day', 'transport_rub_t', 'transfer_rub_t'):
+            finite(r[k], k)
+        if r['mode'] == 'river':
+            for k in ('empty_draft_m', 'loaded_draft_m', 'under_keel_m'):
+                finite(r[k], k)
+            if r['loaded_draft_m'] <= r['empty_draft_m']:
+                raise ValueError('Осадка в грузу должна быть больше порожней')
+    for o in orders.values():
+        finite(o['quantity_t'], 'Объём', positive=True)
+        finite(o['change_rub_t'], 'Стоимость изменения')
+        if type(o['priority']) is not int or o['priority'] not in (1, 2):
+            raise ValueError('Категория приоритета — 1 или 2')
+        if o['origin'] not in nodes or o['destination'] not in nodes or o['origin'] == o['destination']:
+            raise ValueError('Некорректные пункты заявки')
+        if day(o['release_on']) > day(o['due_on']):
+            raise ValueError('Груз готов позже срока доставки')
+        if day(o['planned_departure']) < day(o['release_on']):
+            raise ValueError('Отправка запланирована до готовности груза')
+        cursor = o['origin']
+        for rid in o['planned_route']:
+            if rid not in routes or routes[rid]['origin'] != cursor:
+                raise ValueError('Исходный маршрут должен быть связной цепочкой')
+            if o['cargo'] not in routes[rid]['allowed_cargo']:
+                raise ValueError('Груз несовместим с исходным видом транспорта')
+            cursor = routes[rid]['destination']
+        if not o['planned_route'] or cursor != o['destination']:
+            raise ValueError('Исходный маршрут не заканчивается у получателя')
+        if not set(o.get('emergency_routes', [])) <= routes.keys():
+            raise ValueError('Неизвестный резервный участок')
+    inv_keys = []
+    for r in s['inventory']:
+        if r['node'] not in nodes or type(r['priority']) is not int or r['priority'] not in (1, 2):
+            raise ValueError('Некорректный получатель или приоритет запасов')
+        for k in ('initial_t', 'daily_consumption_t', 'safety_stock_t'):
+            finite(r[k], k)
+        inv_keys.append((r['node'], r['cargo']))
+    if len(inv_keys) != len(set(inv_keys)):
+        raise ValueError('Повторная строка запасов получателя')
+    if not {(o['destination'], o['cargo']) for o in orders.values()} <= set(inv_keys):
+        raise ValueError('Для каждого получателя и груза нужны запасы и потребление')
+    if len(s['calendar']) > 2000:
+        raise ValueError('Слишком большой календарь')
+    seen = set()
+    for r in s['calendar']:
+        if r['route_id'] not in routes or type(r['confirmed']) is not bool or type(r['closed']) is not bool:
+            raise ValueError('Некорректная строка календаря')
+        key = (r['route_id'], day(r['date']), day(r['published_on']))
+        if key in seen:
+            raise ValueError('Повторная версия календаря')
+        seen.add(key)
+        finite(r['capacity_t'], 'Суточная мощность')
+        if r.get('depth_m') is not None:
+            finite(r['depth_m'], 'Глубина')
+        if r['confirmed'] and not str(r['source']).strip():
+            raise ValueError('Для подтверждения нужно основание')
+    for r in s.get('execution', []):
+        if r['order_id'] not in orders or r['route_id'] not in routes:
+            raise ValueError('Неизвестная заявка или плечо в факте')
+        finite(r['quantity_t'], 'Факт, т', positive=True)
+        finite(r['cost_rub'], 'Затраты исполненного плеча')
+        depart = day(r['departed_on'])
+        if day(r['reported_on']) < depart or day(r['expected_arrival_on']) <= depart:
+            raise ValueError('Некорректная хронология факта')
+        if r.get('arrived_on') and not depart < day(r['arrived_on']) <= day(r['reported_on']):
+            raise ValueError('Факт прибытия должен быть уже известен, а не спрогнозирован')
+        if orders[r['order_id']]['cargo'] not in routes[r['route_id']]['allowed_cargo']:
+            raise ValueError('Несовместимый груз в факте')
+    return s
+
+
+def load_scenario(path=DEMO):
+    return validate(json.loads(Path(path).read_text(encoding='utf-8-sig')))
+
+
+def prepare_state(s):
+    as_of = day(s['as_of']); base = day(s['base_date'])
+    routes = {r['id']: r for r in s['routes']}
+    orders = {o['id']: o for o in s['orders']}
+    state = defaultdict(float); injections = defaultdict(float)
+    delivered = defaultdict(float); delivered_since_base = defaultdict(float)
+    on_time_delivered = defaultdict(float)
+    eligible = [r for r in s.get('execution', []) if day(r['reported_on']) <= as_of]
+    timeline = []
+    for o in orders.values():
+        if day(o['release_on']) <= as_of:
+            timeline.append((day(o['release_on']), 0, o['id'], o['origin'], o['quantity_t']))
+        else:
+            injections[(o['id'], o['origin'], day(o['release_on']))] += o['quantity_t']
+    locked = []; sunk = 0.
+    for r in eligible:
+        route = routes[r['route_id']]; oid = r['order_id']; q = r['quantity_t']
+        timeline.append((day(r['departed_on']), 1, oid, route['origin'], -q))
+        sunk += r['cost_rub']
+        if r.get('arrived_on'):
+            arrive = day(r['arrived_on'])
+            timeline.append((arrive, 0, oid, route['destination'], q))
+            if route['destination'] == orders[oid]['destination']:
+                delivered[oid] += q
+                if arrive <= day(orders[oid]['due_on']):
+                    on_time_delivered[oid] += q
+                if arrive > base:
+                    delivered_since_base[(route['destination'], orders[oid]['cargo'])] += q
+        else:
+            eta = day(r['expected_arrival_on'])
+            if eta <= as_of:
+                raise ValueError(f"{r['id']}: срок прибытия прошёл. Подтвердите прибытие или обновите ETA.")
+            injections[(oid, route['destination'], eta)] += q
+            locked.append({**r, 'origin': route['origin'], 'destination': route['destination'], 'locked': True})
+    for when, kind, oid, node, change in sorted(timeline):
+        if when > as_of:
+            raise ValueError('Будущее исполнение не может быть фактом')
+        state[(oid, node)] += change
+        if state[(oid, node)] < -EPS:
+            raise ValueError(f'{oid}: списывается груз, которого нет в пункте {node}')
+    for oid, order in orders.items():
+        state[(oid, order['destination'])] = 0.  # already delivered is in recipient's stock
+    stocks = {}
+    for r in s['inventory']:
+        key = (r['node'], r['cargo'])
+        stocks[key] = (r['initial_t'] + delivered_since_base[key]
+                       - (as_of-base).days*r['daily_consumption_t'])
+    return dict(stock=stocks, freight=state, injections=injections, delivered=delivered,
+                on_time_delivered=on_time_delivered,
+                locked=locked, sunk_cost_rub=sunk, execution=eligible)
+
+
+def capacities(s, *, level_policy=None, weather_capacity=None):
+    """Independent dated depths/permits; optional M1 is a caution policy only."""
+    as_of = day(s['as_of']); dates = [as_of+timedelta(days=i+1) for i in range(s['horizon_days'])]
+    rows = {}
+    for r in sorted(s['calendar'], key=lambda r: r['published_on']):
+        if day(r['published_on']) <= as_of:
+            rows[(r['route_id'], day(r['date']))] = r
+    result = {}; audit = []
+    for route in s['routes']:
+        for d in dates:
+            cap = route['capacity_t_day']; reasons = []; evidence = []; published=[]
+            for offset in range(route['duration_days']):
+                current = d+timedelta(days=offset); r = rows.get((route['id'], current))
+                if r is None or not r['confirmed']:
+                    cap = 0.; reasons.append('Нет известного подтверждения на весь период плеча'); continue
+                evidence.append(r['source']);published.append(r['published_on'])
+                if r['closed']:
+                    cap = 0.; reasons.append('Закрытие / ограничение участка'); continue
+                cap = min(cap, r['capacity_t'])
+                if route['mode'] == 'river':
+                    depth = r.get('depth_m')
+                    if depth is None:
+                        cap = 0.; reasons.append('Нет глубины лимитирующего участка'); continue
+                    factor = np.clip((depth-route['under_keel_m']-route['empty_draft_m']) /
+                                     (route['loaded_draft_m']-route['empty_draft_m']), 0, 1)
+                    cap = min(cap, route['capacity_t_day']*float(factor))
+                    if factor < 1:
+                        reasons.append('Уменьшение загрузки по глубине и осадке')
+                    if level_policy is not None:
+                        prediction = level_policy['lower_cm'].get(current.isoformat())
+                        if prediction is None or prediction <= level_policy['threshold_cm']:
+                            cap = 0.; reasons.append('Политика предосторожности М1 / нет прогноза')
+            arrival = d+timedelta(days=route['duration_days'])
+            if arrival > dates[-1]:
+                cap = 0.; reasons.append('Прибытие за горизонтом')
+            if weather_capacity is not None:
+                load = weather_capacity.get((route['origin'], d.isoformat()))
+                unload = weather_capacity.get((route['destination'], arrival.isoformat()))
+                if load is None or unload is None:
+                    cap = 0.; reasons.append('Нет погодного окна погрузки / разгрузки')
+                else:
+                    cap = min(cap, load, unload)
+                    if cap < route['capacity_t_day']:
+                        reasons.append('Мощность грузовых операций по погоде')
+            result[(route['id'], d)] = max(0., cap)
+            audit.append(dict(route_id=route['id'], date=d.isoformat(), arrival=arrival.isoformat(),
+                              capacity_t=max(0., cap), reason='; '.join(dict.fromkeys(reasons)) or 'Введённые условия соблюдены',
+                              source='; '.join(dict.fromkeys(evidence)),known_on=max(published,default=None)))
+    return result, audit
+
+
+class _LP:
+    def __init__(self):
+        self.cost=[]; self.upper=[]; self.eq=[]; self.rhs=[]; self.ub=[]; self.limits=[]
+    def var(self, cost=0., upper=np.inf):
+        i=len(self.cost); self.cost.append(cost); self.upper.append(upper); return i
+    def equality(self, row, rhs):
+        self.eq.append(row); self.rhs.append(rhs)
+    def inequality(self, row, bound):
+        self.ub.append(row); self.limits.append(bound)
+    def matrix(self, rows):
+        rr=[]; cc=[]; vv=[]
+        for i,row in enumerate(rows):
+            for j,value in row.items():
+                if value: rr.append(i); cc.append(j); vv.append(value)
+        return coo_matrix((vv,(rr,cc)),shape=(len(rows),len(self.cost))).tocsr()
+    def solve(self, objective, upper):
+        return linprog(objective,A_eq=self.matrix(self.eq),b_eq=np.array(self.rhs),
+                       A_ub=self.matrix(self.ub) if self.ub else None,
+                       b_ub=np.array(self.limits) if self.ub else None,
+                       bounds=list(zip(np.zeros(len(self.cost)),upper)),method='highs-ds')
+
+
+def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=None):
+    s=validate(scenario); state=prepare_state(s); as_of=day(s['as_of']); h=s['horizon_days']
+    dates=[as_of+timedelta(days=i+1) for i in range(h)]
+    nodes={n['id']:n for n in s['nodes']}; routes={r['id']:r for r in s['routes']}
+    cap,audit=capacities(s,level_policy=level_policy,weather_capacity=weather_capacity)
+    lp=_LP(); x={}; inv={}; back={}; gap={}; parts={}; planned={}
+    for o in s['orders']:
+        depart=day(o['planned_departure'])
+        for rid in o['planned_route']:
+            planned[(o['id'],rid)]=depart; depart+=timedelta(days=routes[rid]['duration_days'])
+        for nid,n in nodes.items():
+            for t in range(h):
+                inv[(o['id'],nid,t)]=lp.var(n['holding_rub_t_day']+n['idle_rub_t_day'])
+        for rid,r in routes.items():
+            if o['cargo'] not in r['allowed_cargo'] or r['origin']==o['destination'] or r['destination']==o['origin']:
+                continue
+            if baseline and rid not in set(o['planned_route']+o.get('emergency_routes',[])):
+                continue
+            for t,d in enumerate(dates):
+                if t+r['duration_days']>=h or cap[(rid,d)]<=EPS:
+                    continue
+                if baseline and r['origin']==o['origin'] and d < day(o['planned_departure']):
+                    continue
+                changed = planned.get((o['id'],rid)) != d
+                revision = o['change_rub_t'] if changed else 0.
+                components=dict(transport=r['transport_rub_t'],transfer=r['transfer_rub_t'],revision=revision)
+                idx=lp.var(sum(components.values()),cap[(rid,d)])
+                x[(o['id'],rid,t)]=idx; parts[idx]=components
+    groups={1:[],2:[]}; deadline_groups={1:[],2:[]}
+    for entry in s['inventory']:
+        n,c=entry['node'],entry['cargo']; cfg=nodes[n]
+        for t in range(h):
+            idx=lp.var(cfg['holding_rub_t_day']+cfg['idle_rub_t_day'])
+            back[(n,c,t)]=idx; groups[entry['priority']].append(idx)
+    for o in s['orders']:
+        deadline=min(h-1,max(0,(day(o['due_on'])-dates[0]).days))
+        if day(o['due_on'])<=dates[-1]:
+            idx=lp.var(); gap[o['id']]=idx; deadline_groups[o['priority']].append(idx)
+            if day(o['due_on']) < dates[0]:
+                lp.inequality({idx:-1},-(o['quantity_t']-state['on_time_delivered'][o['id']]))
+            else:
+                lp.inequality({inv[(o['id'],o['destination'],deadline)]:-1,idx:-1},
+                              -(o['quantity_t']-state['delivered'][o['id']]))
+    for o in s['orders']:
+        oid=o['id']
+        for nid in nodes:
+            for t,d in enumerate(dates):
+                row={inv[(oid,nid,t)]:1}
+                if t: row[inv[(oid,nid,t-1)]]=-1
+                for (other,rid,k),idx in x.items():
+                    if other!=oid: continue
+                    r=routes[rid]
+                    if r['origin']==nid and k==t: row[idx]=row.get(idx,0)+1
+                    if r['destination']==nid and k+r['duration_days']==t: row[idx]=row.get(idx,0)-1
+                rhs=state['injections'][(oid,nid,d)]+(state['freight'][(oid,nid)] if t==0 else 0)
+                lp.equality(row,rhs)
+    for rid in routes:
+        for t,d in enumerate(dates):
+            row={idx:1 for (oid,r,k),idx in x.items() if r==rid and k==t}
+            if row: lp.inequality(row,cap[(rid,d)])
+    for nid,n in nodes.items():
+        for t,d in enumerate(dates):
+            storage={inv[(o['id'],nid,t)]:1 for o in s['orders']}; constant=0.
+            for entry in s['inventory']:
+                if entry['node']!=nid: continue
+                c=entry['cargo']; starting=state['stock'][(nid,c)]
+                required=entry['daily_consumption_t']*(t+1)
+                own={inv[(o['id'],nid,t)]:-1 for o in s['orders'] if o['destination']==nid and o['cargo']==c}
+                own[back[(nid,c,t)]]=-1
+                lp.inequality(own,starting-required)
+                storage[back[(nid,c,t)]]=1
+                constant+=starting-required
+            lp.inequality(storage,n['storage_capacity_t']-constant)
+            handling=defaultdict(float)
+            for (oid,rid,k),idx in x.items():
+                r=routes[rid]
+                if r['origin']==nid and k==t: handling[idx]+=1
+                if r['destination']==nid and k+r['duration_days']==t: handling[idx]+=1
+            fixed=sum(q for (oid,node,when),q in state['injections'].items() if node==nid and when==d)
+            if handling or fixed:
+                if fixed>n['handling_capacity_t_day']+EPS:
+                    raise ValueError(f'{nid}: уже отправленный груз превышает введённую обработку')
+                lp.inequality(dict(handling),n['handling_capacity_t_day']-fixed)
+    # The same service-first M3 primitive is applied in strict priority order.
+    # Backlog is cumulative, so its sum has units t*days; monetary costs come last.
+    stages=[]
+    for name,indices in [('critical_shortage_ton_days',groups[1]),('critical_due_gap_t',deadline_groups[1]),
+                         ('other_shortage_ton_days',groups[2]),('other_due_gap_t',deadline_groups[2])]:
+        aggregate=lp.var()
+        lp.equality({aggregate:1,**{i:-1 for i in indices}},0)
+        stages.append((name,aggregate))
+    upper=np.array(lp.upper,dtype=float); objective=np.array(lp.cost,dtype=float)
+    service={}
+    for name,idx in stages:
+        result,shortfall=solve_service_first(lp.solve,objective,upper,idx)
+        upper[idx]=shortfall+1e-7
+        service[name]=shortfall
+    result=lp.solve(objective,upper)
+    if not result.success: raise RuntimeError(f'М3: {result.message}')
+    values=np.maximum(result.x,0); movements=[]; costs=dict(transport=0.,transfer=0.,storage=0.,idle=0.,revision=0.)
+    for (oid,rid,t),idx in x.items():
+        q=float(values[idx])
+        if q<=EPS: continue
+        r=routes[rid]
+        for name,price in parts[idx].items(): costs[name]+=q*price
+        movements.append(dict(order_id=oid,route_id=rid,origin=r['origin'],destination=r['destination'],mode=r['mode'],
+                              departure=dates[t].isoformat(),arrival=(dates[t]+timedelta(days=r['duration_days'])).isoformat(),
+                              quantity_t=q,cost_rub=q*sum(parts[idx].values()),locked=False,
+                              changed=planned.get((oid,rid))!=dates[t]))
+    inventory=[]
+    for nid,n in nodes.items():
+        for t,d in enumerate(dates):
+            gross=sum(values[inv[(o['id'],nid,t)]] for o in s['orders'])
+            correction=0.
+            for entry in s['inventory']:
+                if entry['node']!=nid: continue
+                c=entry['cargo']; b=float(values[back[(nid,c,t)]])
+                delivered=sum(values[inv[(o['id'],nid,t)]] for o in s['orders'] if o['destination']==nid and o['cargo']==c)
+                physical=max(0.,state['stock'][(nid,c)]+delivered-entry['daily_consumption_t']*(t+1)+b)
+                correction+=state['stock'][(nid,c)]-entry['daily_consumption_t']*(t+1)+b
+                inventory.append(dict(node=nid,cargo=c,date=d.isoformat(),stock_t=float(physical),backlog_t=b,
+                                      safety_stock_t=entry['safety_stock_t'],below_reserve=bool(physical+EPS<entry['safety_stock_t'])))
+            physical=max(0.,gross+correction)
+            costs['storage']+=physical*n['holding_rub_t_day']; costs['idle']+=physical*n['idle_rub_t_day']
+    summaries=[]; balance_errors=[]
+    for o in s['orders']:
+        oid=o['id']; dest=o['destination']
+        arrival_by_day=[float(values[inv[(oid,dest,t)]])+state['delivered'][oid] for t in range(h)]
+        delivered=arrival_by_day[-1]; due_idx=(day(o['due_on'])-dates[0]).days
+        ontime=arrival_by_day[min(h-1,max(0,due_idx))] if due_idx>=0 else state['on_time_delivered'][oid]
+        assessed=day(o['due_on'])<=dates[-1]
+        first=next((dates[t].isoformat() for t in range(h) if arrival_by_day[t]>state['delivered'][oid]+EPS),None)
+        complete=next((dates[t].isoformat() for t in range(h) if arrival_by_day[t]+EPS>=o['quantity_t']),None)
+        summaries.append(dict(order_id=oid,cargo=o['cargo'],origin=o['origin'],destination=dest,quantity_t=o['quantity_t'],
+                              already_delivered_t=state['delivered'][oid],delivered_t=delivered,on_time_t=ontime,
+                              due_gap_t=max(0.,o['quantity_t']-ontime) if assessed else 0.,
+                              deadline_assessed=assessed,remaining_t=max(0.,o['quantity_t']-delivered),
+                              first_arrival=first,complete_on=complete,due_on=o['due_on'],priority=o['priority']))
+        retained=sum(float(values[inv[(oid,n,h-1)]]) for n in nodes)
+        outside=sum(q for (order,n,when),q in state['injections'].items() if order==oid and when>dates[-1])
+        balance_errors.append(o['quantity_t']-state['delivered'][oid]-retained-outside)
+    total=float(sum(costs.values())); deferred=sum(r['remaining_t'] for r in summaries)
+    return dict(policy='baseline_reactive' if baseline else 'optimized',synthetic=s['synthetic'],as_of=s['as_of'],
+                horizon_days=h,costs=costs,remaining_cost_rub=total,sunk_cost_rub=state['sunk_cost_rub'],
+                total_cost_rub=total+state['sunk_cost_rub'],service=service,
+                status='optimal' if sum(service.values())<EPS else 'optimal_with_unavoidable_shortfall',
+                movements=sorted(movements,key=lambda r:(r['departure'],r['order_id'],r['route_id'])),
+                locked_movements=state['locked'],orders=summaries,inventory=inventory,capacity=audit,
+                delivered_t=sum(r['delivered_t'] for r in summaries),due_gap_t=sum(r['due_gap_t'] for r in summaries),
+                shortage_ton_days=sum(r['backlog_t'] for r in inventory),
+                air_t=sum(r['quantity_t'] for r in movements if r['mode']=='air'),
+                remaining_t=deferred,mass_balance_error_t=max(map(abs,balance_errors),default=0.),
+                input_hash=hashlib.sha256(json.dumps(s,sort_keys=True,ensure_ascii=False).encode()).hexdigest())
+
+
+def compare(scenario, *, condition_provenance=None, **kwargs):
+    baseline=optimize(scenario,baseline=True,**kwargs); proposal=optimize(scenario,**kwargs)
+    same_service=all(abs(baseline['service'][key]-proposal['service'][key])<1e-5 for key in proposal['service'])
+    same_service &= abs(baseline['delivered_t']-proposal['delivered_t'])<1e-5
+    service_complete=(all(v<EPS for v in baseline['service'].values())
+                      and all(v<EPS for v in proposal['service'].values())
+                      and baseline['remaining_t']<EPS and proposal['remaining_t']<EPS)
+    savings_eligible=bool(same_service and service_complete)
+    difference=baseline['remaining_cost_rub']-proposal['remaining_cost_rub']
+    changes=[]
+    caps={(r['route_id'],r['date']):r for r in proposal['capacity']}
+    routes={r['id']:r for r in scenario['routes']}
+    for o in scenario['orders']:
+        schedule=day(o['planned_departure']); reasons=[]
+        for rid in o['planned_route']:
+            cap=caps.get((rid,schedule.isoformat()))
+            if cap and cap['capacity_t']<o['quantity_t']-EPS:
+                detail=cap['reason'] if cap['capacity_t']<=EPS else 'Нужна разбивка партии по суточной мощности; '+cap['reason']
+                reasons.append(f"{routes[rid]['name']}: {detail}; мощность {cap['capacity_t']:g} т")
+            schedule+=timedelta(days=routes[rid]['duration_days'])
+        new=[r for r in proposal['movements'] if r['order_id']==o['id']]
+        changed=any(r['changed'] for r in new)
+        changes.append(dict(order_id=o['id'],changed=changed,reason='; '.join(reasons) or
+                            ('Перенос для снижения полных расходов при сохранении сервиса' if changed else 'План допустим'),
+                            requires_approval=changed))
+    conditions=dict(engine_sha256=engine_fingerprint(),level_policy=kwargs.get('level_policy'),weather_enabled=kwargs.get('weather_capacity') is not None,
+                    weather_capacity=[dict(node=n,date=d,capacity_t=v) for (n,d),v in sorted((kwargs.get('weather_capacity') or {}).items())],
+                    provenance=condition_provenance or {})
+    calculation_hash=hashlib.sha256(json.dumps(dict(scenario=scenario,conditions=conditions),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    return dict(baseline=baseline,proposal=proposal,same_service=bool(same_service),
+                savings_eligible=savings_eligible,
+                conditions=conditions,calculation_hash=calculation_hash,
+                cost_difference_rub=difference,savings_rub=difference if savings_eligible else None,
+                savings_percent=100*difference/baseline['remaining_cost_rub'] if savings_eligible and baseline['remaining_cost_rub'] else None,
+                changes=changes,notice='Синтетический сценарий, не фактическая экономия' if scenario['synthetic'] else
+                'Расчёт по данным оператора, не подтверждение фактического эффекта')

@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "title": "Северный завоз · Якутия",
+  "checked_at": "2026-12-04",
+  "period": "2026 / 2027",
+  "scope": "regional_reference_network",
+  "geometry_notice": "Линии показывают связи между пунктами, а не фарватеры и трассы дорог. Координаты относятся к населённым пунктам.",
+  "customer_notice": "Полный маршрутный план АО «Росатом Арктика» не опубликован. Связи относятся к региональной сети и другим операторам.",
+  "points": [
+    {
+      "id": "berkakit",
+      "name": "Беркакит",
+      "lat": 56.57544,
+      "lon": 124.77012,
+      "role": "Железнодорожный вход",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2026777&language=ru"
+    },
+    {
+      "id": "tommot",
+      "name": "Томмот",
+      "lat": 58.95717,
+      "lon": 126.29158,
+      "role": "Железнодорожный узел",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2015179&language=ru"
+    },
+    {
+      "id": "nizhny_bestyakh",
+      "name": "Нижний Бестях",
+      "lat": 61.96551,
+      "lon": 129.92226,
+      "role": "Транспортный узел",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019167&language=ru"
+    },
+    {
+      "id": "yakutsk",
+      "name": "Якутск",
+      "lat": 62.03114,
+      "lon": 129.72289,
+      "role": "Региональный центр",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013159&language=ru"
+    },
+    {
+      "id": "tiksi",
+      "name": "Тикси",
+      "lat": 71.69075,
+      "lon": 128.86523,
+      "role": "Морской узел",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2015306&language=ru"
+    },
+    {
+      "id": "batagay",
+      "name": "Батагай",
+      "lat": 67.65501,
+      "lon": 134.63821,
+      "role": "Получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2027044&language=ru"
+    },
+    {
+      "id": "ust_kuyga",
+      "name": "Усть-Куйга",
+      "lat": 70.00208,
+      "lon": 135.54877,
+      "role": "Получатель и перегрузка",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013921&language=ru"
+    },
+    {
+      "id": "chokurdakh",
+      "name": "Чокурдах",
+      "lat": 70.61828,
+      "lon": 147.89693,
+      "role": "Узел на Индигирке",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2126123&language=ru"
+    },
+    {
+      "id": "belaya_gora",
+      "name": "Белая Гора",
+      "lat": 68.53823,
+      "lon": 146.1852,
+      "role": "Получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2126785&language=ru"
+    },
+    {
+      "id": "nizhneyansk",
+      "name": "Нижнеянск",
+      "lat": 71.4403,
+      "lon": 136.13585,
+      "role": "Перегрузка и хранение",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019184&language=ru"
+    },
+    {
+      "id": "dzhebariki_khaya",
+      "name": "Джебарики-Хая",
+      "lat": 62.21084,
+      "lon": 135.84875,
+      "role": "Пункт отправления угля",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2024626&language=ru"
+    }
+  ],
+  "routes": [
+    {
+      "id": "coal-water",
+      "origin": "dzhebariki_khaya",
+      "destination": "nizhneyansk",
+      "mode": "water",
+      "evidence": "documented",
+      "source_ids": [
+        "coal"
+      ],
+      "title": "Уголь к арктическому узлу",
+      "season": "Навигация",
+      "operator": "ПАО «ЛОРП»",
+      "description": "В публикации описаны суда класса «река — море» и перегрузка в Нижнеянске. Линия объединяет водную цепочку, не воспроизводит фарватер.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "yana-river",
+      "origin": "nizhneyansk",
+      "destination": "ust_kuyga",
+      "mode": "water",
+      "evidence": "documented",
+      "source_ids": [
+        "coal"
+      ],
+      "title": "Доставка по Яне",
+      "season": "Навигация",
+      "operator": "Перевозчик отдельного плеча не указан",
+      "description": "Опубликована водная доставка угля из Нижнеянска в Усть-Куйгу.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "winter-kuyga",
+      "origin": "ust_kuyga",
+      "destination": "batagay",
+      "mode": "winter",
+      "evidence": "documented",
+      "source_ids": [
+        "coal"
+      ],
+      "title": "Зимний довоз в Батагай",
+      "season": "Зимник 2026–2027",
+      "operator": "Не указан",
+      "description": "Уголь вывозят после открытия зимника. Действующее разрешение и допустимая масса машин не загружены.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "winter-nizhneyansk",
+      "origin": "nizhneyansk",
+      "destination": "batagay",
+      "mode": "winter",
+      "evidence": "documented",
+      "source_ids": [
+        "coal"
+      ],
+      "title": "Из Нижнеянска автотранспортом",
+      "season": "Зимник 2026–2027",
+      "operator": "Не указан",
+      "description": "В сообщении приведён зимний путь из Нижнеянска в Батагай. Трасса дороги и места промежуточного хранения не установлены.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "winter-direct",
+      "origin": "dzhebariki_khaya",
+      "destination": "batagay",
+      "mode": "winter",
+      "evidence": "documented",
+      "source_ids": [
+        "coal"
+      ],
+      "title": "Зимник «Яна» через Тополиное",
+      "season": "Зимник 2026–2027",
+      "operator": "ГУП «ЖКХ РС(Я)» — организатор",
+      "description": "Опубликован альтернативный путь Джебарики-Хая — Тополиное — Батагай. Координата Тополиного не добавлена: промежуточный пункт указан в описании.",
+      "via": [
+        "Тополиное"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "air-kuyga",
+      "origin": "yakutsk",
+      "destination": "ust_kuyga",
+      "mode": "air",
+      "evidence": "service",
+      "source_ids": [
+        "air"
+      ],
+      "title": "Грузовое авианаправление",
+      "season": "Доступность рейсов уточняется",
+      "operator": "АО «Полярные авиалинии»",
+      "description": "Направление опубликовано в грузовом тарифе. Это не подтверждённый рейс, свободная ёмкость или маршрут фактического октябрьского довоза.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "road-yakutsk",
+      "origin": "nizhny_bestyakh",
+      "destination": "yakutsk",
+      "mode": "road",
+      "evidence": "service",
+      "source_ids": [
+        "tlc"
+      ],
+      "title": "Автодоставка с переправой",
+      "season": "Паромная / ледовая переправа",
+      "operator": "ТЛЦ Нижний Бестях",
+      "description": "Описана доставка до складов Якутска через переправу. Её текущая работа, терминалы и вместимость не проверены.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "lena-corridor",
+      "origin": "nizhny_bestyakh",
+      "destination": "tiksi",
+      "mode": "water",
+      "evidence": "documented",
+      "source_ids": [
+        "regional"
+      ],
+      "title": "Ленское плечо арктической цепочки",
+      "season": "Навигация",
+      "operator": "Не указан",
+      "description": "Региональное описание связывает Нижний Бестях, Лену и Тикси. Эта обзорная связь не является отдельным рейсовым заданием.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "sea-yana",
+      "origin": "tiksi",
+      "destination": "nizhneyansk",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "regional"
+      ],
+      "title": "Морская связь с направлением Яны",
+      "season": "Требует проверки",
+      "operator": "Не установлен",
+      "description": "Предполагаемая связь морского узла с Яной. Прямой рейс Тикси — Нижнеянск источником не подтверждён; показан для дальнейшей проверки.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "sea-indigirka",
+      "origin": "tiksi",
+      "destination": "chokurdakh",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "regional"
+      ],
+      "title": "Связь с направлением Индигирки",
+      "season": "Требует проверки",
+      "operator": "Не установлен",
+      "description": "Кандидат на цепочку море — река. Прямой маршрут, устьевой узел и места перегрузки требуют подтверждения.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "indigirka-river",
+      "origin": "chokurdakh",
+      "destination": "belaya_gora",
+      "mode": "water",
+      "evidence": "documented",
+      "source_ids": [
+        "navigation"
+      ],
+      "title": "Участок Индигирки",
+      "season": "Навигация",
+      "operator": "Грузовой оператор не установлен",
+      "description": "Источник подтверждает судоходный участок Белая Гора — Чокурдах. Наличие коммерческой услуги и направление конкретной партии не установлены.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "rail-south",
+      "origin": "berkakit",
+      "destination": "tommot",
+      "mode": "rail",
+      "evidence": "documented",
+      "source_ids": [
+        "rail"
+      ],
+      "title": "Южный железнодорожный вход",
+      "season": "Режим перевозок уточняется",
+      "operator": "АО «АК „Железные дороги Якутии“»",
+      "description": "Связь по железнодорожной инфраструктуре. Нет выделенного поезда, расписания или подтверждённой грузовой ёмкости.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "rail-bestyakh",
+      "origin": "tommot",
+      "destination": "nizhny_bestyakh",
+      "mode": "rail",
+      "evidence": "documented",
+      "source_ids": [
+        "rail"
+      ],
+      "title": "Железная дорога к узлу",
+      "season": "Режим перевозок уточняется",
+      "operator": "АО «АК „Железные дороги Якутии“»",
+      "description": "Документированная грузовая линия. Тариф и доступность перевозки для конкретной заявки не загружены.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "air-white",
+      "origin": "yakutsk",
+      "destination": "belaya_gora",
+      "mode": "air",
+      "evidence": "service",
+      "source_ids": [
+        "air"
+      ],
+      "title": "Авиация в Белую Гору",
+      "season": "Доступность рейсов уточняется",
+      "operator": "АО «Полярные авиалинии»",
+      "description": "Опубликованное грузовое направление. Не означает наличие рейса на нужную дату или допустимость любого вида груза.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    },
+    {
+      "id": "air-chokurdakh",
+      "origin": "yakutsk",
+      "destination": "chokurdakh",
+      "mode": "air",
+      "evidence": "service",
+      "source_ids": [
+        "air"
+      ],
+      "title": "Авиация в Чокурдах",
+      "season": "Доступность рейсов уточняется",
+      "operator": "АО «Полярные авиалинии»",
+      "description": "Опубликованное грузовое направление. Нужна проверка самолёта, загрузки, сроков и условий перевозки.",
+      "via": [],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "coal",
+      "title": "Доставка угля в Верхоянский район",
+      "publisher": "ГТРК «Саха», со ссылкой на МинЖКХ Якутии",
+      "published_at": "2026-12-02",
+      "url": "https://gtrksakha.ru/news/2026/12/02/poryadka-70-tysyach-tonn-uglya-zavezut-po-avtozimniku-v-verhoyanskij-rajon/"
+    },
+    {
+      "id": "regional",
+      "title": "Схемы арктического завоза",
+      "publisher": "GoArctic, со ссылкой на Минтранс Якутии",
+      "published_at": "2026-10-13",
+      "url": "https://goarctic.ru/work/obmelenie-rek-yana-i-indigirka-pomeshalo-zavershit-severnyy-zavoz-v-arkticheskie-rayony-yakutii-osta/"
+    },
+    {
+      "id": "air",
+      "title": "Грузовые направления и базовые тарифы",
+      "publisher": "АО «Полярные авиалинии»",
+      "published_at": null,
+      "effective_from": "2026-09-24",
+      "url": "https://polar-aero.ru/passazhiru/aviabilety/tarify/"
+    },
+    {
+      "id": "rail",
+      "title": "Грузовая линия Томмот — Нижний Бестях",
+      "publisher": "АО «АК „Железные дороги Якутии“»",
+      "published_at": null,
+      "url": "https://rw-y.ru/press/news/v-avguste-zheleznodorozhnyy-vokzal-nizhniy-bestyakh-otmetil-svoe-10-letie/?special=Y"
+    },
+    {
+      "id": "tlc",
+      "title": "Перегрузка и доставка до Якутска",
+      "publisher": "ТЛЦ Нижний Бестях",
+      "published_at": null,
+      "url": "https://tlc-yakutia.ru/ao-gossnabsbyt/uslugi.html"
+    },
+    {
+      "id": "navigation",
+      "title": "Судоходство на Яне и Индигирке",
+      "publisher": "Администрация Ленского бассейна",
+      "published_at": "2026-10-19",
+      "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/"
+    },
+    {
+      "id": "rosatom",
+      "title": "Результаты северного завоза 2026 года",
+      "publisher": "АО «Росатом Арктика» / «Атом Медиа»",
+      "published_at": "2026-10-30",
+      "url": "https://atommedia.online/press-releases/rosatom-uspeshno-zavershil-severnyy-zavoz-2026-goda/"
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "id": "lena_demo_v1",
+  "title": "Лена: снабжение Жатая и Сангара",
+  "synthetic": true,
+  "base_date": "2023-08-15",
+  "as_of": "2023-08-15",
+  "horizon_days": 7,
+  "description": "Все заявки, запасы, потребление, тарифы, мощности и навигационные допуски синтетические. Это не план Росатома и не фактические рейсы.",
+  "nodes": [
+    {
+      "id": "nizhny_bestyakh",
+      "name": "Нижний Бестях",
+      "lat": 61.9655,
+      "lon": 129.9223,
+      "storage_capacity_t": 350,
+      "handling_capacity_t_day": 150,
+      "holding_rub_t_day": 40,
+      "idle_rub_t_day": 10,
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019167&language=ru",
+      "coordinate_kind": "settlement_reference_point"
+    },
+    {
+      "id": "yakutsk",
+      "name": "Якутск",
+      "lat": 62.0311,
+      "lon": 129.7229,
+      "storage_capacity_t": 200,
+      "handling_capacity_t_day": 100,
+      "holding_rub_t_day": 60,
+      "idle_rub_t_day": 15,
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013159&language=ru",
+      "coordinate_kind": "settlement_reference_point"
+    },
+    {
+      "id": "zhatay",
+      "name": "Жатай",
+      "lat": 62.159,
+      "lon": 129.827,
+      "storage_capacity_t": 300,
+      "handling_capacity_t_day": 150,
+      "holding_rub_t_day": 35,
+      "idle_rub_t_day": 5,
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2012570&language=ru",
+      "coordinate_kind": "settlement_reference_point"
+    },
+    {
+      "id": "sangar",
+      "name": "Сангар",
+      "lat": 63.9241,
+      "lon": 127.4674,
+      "storage_capacity_t": 150,
+      "handling_capacity_t_day": 60,
+      "holding_rub_t_day": 45,
+      "idle_rub_t_day": 0,
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2017215&language=ru",
+      "coordinate_kind": "settlement_reference_point"
+    }
+  ],
+  "routes": [
+    {
+      "id": "lena_to_zhatay",
+      "name": "Лена: Нижний Бестях — Жатай",
+      "origin": "nizhny_bestyakh",
+      "destination": "zhatay",
+      "mode": "river",
+      "duration_days": 2,
+      "capacity_t_day": 35,
+      "transport_rub_t": 2000,
+      "transfer_rub_t": 350,
+      "empty_draft_m": 0.8,
+      "loaded_draft_m": 1.6,
+      "under_keel_m": 0.2,
+      "allowed_cargo": [
+        "food",
+        "diesel",
+        "medicine"
+      ],
+      "geometry_kind": "schematic"
+    },
+    {
+      "id": "lena_to_sangar",
+      "name": "Лена: Жатай — Сангар",
+      "origin": "zhatay",
+      "destination": "sangar",
+      "mode": "river",
+      "duration_days": 2,
+      "capacity_t_day": 20,
+      "transport_rub_t": 4000,
+      "transfer_rub_t": 450,
+      "empty_draft_m": 0.7,
+      "loaded_draft_m": 1.4,
+      "under_keel_m": 0.2,
+      "allowed_cargo": [
+        "food",
+        "medicine"
+      ],
+      "geometry_kind": "schematic"
+    },
+    {
+      "id": "crossing",
+      "name": "Авто и переправа: Нижний Бестях — Якутск",
+      "origin": "nizhny_bestyakh",
+      "destination": "yakutsk",
+      "mode": "road_ferry",
+      "duration_days": 1,
+      "capacity_t_day": 40,
+      "transport_rub_t": 3500,
+      "transfer_rub_t": 250,
+      "allowed_cargo": [
+        "food",
+        "diesel",
+        "medicine"
+      ],
+      "geometry_kind": "schematic"
+    },
+    {
+      "id": "road_zhatay",
+      "name": "Авто: Якутск — Жатай",
+      "origin": "yakutsk",
+      "destination": "zhatay",
+      "mode": "road",
+      "duration_days": 1,
+      "capacity_t_day": 40,
+      "transport_rub_t": 2000,
+      "transfer_rub_t": 250,
+      "allowed_cargo": [
+        "food",
+        "diesel",
+        "medicine"
+      ],
+      "geometry_kind": "schematic"
+    },
+    {
+      "id": "air_sangar",
+      "name": "Резервная авиация: Якутск — Сангар",
+      "origin": "yakutsk",
+      "destination": "sangar",
+      "mode": "air",
+      "duration_days": 1,
+      "capacity_t_day": 12,
+      "transport_rub_t": 80000,
+      "transfer_rub_t": 1500,
+      "allowed_cargo": [
+        "food",
+        "medicine"
+      ],
+      "geometry_kind": "schematic"
+    }
+  ],
+  "orders": [
+    {
+      "id": "FOOD-01",
+      "cargo": "food",
+      "cargo_name": "Продовольствие",
+      "quantity_t": 30,
+      "origin": "nizhny_bestyakh",
+      "destination": "sangar",
+      "release_on": "2023-08-14",
+      "due_on": "2023-08-22",
+      "priority": 1,
+      "planned_departure": "2023-08-18",
+      "planned_route": [
+        "lena_to_zhatay",
+        "lena_to_sangar"
+      ],
+      "emergency_routes": [
+        "crossing",
+        "air_sangar"
+      ],
+      "change_rub_t": 500
+    },
+    {
+      "id": "FUEL-01",
+      "cargo": "diesel",
+      "cargo_name": "Дизельное топливо",
+      "quantity_t": 50,
+      "origin": "nizhny_bestyakh",
+      "destination": "zhatay",
+      "release_on": "2023-08-14",
+      "due_on": "2023-08-21",
+      "priority": 1,
+      "planned_departure": "2023-08-17",
+      "planned_route": [
+        "lena_to_zhatay"
+      ],
+      "emergency_routes": [
+        "crossing",
+        "road_zhatay"
+      ],
+      "change_rub_t": 350
+    },
+    {
+      "id": "MED-01",
+      "cargo": "medicine",
+      "cargo_name": "Медицинские грузы",
+      "quantity_t": 5,
+      "origin": "nizhny_bestyakh",
+      "destination": "sangar",
+      "release_on": "2023-08-13",
+      "due_on": "2023-08-22",
+      "priority": 1,
+      "planned_departure": "2023-08-18",
+      "planned_route": [
+        "crossing",
+        "air_sangar"
+      ],
+      "emergency_routes": [],
+      "change_rub_t": 1000
+    }
+  ],
+  "calendar": [
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-16",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-17",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-18",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-19",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-20",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-21",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-22",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_zhatay",
+      "date": "2023-08-23",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 35,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-16",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-17",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-18",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-19",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-20",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-21",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-22",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "lena_to_sangar",
+      "date": "2023-08-23",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 20,
+      "depth_m": 1.9,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-16",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-17",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-18",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-19",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-20",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-21",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-22",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "crossing",
+      "date": "2023-08-23",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-16",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-17",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-18",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-19",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-20",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-21",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-22",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "road_zhatay",
+      "date": "2023-08-23",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 40,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-16",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-17",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-18",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-19",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-20",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-21",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-22",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    },
+    {
+      "route_id": "air_sangar",
+      "date": "2023-08-23",
+      "published_on": "2023-08-15",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 12,
+      "depth_m": null,
+      "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск"
+    }
+  ],
+  "inventory": [
+    {
+      "node": "sangar",
+      "cargo": "food",
+      "initial_t": 20,
+      "daily_consumption_t": 2,
+      "priority": 1,
+      "safety_stock_t": 4
+    },
+    {
+      "node": "sangar",
+      "cargo": "medicine",
+      "initial_t": 3,
+      "daily_consumption_t": 0.4,
+      "priority": 1,
+      "safety_stock_t": 0.8
+    },
+    {
+      "node": "zhatay",
+      "cargo": "diesel",
+      "initial_t": 35,
+      "daily_consumption_t": 4,
+      "priority": 1,
+      "safety_stock_t": 8
+    }
+  ],
+  "execution": [
+    {
+      "id": "EXEC-01",
+      "order_id": "MED-01",
+      "route_id": "crossing",
+      "quantity_t": 2,
+      "departed_on": "2023-08-15",
+      "expected_arrival_on": "2023-08-16",
+      "arrived_on": null,
+      "reported_on": "2023-08-15",
+      "cost_rub": 7500
+    }
+  ],
+  "sources": [
+    {
+      "title": "М1: однородный архив Лены / пост Якутск 3045",
+      "url": "https://level-satellite.ru/",
+      "kind": "model_observations"
+    },
+    {
+      "title": "Навигационные габариты Ленского бассейна",
+      "url": "https://www.albvvp.ru/activity/programma-obespecheniya-garantirovannykh-gabaritov-sudovykh-khodov/",
+      "kind": "navigation_reference"
+    },
+    {
+      "title": "Погода при погрузке: Open-Meteo",
+      "url": "https://open-meteo.com/en/docs",
+      "kind": "weather"
+    },
+    {
+      "title": "Все операционные числа демонстрации",
+      "url": "",
+      "kind": "synthetic"
+    }
+  ]
+}

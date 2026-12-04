@@ -1,0 +1,4 @@
+record_id,area,as_of_date,published_date,plan_thousand_t,shipped_thousand_t,delivered_thousand_t,undelivered_thousand_t_calc,delivered_percent_calc,source_id,unit_status,plan_version_status
+arctic_group_20261013,Арктическая группа Якутии,2026-10-13,2026-10-13,321.7,302.7,275.6,46.1,85.67,S02,explicit_in_source,version_not_identified
+yana_20260929,Яна,2026-09-29,2026-10-19,148.86,122.52,89.03,59.83,59.81,S03,inferred_from_cross_source_scale,version_not_identified
+indigirka_20260929,Индигирка,2026-09-29,2026-10-19,51.03,48.96,29.00,22.03,56.83,S03,inferred_from_cross_source_scale,version_not_identified

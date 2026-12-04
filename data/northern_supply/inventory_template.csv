@@ -1,0 +1,4 @@
+﻿node,cargo,initial_t,daily_consumption_t,priority,safety_stock_t
+sangar,food,20,2,1,4
+sangar,medicine,3,0.4,1,0.8
+zhatay,diesel,35,4,1,8

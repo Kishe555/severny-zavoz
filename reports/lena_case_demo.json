@@ -1,0 +1,1501 @@
+{
+  "baseline": {
+    "policy": "baseline_reactive",
+    "synthetic": true,
+    "as_of": "2023-08-15",
+    "horizon_days": 7,
+    "costs": {
+      "transport": 3015499.99165,
+      "transfer": 78249.99982499999,
+      "storage": 25506.0000075,
+      "idle": 3330.000003,
+      "revision": 35249.999899999995
+    },
+    "remaining_cost_rub": 3157835.9913855,
+    "sunk_cost_rub": 7500.0,
+    "total_cost_rub": 3165335.9913855,
+    "service": {
+      "critical_shortage_ton_days": 0.0,
+      "critical_due_gap_t": 0.0,
+      "other_shortage_ton_days": 0.0,
+      "other_due_gap_t": 0.0
+    },
+    "status": "optimal",
+    "movements": [
+      {
+        "order_id": "FUEL-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-17",
+        "arrival": "2023-08-19",
+        "quantity_t": 35.0,
+        "cost_rub": 82250.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "crossing",
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "mode": "road_ferry",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-19",
+        "quantity_t": 7.0,
+        "cost_rub": 29750.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-20",
+        "quantity_t": 15.0,
+        "cost_rub": 40500.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "MED-01",
+        "route_id": "crossing",
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "mode": "road_ferry",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-19",
+        "quantity_t": 3.0,
+        "cost_rub": 11250.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "air_sangar",
+        "origin": "yakutsk",
+        "destination": "sangar",
+        "mode": "air",
+        "departure": "2023-08-19",
+        "arrival": "2023-08-20",
+        "quantity_t": 7.0,
+        "cost_rub": 574000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "crossing",
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "mode": "road_ferry",
+        "departure": "2023-08-19",
+        "arrival": "2023-08-20",
+        "quantity_t": 12.0,
+        "cost_rub": 51000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "MED-01",
+        "route_id": "air_sangar",
+        "origin": "yakutsk",
+        "destination": "sangar",
+        "mode": "air",
+        "departure": "2023-08-19",
+        "arrival": "2023-08-20",
+        "quantity_t": 5.0,
+        "cost_rub": 407500.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "air_sangar",
+        "origin": "yakutsk",
+        "destination": "sangar",
+        "mode": "air",
+        "departure": "2023-08-20",
+        "arrival": "2023-08-21",
+        "quantity_t": 12.0,
+        "cost_rub": 984000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "crossing",
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "mode": "road_ferry",
+        "departure": "2023-08-20",
+        "arrival": "2023-08-21",
+        "quantity_t": 10.999999899999999,
+        "cost_rub": 46749.999574999994,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "air_sangar",
+        "origin": "yakutsk",
+        "destination": "sangar",
+        "mode": "air",
+        "departure": "2023-08-21",
+        "arrival": "2023-08-22",
+        "quantity_t": 10.999999899999999,
+        "cost_rub": 901999.9918,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [
+      {
+        "id": "EXEC-01",
+        "order_id": "MED-01",
+        "route_id": "crossing",
+        "quantity_t": 2,
+        "departed_on": "2023-08-15",
+        "expected_arrival_on": "2023-08-16",
+        "arrived_on": null,
+        "reported_on": "2023-08-15",
+        "cost_rub": 7500,
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "locked": true
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "FOOD-01",
+        "cargo": "food",
+        "origin": "nizhny_bestyakh",
+        "destination": "sangar",
+        "quantity_t": 30,
+        "already_delivered_t": 0.0,
+        "delivered_t": 29.9999999,
+        "on_time_t": 29.9999999,
+        "due_gap_t": 1.0000000116860974e-07,
+        "deadline_assessed": true,
+        "remaining_t": 1.0000000116860974e-07,
+        "first_arrival": "2023-08-20",
+        "complete_on": "2023-08-22",
+        "due_on": "2023-08-22",
+        "priority": 1
+      },
+      {
+        "order_id": "FUEL-01",
+        "cargo": "diesel",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "quantity_t": 50,
+        "already_delivered_t": 0.0,
+        "delivered_t": 50.0,
+        "on_time_t": 50.0,
+        "due_gap_t": 0.0,
+        "deadline_assessed": true,
+        "remaining_t": 0.0,
+        "first_arrival": "2023-08-19",
+        "complete_on": "2023-08-20",
+        "due_on": "2023-08-21",
+        "priority": 1
+      },
+      {
+        "order_id": "MED-01",
+        "cargo": "medicine",
+        "origin": "nizhny_bestyakh",
+        "destination": "sangar",
+        "quantity_t": 5,
+        "already_delivered_t": 0.0,
+        "delivered_t": 5.0,
+        "on_time_t": 5.0,
+        "due_gap_t": 0.0,
+        "deadline_assessed": true,
+        "remaining_t": 0.0,
+        "first_arrival": "2023-08-20",
+        "complete_on": "2023-08-20",
+        "due_on": "2023-08-22",
+        "priority": 1
+      }
+    ],
+    "inventory": [
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-16",
+        "stock_t": 31.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-17",
+        "stock_t": 27.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-18",
+        "stock_t": 23.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-19",
+        "stock_t": 54.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-20",
+        "stock_t": 65.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-21",
+        "stock_t": 61.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-22",
+        "stock_t": 57.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-16",
+        "stock_t": 18.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-16",
+        "stock_t": 2.6,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-17",
+        "stock_t": 16.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-17",
+        "stock_t": 2.2,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-18",
+        "stock_t": 14.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-18",
+        "stock_t": 1.7999999999999998,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-19",
+        "stock_t": 12.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-19",
+        "stock_t": 1.4,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-20",
+        "stock_t": 17.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-20",
+        "stock_t": 6.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-21",
+        "stock_t": 27.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-21",
+        "stock_t": 5.6,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-22",
+        "stock_t": 35.9999999,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-22",
+        "stock_t": 5.199999999999999,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-16",
+        "arrival": "2023-08-18",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-17",
+        "arrival": "2023-08-19",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-18",
+        "arrival": "2023-08-20",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-19",
+        "arrival": "2023-08-21",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-20",
+        "arrival": "2023-08-22",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-21",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-22",
+        "arrival": "2023-08-24",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-16",
+        "arrival": "2023-08-18",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-17",
+        "arrival": "2023-08-19",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-18",
+        "arrival": "2023-08-20",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-19",
+        "arrival": "2023-08-21",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-20",
+        "arrival": "2023-08-22",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-21",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-22",
+        "arrival": "2023-08-24",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      }
+    ],
+    "delivered_t": 84.9999999,
+    "due_gap_t": 1.0000000116860974e-07,
+    "shortage_ton_days": 0.0,
+    "air_t": 34.9999999,
+    "remaining_t": 1.0000000116860974e-07,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "b4c436c984673d36bf6e614c385b8196d452fcc5ca090625da8e8557c649188e"
+  },
+  "proposal": {
+    "policy": "optimized",
+    "synthetic": true,
+    "as_of": "2023-08-15",
+    "horizon_days": 7,
+    "costs": {
+      "transport": 309999.9994,
+      "transfer": 45299.99992000001,
+      "storage": 22526.000013499997,
+      "idle": 2330.000006,
+      "revision": 45249.999800000005
+    },
+    "remaining_cost_rub": 425405.99913949997,
+    "sunk_cost_rub": 7500.0,
+    "total_cost_rub": 432905.99913949997,
+    "service": {
+      "critical_shortage_ton_days": 0.0,
+      "critical_due_gap_t": 0.0,
+      "other_shortage_ton_days": 0.0,
+      "other_due_gap_t": 0.0
+    },
+    "status": "optimal",
+    "movements": [
+      {
+        "order_id": "FOOD-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-16",
+        "arrival": "2023-08-18",
+        "quantity_t": 30.0,
+        "cost_rub": 85500.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-16",
+        "arrival": "2023-08-18",
+        "quantity_t": 2.0000001000000003,
+        "cost_rub": 5400.0002700000005,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "MED-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-16",
+        "arrival": "2023-08-18",
+        "quantity_t": 2.9999998999999997,
+        "cost_rub": 10049.999665,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "MED-01",
+        "route_id": "road_zhatay",
+        "origin": "yakutsk",
+        "destination": "zhatay",
+        "mode": "road",
+        "departure": "2023-08-16",
+        "arrival": "2023-08-17",
+        "quantity_t": 2.0,
+        "cost_rub": 6500.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-17",
+        "arrival": "2023-08-19",
+        "quantity_t": 35.0,
+        "cost_rub": 82250.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "lena_to_sangar",
+        "origin": "zhatay",
+        "destination": "sangar",
+        "mode": "river",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-20",
+        "quantity_t": 10.0,
+        "cost_rub": 49500.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-01",
+        "route_id": "lena_to_zhatay",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "mode": "river",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-20",
+        "quantity_t": 12.999999899999999,
+        "cost_rub": 35099.999729999996,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "MED-01",
+        "route_id": "lena_to_sangar",
+        "origin": "zhatay",
+        "destination": "sangar",
+        "mode": "river",
+        "departure": "2023-08-18",
+        "arrival": "2023-08-20",
+        "quantity_t": 4.9999999,
+        "cost_rub": 27249.999454999997,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FOOD-01",
+        "route_id": "lena_to_sangar",
+        "origin": "zhatay",
+        "destination": "sangar",
+        "mode": "river",
+        "departure": "2023-08-19",
+        "arrival": "2023-08-21",
+        "quantity_t": 20.0,
+        "cost_rub": 99000.0,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [
+      {
+        "id": "EXEC-01",
+        "order_id": "MED-01",
+        "route_id": "crossing",
+        "quantity_t": 2,
+        "departed_on": "2023-08-15",
+        "expected_arrival_on": "2023-08-16",
+        "arrived_on": null,
+        "reported_on": "2023-08-15",
+        "cost_rub": 7500,
+        "origin": "nizhny_bestyakh",
+        "destination": "yakutsk",
+        "locked": true
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "FOOD-01",
+        "cargo": "food",
+        "origin": "nizhny_bestyakh",
+        "destination": "sangar",
+        "quantity_t": 30,
+        "already_delivered_t": 0.0,
+        "delivered_t": 30.0,
+        "on_time_t": 30.0,
+        "due_gap_t": 0.0,
+        "deadline_assessed": true,
+        "remaining_t": 0.0,
+        "first_arrival": "2023-08-20",
+        "complete_on": "2023-08-21",
+        "due_on": "2023-08-22",
+        "priority": 1
+      },
+      {
+        "order_id": "FUEL-01",
+        "cargo": "diesel",
+        "origin": "nizhny_bestyakh",
+        "destination": "zhatay",
+        "quantity_t": 50,
+        "already_delivered_t": 0.0,
+        "delivered_t": 50.0,
+        "on_time_t": 50.0,
+        "due_gap_t": 0.0,
+        "deadline_assessed": true,
+        "remaining_t": 0.0,
+        "first_arrival": "2023-08-18",
+        "complete_on": "2023-08-20",
+        "due_on": "2023-08-21",
+        "priority": 1
+      },
+      {
+        "order_id": "MED-01",
+        "cargo": "medicine",
+        "origin": "nizhny_bestyakh",
+        "destination": "sangar",
+        "quantity_t": 5,
+        "already_delivered_t": 0.0,
+        "delivered_t": 4.9999999,
+        "on_time_t": 4.9999999,
+        "due_gap_t": 1.0000000028043132e-07,
+        "deadline_assessed": true,
+        "remaining_t": 1.0000000028043132e-07,
+        "first_arrival": "2023-08-20",
+        "complete_on": "2023-08-20",
+        "due_on": "2023-08-22",
+        "priority": 1
+      }
+    ],
+    "inventory": [
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-16",
+        "stock_t": 31.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-17",
+        "stock_t": 27.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-18",
+        "stock_t": 25.0000001,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-19",
+        "stock_t": 56.000000099999994,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-20",
+        "stock_t": 65.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-21",
+        "stock_t": 61.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "zhatay",
+        "cargo": "diesel",
+        "date": "2023-08-22",
+        "stock_t": 57.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-16",
+        "stock_t": 18.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-16",
+        "stock_t": 2.6,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-17",
+        "stock_t": 16.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-17",
+        "stock_t": 2.2,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-18",
+        "stock_t": 14.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-18",
+        "stock_t": 1.7999999999999998,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-19",
+        "stock_t": 12.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-19",
+        "stock_t": 1.4,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-20",
+        "stock_t": 20.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-20",
+        "stock_t": 5.9999999,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-21",
+        "stock_t": 38.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-21",
+        "stock_t": 5.599999899999999,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "food",
+        "date": "2023-08-22",
+        "stock_t": 36.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 4,
+        "below_reserve": false
+      },
+      {
+        "node": "sangar",
+        "cargo": "medicine",
+        "date": "2023-08-22",
+        "stock_t": 5.1999999,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.8,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-16",
+        "arrival": "2023-08-18",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-17",
+        "arrival": "2023-08-19",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-18",
+        "arrival": "2023-08-20",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-19",
+        "arrival": "2023-08-21",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-20",
+        "arrival": "2023-08-22",
+        "capacity_t": 35,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-21",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_zhatay",
+        "date": "2023-08-22",
+        "arrival": "2023-08-24",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-16",
+        "arrival": "2023-08-18",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-17",
+        "arrival": "2023-08-19",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-18",
+        "arrival": "2023-08-20",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-19",
+        "arrival": "2023-08-21",
+        "capacity_t": 20,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-20",
+        "arrival": "2023-08-22",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-21",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "lena_to_sangar",
+        "date": "2023-08-22",
+        "arrival": "2023-08-24",
+        "capacity_t": 0.0,
+        "reason": "Закрытие / ограничение участка; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "crossing",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 40,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "road_zhatay",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-16",
+        "arrival": "2023-08-17",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-17",
+        "arrival": "2023-08-18",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-18",
+        "arrival": "2023-08-19",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-19",
+        "arrival": "2023-08-20",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-20",
+        "arrival": "2023-08-21",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-21",
+        "arrival": "2023-08-22",
+        "capacity_t": 12,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      },
+      {
+        "route_id": "air_sangar",
+        "date": "2023-08-22",
+        "arrival": "2023-08-23",
+        "capacity_t": 0.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ допущение для демонстрации; не официальный допуск",
+        "known_on": "2023-08-15"
+      }
+    ],
+    "delivered_t": 84.9999999,
+    "due_gap_t": 1.0000000028043132e-07,
+    "shortage_ton_days": 0.0,
+    "air_t": 0,
+    "remaining_t": 1.0000000028043132e-07,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "b4c436c984673d36bf6e614c385b8196d452fcc5ca090625da8e8557c649188e"
+  },
+  "same_service": true,
+  "savings_eligible": true,
+  "conditions": {
+    "engine_sha256": "f3d30266ebd16b2687bd406e77cf14c8f897bc117f30bc7fd02ac4c8a32aff20",
+    "level_policy": null,
+    "weather_enabled": false,
+    "weather_capacity": [],
+    "provenance": {}
+  },
+  "calculation_hash": "bf01a48267dd0762487a2851560aa44a6e2764504981035185ef21075e59fe00",
+  "cost_difference_rub": 2732429.992246,
+  "savings_rub": 2732429.992246,
+  "savings_percent": 86.52855942170534,
+  "changes": [
+    {
+      "order_id": "FOOD-01",
+      "changed": true,
+      "reason": "Лена: Жатай — Сангар: Закрытие / ограничение участка; мощность 0 т",
+      "requires_approval": true
+    },
+    {
+      "order_id": "FUEL-01",
+      "changed": true,
+      "reason": "Лена: Нижний Бестях — Жатай: Нужна разбивка партии по суточной мощности; Введённые условия соблюдены; мощность 35 т",
+      "requires_approval": true
+    },
+    {
+      "order_id": "MED-01",
+      "changed": true,
+      "reason": "Перенос для снижения полных расходов при сохранении сервиса",
+      "requires_approval": true
+    }
+  ],
+  "notice": "Синтетический сценарий, не фактическая экономия"
+}
