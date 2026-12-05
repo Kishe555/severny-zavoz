@@ -205,22 +205,58 @@ def _delta_t(new, old):
     return None if abs(d) < 0.5 else f"{'+' if d > 0 else '-'}{W.t(abs(d))}"
 
 
+def _share(c):
+    return '—' if c['share'] is None else f"{100 * c['share']:.0f} %"
+
+
+def priority_block(s, c):
+    """Три показателя выбора рядом: покрытие 1-й и 2-й категории и стоимость; недопоставка — сразу видна."""
+    ev = c.get('evaluation')
+    if not ev:
+        return
+    b, p = ev['baseline'], ev['proposal']
+    k = st.columns(3)
+    for col, cat in zip(k[:2], (1, 2)):
+        cp, cb = p['coverage'][str(cat)], b['coverage'][str(cat)]
+        diff = cp['covered_t'] - cb['covered_t']
+        col.metric(f'Покрытие {cat}-й категории', _share(cp),
+                   None if cp['share'] is None or abs(diff) < 0.5 else f"{diff:+,.0f} т к исходному плану".replace(',', ' '))
+        col.caption('Заявок этой категории нет.' if cp['share'] is None else
+                    f"К сроку {W.t(cp['covered_t'])} из {W.t(cp['required_t'])}; исходный план — {_share(cb)}.")
+    cost, base_cost = p['cost']['rub'], b['cost']['rub']
+    k[2].metric('Стоимость плана', 'неизвестна' if cost is None else W.rub(cost))
+    k[2].caption('; '.join(p['cost']['notes']) + '.' if p['cost']['notes'] else
+                 'По запланированным рейсам и тарифам плеч, с хранением. Исходный план — '
+                 + ('стоимость неизвестна.' if base_cost is None else W.rub(base_cost) + '.'))
+    c1 = p['coverage']['1']
+    if not c1['closed']:
+        st.error(f"Обязательная потребность 1-й категории закрыта частично: не доставлено к сроку {W.t(c1['missing_t'])} "
+                 f"из {W.t(c1['required_t'])}. Это лучший достижимый план; что, куда и почему — в таблице ниже.")
+    st.caption(f"Выбран вариант «{ev['chosen']}»: {ev['reason']}. Порядок выбора: 1-я категория → 2-я категория → "
+               'стоимость; экономия не перевешивает недопоставку.')
+    if ev['shortfalls']:
+        st.dataframe(pd.DataFrame([{'Категория': x['priority'], 'Груз': x['cargo'], 'Куда': x['destination'],
+                                    'Срок': f"{pd.Timestamp(x['due_on']):%d.%m}", 'Нужно, т': round(x['required_t']),
+                                    'Доставлено к сроку, т': round(x['delivered_t']), 'Не хватает, т': round(x['missing_t']),
+                                    'Что помешало': x['reason']} for x in ev['shortfalls']]),
+                     hide_index=True, width='stretch',
+                     column_config={'Что помешало': st.column_config.TextColumn(width='large')})
+
+
 def _kpis(h):
-    k = st.columns(4)
-    k[0].metric('Расходы в горизонте', W.rub(h['cost_prop']))
-    k[0].caption('Только хранение и ожидание: новых перевозок нет.' if not h['has_movements'] else
-                 'Все учтённые расходы; недовезённый остаток показан отдельно.')
-    k[1].metric('Доставлено вовремя', W.t(h['on_time_prop']), _delta_t(h['on_time_prop'], h['on_time_plan']))
-    k[2].metric('Недовоз к сроку', W.t(h['gap_prop']), _delta_t(h['gap_prop'], h['gap_plan']), delta_color='inverse')
-    k[3].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
+    k = st.columns(3)
+    k[0].metric('Доставлено вовремя', W.t(h['on_time_prop']), _delta_t(h['on_time_prop'], h['on_time_plan']))
+    k[1].metric('Недовоз к сроку', W.t(h['gap_prop']), _delta_t(h['gap_prop'], h['gap_plan']), delta_color='inverse')
+    k[2].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
                 None if abs(h['deficit_prop'] - h['deficit_plan']) < 0.5 else
                 f"{h['deficit_prop'] - h['deficit_plan']:+,.0f} т·сут".replace(',', ' '), delta_color='inverse')
     st.caption(f"Доставлено всего: {W.t(h['delivered_prop'])}. Осталось доставить: {W.t(h['remaining_prop'])}.")
     if h['saved_rub'] is not None:
-        st.info(f"Экономия при сопоставимом полном выполнении: {W.rub(h['saved_rub'])} ({h['saved_pct']:.1f} %).")
+        st.info(f"Экономия относительно исходного плана с той же поставкой (те же тонны по каждой заявке): "
+                f"{W.rub(h['saved_rub'])} ({h['saved_pct']:.1f} %).")
     else:
-        st.caption('Экономия не заявляется: сроки или полнота выполнения вариантов различаются. '
-                   'Условный будущий довоз не добавляется к расходам как уже построенная перевозка.')
+        st.caption('Экономия не заявляется: варианты доставляют разный объём или состав груза. '
+                   'Сравнивайте покрытие категорий; условный будущий довоз к расходам не добавляется.')
 
 
 def _maps(s, c, key):
@@ -305,13 +341,14 @@ def _timeline(s, c):
 def plan_overview(s, c, prefix, title=None):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
     h = D.headline(s, c)
+    priority_block(s, c)
     _kpis(h)
     (st.success if h['complete'] else st.warning)(W.verdict(s, c) + ('' if h['complete'] else
                                                                             ' Выполнить всё в горизонте нельзя — см. «Чего не успеваем».'))
     if not h['has_movements'] and h['remaining_prop'] > EPS:
         st.error('Поставки не выполнены. Малая сумма расходов означает отсутствие отправок, а не выгодный план.')
-    st.caption('Приоритет расчёта: дефицит и сроки грузов 1-й категории → грузы 2-й категории → довоз '
-               'просроченных обязательств → минимальные расходы. Исполненные перевозки не меняются.')
+    st.caption('Приоритет расчёта: 1-я категория (тонны к сроку, затем дефицит у получателей, затем довоз '
+               'опоздавшего) → то же для 2-й категории → минимальные расходы. Исполненные перевозки не меняются.')
     cond = D.conditions(s)
     if len(cond):
         st.markdown('##### Что случилось')
@@ -455,8 +492,11 @@ def experiments_tab():
         h = heads[name]
         with col.container(border=True):
             st.markdown(f'**{short[name]}**')
-            st.metric('Расходы корректировки', W.rub(h['cost_prop']))
-            st.caption('Экономия: ' + (W.rub(h['saved_rub']) if h['saved_rub'] is not None else 'несопоставимый сервис'))
+            ev = runs[name][1]['evaluation']['proposal']
+            cost = ev['cost']['rub']
+            st.markdown(f"1-я категория: **{_share(ev['coverage']['1'])}** · 2-я: **{_share(ev['coverage']['2'])}**  \n"
+                        f"Стоимость: **{'неизвестна' if cost is None else W.rub(cost)}**")
+            st.caption('Экономия: ' + (W.rub(h['saved_rub']) if h['saved_rub'] is not None else 'не считается — поставка отличается от исходной'))
             st.caption(f"Недовоз к сроку: {W.t(h['gap_plan'])} → **{W.t(h['gap_prop'])}**  \n"
                        f"Пути: {'**изменены**' if h['routes_changed'] else 'те же'} · "
                        f"{'план полный' if h['complete'] else 'всё выполнить нельзя'}")

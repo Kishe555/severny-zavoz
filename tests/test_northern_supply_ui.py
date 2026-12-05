@@ -27,7 +27,8 @@ class NorthernSupplyUITests(unittest.TestCase):
     def test_initial_demo_runs_real_model_and_outputs_comparison(self):
         app=self.lena()
         self.assertFalse(app.exception)
-        self.assertFalse(app.error)
+        # Красная плашка о частичном покрытии 1-й категории — намеренный вывод, а не сбой (её показывают примеры).
+        self.assertFalse([e for e in app.error if not e.value.startswith('Обязательная потребность 1-й категории')])
         self.assertIn('синтетические',app.warning[0].value.lower())
         result=app.session_state['case_result']
         self.assertTrue(result['same_service'])

@@ -35,7 +35,7 @@ def row_kind(r):
 
 
 def engine_fingerprint():
-    paths=[Path(__file__),Path(__file__).with_name('economic_planner.py')]
+    paths=[Path(__file__),Path(__file__).with_name('economic_planner.py'),Path(__file__).with_name('plan_priority.py')]
     return hashlib.sha256(b''.join(path.read_bytes() for path in paths)).hexdigest()
 
 
@@ -453,24 +453,30 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
                 if fixed>n['handling_capacity_t_day']+EPS:
                     raise ValueError(f'{nid}: уже отправленный груз превышает введённую обработку')
                 lp.inequality(dict(handling),n['handling_capacity_t_day']-fixed)
-    # The same service-first M3 primitive is applied in strict priority order.
-    # Backlog is cumulative, so its sum has units t*days; monetary costs come last.
+    # Strict priorities, applied one after another (see okno/plan_priority.py):
+    # all of category 1 first, then category 2, money last. Within a category:
+    #   1) uncovered tonnes — not delivered by the deadline; for a deadline after the
+    #      horizon, not delivered within the horizon (the same metric the UI shows);
+    #   2) consumer shortage, t*days;
+    #   3) late delivery of what missed its deadline (still better than never).
+    # Without step 1 for far deadlines, "ship nothing" was the cheapest plan.
+    for o in s['orders']:
+        if day(o['due_on'])>dates[-1]:
+            idx=lp.var(); deadline_groups[o['priority']].append(idx)
+            lp.inequality({inv[(o['id'],o['destination'],h-1)]:-1,idx:-1},
+                          -(o['quantity_t']-state['delivered'][o['id']]))
     stages=[]
-    for name,indices in [('critical_shortage_ton_days',groups[1]),('critical_due_gap_t',deadline_groups[1]),
-                         ('other_shortage_ton_days',groups[2]),('other_due_gap_t',deadline_groups[2])]:
-        aggregate=lp.var()
-        lp.equality({aggregate:1,**{i:-1 for i in indices}},0)
-        stages.append((name,aggregate))
-    # Missing an already expired deadline cannot be repaired, but the cargo must
-    # still be delivered when possible. Keep all existing service priorities,
-    # then minimize the remaining due cargo before optimizing money.
-    for priority in (1, 2):
-        eligible=[o for o in s['orders'] if o['priority']==priority and day(o['due_on'])<=dates[-1]]
-        if eligible:
+    for priority,prefix in ((1,'critical'),(2,'other')):
+        late=[o for o in s['orders'] if o['priority']==priority and day(o['due_on'])<=dates[-1]]
+        plan=[(f'{prefix}_due_gap_t',{i:-1 for i in deadline_groups[priority]},0.),
+              (f'{prefix}_shortage_ton_days',{i:-1 for i in groups[priority]},0.)]
+        if late:
+            plan.append((f'remaining_due_priority_{priority}_t',{inv[(o['id'],o['destination'],h-1)]:1 for o in late},
+                         sum(o['quantity_t']-state['delivered'][o['id']] for o in late)))
+        for name,row,rhs in plan:
             aggregate=lp.var()
-            lp.equality({aggregate:1, **{inv[(o['id'],o['destination'],h-1)]:1 for o in eligible}},
-                        sum(o['quantity_t']-state['delivered'][o['id']] for o in eligible))
-            stages.append((f'remaining_due_priority_{priority}_t',aggregate))
+            lp.equality({aggregate:1,**row},rhs)
+            stages.append((name,aggregate))
     upper=np.array(lp.upper,dtype=float); objective=np.array(lp.cost,dtype=float)
     service={}
     for name,idx in stages:
@@ -536,7 +542,8 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
     return dict(policy='baseline_reactive' if baseline else 'optimized',synthetic=s['synthetic'],as_of=s['as_of'],
                 horizon_days=h,costs=costs,remaining_cost_rub=total,sunk_cost_rub=state['sunk_cost_rub'],
                 total_cost_rub=total+state['sunk_cost_rub'],service=service,
-                status=('optimal_with_unavoidable_shortfall' if sum(service.values())>=EPS else
+                status=('optimal_with_unavoidable_shortfall' if sum(v for k,v in service.items() if not k.endswith('_due_gap_t'))
+                        +sum(r['due_gap_t'] for r in summaries)>=EPS else
                         'partial_horizon' if deferred>=max(1e-5,sum(o['quantity_t'] for o in s['orders'])*1e-8) else 'optimal'),
                 horizon_end=dates[-1].isoformat(),
                 orders_outside_horizon=[o['id'] for o in s['orders'] if day(o['due_on'])>dates[-1]],
@@ -564,11 +571,26 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
         # recommendations to reshuffle an agreed loading schedule.
         proposal=deepcopy(baseline)
         proposal['policy']='optimized'
+    # Both variants pass the shared plan check (okno/plan_priority.py): coverage is
+    # recounted from the planned trips, cost from route tariffs. The proposal is shown
+    # only if it is not worse by the priorities 1st category → 2nd category → cost.
+    from . import plan_priority as PP
+    conditions_only={k:v for k,v in kwargs.items() if k in ('level_policy','weather_capacity')}
+    ev_base=PP.evaluate(scenario,baseline,'Исходный план',**conditions_only)
+    ev_prop=PP.evaluate(scenario,proposal,'Корректировка',**conditions_only)
+    chosen,why=PP.select([ev_base,ev_prop])
+    if chosen is ev_base and not unchanged:
+        proposal=deepcopy(baseline); proposal['policy']='optimized'; unchanged=True
+        ev_prop=dict(ev_base,name='Корректировка')
+    saving,saving_note=PP.comparable_savings(ev_base,ev_prop)
     service_complete=(all(v<EPS for v in baseline['service'].values())
                       and all(v<EPS for v in proposal['service'].values())
                       and baseline['remaining_t']<EPS and proposal['remaining_t']<EPS)
-    savings_eligible=bool(same_service and service_complete)
+    savings_eligible=saving is not None
     difference=baseline['remaining_cost_rub']-proposal['remaining_cost_rub']
+    evaluation=dict(baseline=ev_base,proposal=ev_prop,chosen=chosen['name'],reason=why,saving_note=saving_note,
+                    service_complete=service_complete,
+                    shortfalls=PP.shortfalls(scenario,ev_prop,capacity_audit=proposal['capacity']))
     changes=[]
     caps={(r['route_id'],r['date']):r for r in proposal['capacity']}
     routes={r['id']:r for r in scenario['routes']}
@@ -590,10 +612,10 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
                     provenance=condition_provenance or {})
     calculation_hash=hashlib.sha256(json.dumps(dict(scenario=scenario,conditions=conditions),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return dict(baseline=baseline,proposal=proposal,same_service=bool(same_service),
-                kept_original_plan=unchanged,cost_tolerance_rub=cost_tolerance,
+                kept_original_plan=unchanged,cost_tolerance_rub=cost_tolerance,evaluation=evaluation,
                 savings_eligible=savings_eligible,
                 conditions=conditions,calculation_hash=calculation_hash,
-                cost_difference_rub=difference,savings_rub=difference if savings_eligible else None,
-                savings_percent=100*difference/baseline['remaining_cost_rub'] if savings_eligible and baseline['remaining_cost_rub'] else None,
+                cost_difference_rub=difference,savings_rub=saving,
+                savings_percent=100*saving/baseline['remaining_cost_rub'] if savings_eligible and baseline['remaining_cost_rub'] else None,
                 changes=changes,notice='Синтетический сценарий, не фактическая экономия' if scenario['synthetic'] else
                 'Расчёт по данным оператора, не подтверждение фактического эффекта')
