@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from okno.map_weather import WeatherService
 from okno.navigation import NavigationService
+from okno.route_atlas import load_atlas, journey_geojson
 
 ROOT = Path(__file__).resolve().parent
 NETWORK_PATH = ROOT / "data/routes/yakutia.json"
@@ -78,7 +79,7 @@ def create_app(weather=None, navigation=None):
             weather.stop()
             navigation.stop()
 
-    app = FastAPI(title="Северный завоз · Карта бассейнов", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="Северный завоз · Пути доставки", version="0.3.0", lifespan=lifespan)
     app.state.weather = weather
     app.state.navigation = navigation
 
@@ -96,6 +97,20 @@ def create_app(weather=None, navigation=None):
     def get_geojson():
         return JSONResponse(as_geojson(load_network()), media_type="application/geo+json",
                             headers={"Content-Disposition": 'attachment; filename="yakutia-reference-network.geojson"'})
+
+    @app.get('/api/atlas')
+    def get_atlas():
+        return JSONResponse(load_atlas(), headers={'Cache-Control': 'no-store'})
+
+    @app.get('/api/atlas/journeys/{journey_id}.geojson')
+    def get_journey(journey_id: str):
+        catalogue = load_atlas()
+        try:
+            data = journey_geojson(catalogue, journey_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return JSONResponse(data, media_type='application/geo+json', headers={
+            'Content-Disposition': 'attachment; filename="yakutia-delivery-route.geojson"'})
 
     @app.get("/api/weather")
     def get_weather():

@@ -1,0 +1,1596 @@
+{
+  "schema_version": 1,
+  "title": "Пути доставки в Якутии",
+  "checked_at": "2026-12-05",
+  "geometry_notice": "Примерные схемы доставки по опубликованным направлениям. Географические линии рек — Natural Earth, не фарватеры. Точки — центры населённых пунктов или подписанные ориентиры; точные терминалы не заданы.",
+  "scope_notice": "Карта объясняет пути и смену транспорта. Стоимость, сроки и оперативные ограничения в этой версии не рассчитываются.",
+  "basins": [
+    {
+      "id": "lena",
+      "name": "Лена и притоки",
+      "color": "#398ea9",
+      "river_ids": [
+        "lena",
+        "aldan",
+        "vilyuy"
+      ]
+    },
+    {
+      "id": "yana",
+      "name": "Яна",
+      "color": "#4b9b8d",
+      "river_ids": [
+        "yana"
+      ]
+    },
+    {
+      "id": "indigirka",
+      "name": "Индигирка",
+      "color": "#7e8eb2",
+      "river_ids": [
+        "indigirka"
+      ]
+    },
+    {
+      "id": "kolyma",
+      "name": "Колыма",
+      "color": "#537d9c",
+      "river_ids": [
+        "kolyma"
+      ]
+    },
+    {
+      "id": "olenek",
+      "name": "Оленёк",
+      "color": "#87a26a",
+      "river_ids": [
+        "olenek"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "berkakit",
+      "name": "Беркакит",
+      "lat": 56.57544,
+      "lon": 124.77012,
+      "role": "Железнодорожный вход в Якутию",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2026777&language=ru"
+    },
+    {
+      "id": "tommot",
+      "name": "Томмот",
+      "lat": 58.95717,
+      "lon": 126.29158,
+      "role": "Промежуточный железнодорожный узел",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2015179&language=ru"
+    },
+    {
+      "id": "nizhny_bestyakh",
+      "name": "Нижний Бестях",
+      "lat": 61.96551,
+      "lon": 129.92226,
+      "role": "Входной узел: железная дорога, обработка грузов и автодоставка через Лену",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019167&language=ru"
+    },
+    {
+      "id": "yakutsk",
+      "name": "Якутск",
+      "lat": 62.03114,
+      "lon": 129.72289,
+      "role": "Городской грузовой узел: автомобильная, речная и авиационная доставка",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013159&language=ru"
+    },
+    {
+      "id": "tiksi",
+      "name": "Тикси",
+      "lat": 71.69075,
+      "lon": 128.86523,
+      "role": "Опорный пункт у моря Лаптевых",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2015306&language=ru"
+    },
+    {
+      "id": "batagay",
+      "name": "Батагай",
+      "lat": 67.65501,
+      "lon": 134.63821,
+      "role": "Получатель в Верхоянском районе",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2027044&language=ru"
+    },
+    {
+      "id": "ust_kuyga",
+      "name": "Усть-Куйга",
+      "lat": 70.00208,
+      "lon": 135.54877,
+      "role": "Речной получатель и отправление зимнего автодовоза",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013921&language=ru"
+    },
+    {
+      "id": "chokurdakh",
+      "name": "Чокурдах",
+      "lat": 70.61828,
+      "lon": 147.89693,
+      "role": "Опорный пункт нижней Индигирки",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2126123&language=ru"
+    },
+    {
+      "id": "belaya_gora",
+      "name": "Белая Гора",
+      "lat": 68.53823,
+      "lon": 146.1852,
+      "role": "Получатель на Индигирке",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2126785&language=ru"
+    },
+    {
+      "id": "nizhneyansk",
+      "name": "Нижнеянск",
+      "lat": 71.4403,
+      "lon": 136.13585,
+      "role": "Перевалка и снабжение получателей Яны",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019184&language=ru"
+    },
+    {
+      "id": "dzhebariki_khaya",
+      "name": "Джебарики-Хая",
+      "lat": 62.21084,
+      "lon": 135.84875,
+      "role": "Пункт отправления угля; координата посёлка",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2024626&language=ru"
+    },
+    {
+      "id": "ust_kut",
+      "name": "Усть-Кут",
+      "lat": 56.7979,
+      "lon": 105.78657,
+      "role": "Внешний речной вход: Усть-Кут / Осетрово",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013923&language=ru"
+    },
+    {
+      "id": "kirensk",
+      "name": "Киренск",
+      "lat": 57.7756,
+      "lon": 108.11535,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2022083&language=ru"
+    },
+    {
+      "id": "vitim",
+      "name": "Витим",
+      "lat": 59.44326,
+      "lon": 112.56993,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013375&language=ru"
+    },
+    {
+      "id": "peleduy",
+      "name": "Пеледуй",
+      "lat": 59.62889,
+      "lon": 112.74056,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018069&language=ru"
+    },
+    {
+      "id": "lensk",
+      "name": "Ленск",
+      "lat": 60.72383,
+      "lon": 114.93447,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2020838&language=ru"
+    },
+    {
+      "id": "olekminsk",
+      "name": "Олёкминск",
+      "lat": 60.3743,
+      "lon": 120.4203,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018571&language=ru"
+    },
+    {
+      "id": "zhatay",
+      "name": "Жатай",
+      "lat": 62.16263,
+      "lon": 129.83406,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2012570&language=ru"
+    },
+    {
+      "id": "sangar",
+      "name": "Сангар",
+      "lat": 63.92405,
+      "lon": 127.46744,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2017215&language=ru"
+    },
+    {
+      "id": "zhigansk",
+      "name": "Жиганск",
+      "lat": 66.76804,
+      "lon": 123.37658,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2012530&language=ru"
+    },
+    {
+      "id": "kyusyur",
+      "name": "Кюсюр",
+      "lat": 70.68814,
+      "lon": 127.36362,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2020954&language=ru"
+    },
+    {
+      "id": "khandyga",
+      "name": "Хандыга",
+      "lat": 62.65302,
+      "lon": 135.56648,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2022773&language=ru"
+    },
+    {
+      "id": "kysyl_syr",
+      "name": "Кысыл-Сыр",
+      "lat": 63.89482,
+      "lon": 122.7654,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2021017&language=ru"
+    },
+    {
+      "id": "vilyuysk",
+      "name": "Вилюйск",
+      "lat": 63.75136,
+      "lon": 121.63292,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013392&language=ru"
+    },
+    {
+      "id": "nyurba",
+      "name": "Нюрба",
+      "lat": 63.28431,
+      "lon": 118.34975,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018735&language=ru"
+    },
+    {
+      "id": "mirny",
+      "name": "Мирный",
+      "lat": 62.53528,
+      "lon": 113.96111,
+      "role": "Транспортный пункт Якутии",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2019951&language=ru"
+    },
+    {
+      "id": "udachny",
+      "name": "Удачный",
+      "lat": 66.42989,
+      "lon": 112.4021,
+      "role": "Транспортный пункт Якутии",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2014624&language=ru"
+    },
+    {
+      "id": "olenek",
+      "name": "Оленёк",
+      "lat": 68.50472,
+      "lon": 112.4485,
+      "role": "Получатель автомобильных и авиационных грузов",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018567&language=ru"
+    },
+    {
+      "id": "zyryanka",
+      "name": "Зырянка",
+      "lat": 65.73539,
+      "lon": 150.89388,
+      "role": "Речной пункт отправления угля на Колыме",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2119283&language=ru"
+    },
+    {
+      "id": "srednekolymsk",
+      "name": "Среднеколымск",
+      "lat": 67.45588,
+      "lon": 153.704,
+      "role": "Транспортный пункт Якутии",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2121025&language=ru"
+    },
+    {
+      "id": "chersky",
+      "name": "Черский",
+      "lat": 68.75322,
+      "lon": 161.331,
+      "role": "Узел Нижней Колымы: Черский и порт Зелёный Мыс",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2126199&language=ru"
+    },
+    {
+      "id": "aldan",
+      "name": "Алдан",
+      "lat": 58.61232,
+      "lon": 125.40002,
+      "role": "Транспортный пункт Якутии",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2027968&language=ru"
+    },
+    {
+      "id": "topolinoe",
+      "name": "Тополиное",
+      "lat": 64.0749189,
+      "lon": 135.970239,
+      "role": "Промежуточный пункт опубликованного зимнего пути на Батагай",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://www.openstreetmap.org/way/1308274889"
+    },
+    {
+      "id": "lena_mouth",
+      "name": "Дельта Лены",
+      "lat": 72.294379,
+      "lon": 126.689708,
+      "role": "Географический ориентир перехода река — море; не порт и не место обязательной перегрузки",
+      "coordinate_kind": "geographic_reference",
+      "coordinate_source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    }
+  ],
+  "gauges": [
+    {
+      "id": "gauge-3821",
+      "name": "Кюсюр",
+      "river": "Лена",
+      "station_code": "3821",
+      "basin_id": "lena",
+      "lat": 70.68,
+      "lon": 127.39,
+      "coordinate_source": "https://doi.org/10.1029/2006JG000370",
+      "source_ids": [
+        "arcticgro",
+        "gauge-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1936-01-01",
+      "last_date": "2026-01-17",
+      "last_value": 4840.0,
+      "last_flag": "P",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 32701,
+      "missing_rows": 189,
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+    },
+    {
+      "id": "gauge-3861",
+      "name": "Юбилейная",
+      "river": "Яна",
+      "station_code": "3861",
+      "basin_id": "yana",
+      "lat": 70.77,
+      "lon": 136.08,
+      "coordinate_source": "https://doi.org/10.1029/2006JG000370",
+      "source_ids": [
+        "arcticgro",
+        "gauge-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1978-01-01",
+      "last_date": "2026-01-31",
+      "last_value": 3.74,
+      "last_flag": "P",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 10335,
+      "missing_rows": 7228,
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+    },
+    {
+      "id": "gauge-3489",
+      "name": "Индигирский",
+      "river": "Индигирка",
+      "station_code": "3489",
+      "basin_id": "indigirka",
+      "lat": 64.53,
+      "lon": 143.12,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "arcticgro",
+        "indigirka-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1993-01-01",
+      "last_date": "2025-12-10",
+      "last_value": 30.0,
+      "last_flag": "P",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 5368,
+      "missing_rows": 6664,
+      "scope_note": "Пост находится значительно выше нижнего участка Чокурдах — Белая Гора."
+    },
+    {
+      "id": "gauge-3811",
+      "name": "7,5 км ниже устья р. Бур (Buur)",
+      "river": "Оленёк",
+      "station_code": "3811",
+      "basin_id": "olenek",
+      "lat": 71.85,
+      "lon": 123.65,
+      "coordinate_source": "https://doi.org/10.1029/2006JG000370",
+      "source_ids": [
+        "arcticgro",
+        "gauge-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1991-01-01",
+      "last_date": "2026-01-31",
+      "last_value": 28.0,
+      "last_flag": "P",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 6240,
+      "missing_rows": 6575,
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+    },
+    {
+      "id": "gauge-1802",
+      "name": "Колымское",
+      "river": "Колыма",
+      "station_code": "1802",
+      "basin_id": "kolyma",
+      "lat": 68.73,
+      "lon": 158.72,
+      "coordinate_source": "https://doi.org/10.1029/2006JG000370",
+      "source_ids": [
+        "arcticgro",
+        "gauge-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1978-01-01",
+      "last_date": "2026-01-31",
+      "last_value": 586.0,
+      "last_flag": "P",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 15367,
+      "missing_rows": 2196,
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+    },
+    {
+      "id": "gauge-1801",
+      "name": "Среднеколымск",
+      "river": "Колыма",
+      "station_code": "1801",
+      "basin_id": "kolyma",
+      "lat": 67.47,
+      "lon": 153.69,
+      "coordinate_source": "https://doi.org/10.1029/2006JG000370",
+      "source_ids": [
+        "arcticgro",
+        "gauge-coordinates"
+      ],
+      "variable": "discharge_m3s",
+      "units": "м³/с",
+      "first_date": "1927-06-03",
+      "last_date": "2021-12-31",
+      "last_value": 524.0,
+      "last_flag": "A",
+      "version": "v20261104",
+      "checked_at": "2026-12-05",
+      "records": 27164,
+      "missing_rows": 7382,
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "rail-yakutsk",
+      "name": "Беркакит → Якутск: поезд, автомобиль и паром",
+      "origin": "berkakit",
+      "destination": "yakutsk",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "berkakit",
+          "destination": "nizhny_bestyakh",
+          "mode": "rail",
+          "title": "По железной дороге до Нижнего Бестяха",
+          "source_ids": [
+            "rail"
+          ],
+          "via": [
+            "aldan",
+            "tommot"
+          ],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "nizhny_bestyakh",
+          "destination": "yakutsk",
+          "mode": "road_ferry",
+          "title": "Автомобиль с паромной переправой через Лену",
+          "source_ids": [
+            "tlc"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Груз может оставаться в автомобиле на пароме. Отдельная перегрузка на судно не предполагается.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Железнодорожная доставка до входного узла, перегрузка на автомобиль и доставка через Лену до городского получателя.",
+      "source_ids": [
+        "rail",
+        "tlc"
+      ],
+      "evidence": "documented",
+      "transitions": [
+        {
+          "after_leg": 0,
+          "at": "nizhny_bestyakh",
+          "title": "Вагон → автомобиль",
+          "description": "В ТЛЦ опубликована переработка по схеме «вагон — автомашина». Конкретный склад получателя не выбран.",
+          "source_ids": [
+            "tlc"
+          ],
+          "cargo_transshipment": true,
+          "kind": "cargo_transfer",
+          "confirmed": true
+        }
+      ],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "rail-yakutsk-ice",
+      "name": "Беркакит → Якутск: поезд и ледовая переправа",
+      "origin": "berkakit",
+      "destination": "yakutsk",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "berkakit",
+          "destination": "nizhny_bestyakh",
+          "mode": "rail",
+          "title": "По железной дороге до Нижнего Бестяха",
+          "source_ids": [
+            "rail"
+          ],
+          "via": [
+            "aldan",
+            "tommot"
+          ],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "nizhny_bestyakh",
+          "destination": "yakutsk",
+          "mode": "winter",
+          "title": "Автомобиль через ледовую переправу на Лене",
+          "source_ids": [
+            "tlc"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Сезонный вариант. Работа переправы сегодня на этой карте не проверяется.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Зимняя схема того же входного направления. Ледовая переправа показана отдельно от паромного варианта.",
+      "source_ids": [
+        "rail",
+        "tlc"
+      ],
+      "evidence": "documented",
+      "transitions": [
+        {
+          "after_leg": 0,
+          "at": "nizhny_bestyakh",
+          "title": "Вагон → автомобиль",
+          "description": "Перегрузка с железной дороги на автомобиль; затем сезонная переправа.",
+          "source_ids": [
+            "tlc"
+          ],
+          "cargo_transshipment": true,
+          "kind": "cargo_transfer",
+          "confirmed": true
+        }
+      ],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "road-bestyakh",
+      "name": "Нижний Бестях → Якутск: автомобиль и паром",
+      "origin": "nizhny_bestyakh",
+      "destination": "yakutsk",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "nizhny_bestyakh",
+          "destination": "yakutsk",
+          "mode": "road_ferry",
+          "title": "Автодоставка через Лену",
+          "source_ids": [
+            "tlc"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Переправа автомобиля на пароме не означает обязательной перегрузки самого груза.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Локальная доставка со станции и перегрузочных площадок Нижнего Бестяха до получателя в Якутске.",
+      "source_ids": [
+        "tlc"
+      ],
+      "evidence": "documented",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "winter-yana-coal",
+      "name": "Джебарики-Хая → Батагай: зимний путь",
+      "origin": "dzhebariki_khaya",
+      "destination": "batagay",
+      "basin_ids": [
+        "lena",
+        "yana"
+      ],
+      "legs": [
+        {
+          "origin": "dzhebariki_khaya",
+          "destination": "batagay",
+          "mode": "winter",
+          "title": "Зимняя автомобильная цепочка через Тополиное",
+          "source_ids": [
+            "coal"
+          ],
+          "via": [
+            "topolinoe"
+          ],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Опубликованная альтернатива водному завозу угля: через Тополиное по дороге «Яна».",
+      "source_ids": [
+        "coal"
+      ],
+      "evidence": "documented",
+      "transitions": [],
+      "cargo": "Уголь",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "winter-olenek",
+      "name": "Якутск → Оленёк: автозимник",
+      "origin": "yakutsk",
+      "destination": "olenek",
+      "basin_ids": [
+        "lena",
+        "olenek"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "olenek",
+          "mode": "winter",
+          "title": "Автозимник: опубликованное направление услуги",
+          "source_ids": [
+            "auto-services"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Перевозчик публикует начало и конец. Промежуточные точки и точный трек этим источником не подтверждены.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление включено перевозчиком в раздел «Автозимник». На карте показана схема направления, не трасса дороги.",
+      "source_ids": [
+        "auto-services"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "winter-kolyma",
+      "name": "Якутск → Среднеколымск: автозимник",
+      "origin": "yakutsk",
+      "destination": "srednekolymsk",
+      "basin_ids": [
+        "lena",
+        "kolyma"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "srednekolymsk",
+          "mode": "winter",
+          "title": "Сезонное автомобильное направление",
+          "source_ids": [
+            "auto-services"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Детальная последовательность дорог и переправ не опубликована в использованном перечне.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Опубликованное направление зимней автодоставки; конкретная трасса и промежуточные перегрузки требуют данных перевозчика.",
+      "source_ids": [
+        "auto-services"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "road-vilyuysk",
+      "name": "Якутск → Вилюйск: автодоставка",
+      "origin": "yakutsk",
+      "destination": "vilyuysk",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "vilyuysk",
+          "mode": "road",
+          "title": "Автомобильное направление Якутск — Вилюйск",
+          "source_ids": [
+            "auto-services"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Точный трек дороги и внутренних переправ не загружен.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление опубликовано в разделе автоперевозок, отдельно от автозимников. Это не утверждение о доступности всех переправ круглый год.",
+      "source_ids": [
+        "auto-services"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "rail-tiksi",
+      "name": "Беркакит → Тикси: железная дорога и Лена",
+      "origin": "berkakit",
+      "destination": "tiksi",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "berkakit",
+          "destination": "nizhny_bestyakh",
+          "mode": "rail",
+          "title": "По железной дороге до Нижнего Бестяха",
+          "source_ids": [
+            "rail"
+          ],
+          "via": [
+            "aldan",
+            "tommot"
+          ],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "nizhny_bestyakh",
+          "destination": "tiksi",
+          "mode": "river",
+          "title": "Речное продолжение вниз по Лене",
+          "source_ids": [
+            "river-service",
+            "lorp"
+          ],
+          "via": [
+            "yakutsk",
+            "zhatay",
+            "sangar",
+            "zhigansk",
+            "kyusyur"
+          ],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "lena"
+          },
+          "note": "Пункты вдоль реки — ориентиры. Остановка и выгрузка в каждом из них не предполагаются.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Собранная справочная цепочка из отдельно опубликованных железнодорожного и речного направлений. Сквозной рейс и технология перевалки не подтверждены.",
+      "source_ids": [
+        "rail",
+        "tlc",
+        "river-service",
+        "lorp"
+      ],
+      "evidence": "assembled",
+      "transitions": [
+        {
+          "after_leg": 0,
+          "at": "nizhny_bestyakh",
+          "title": "Стыковка железной дороги с речной доставкой",
+          "description": "Для этой собранной схемы необходима перегрузка. Точный терминал и технология передачи груза требуют подтверждения.",
+          "source_ids": [
+            "rail",
+            "tlc",
+            "river-service"
+          ],
+          "cargo_transshipment": true,
+          "kind": "cargo_transfer",
+          "confirmed": false
+        }
+      ],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-upper",
+      "name": "Усть-Кут → Якутск: верхняя и средняя Лена",
+      "origin": "ust_kut",
+      "destination": "yakutsk",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "ust_kut",
+          "destination": "yakutsk",
+          "mode": "river",
+          "title": "Вниз по Лене из района Осетрово",
+          "source_ids": [
+            "river-service",
+            "lorp"
+          ],
+          "via": [
+            "kirensk",
+            "vitim",
+            "peleduy",
+            "lensk",
+            "olekminsk"
+          ],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "lena"
+          },
+          "note": "Промежуточные пункты показывают географию пути; обязательные остановки конкретной партии не заданы.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Речной вход в Якутию из Усть-Кута / Осетрово и продолжение к Якутску.",
+      "source_ids": [
+        "river-service",
+        "lorp"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-lower",
+      "name": "Якутск → Тикси: нижняя Лена",
+      "origin": "yakutsk",
+      "destination": "tiksi",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "tiksi",
+          "mode": "river",
+          "title": "Вниз по Лене к морскому узлу",
+          "source_ids": [
+            "river-service",
+            "lorp"
+          ],
+          "via": [
+            "zhatay",
+            "sangar",
+            "zhigansk",
+            "kyusyur"
+          ],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "lena"
+          },
+          "note": "Подход к Тикси показан обзорным соединением с речной сетью, не портовым судовым ходом.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Основное речное направление к северному опорному пункту. Сангар, Жиганск и Кюсюр отмечены как ориентиры вдоль реки.",
+      "source_ids": [
+        "river-service",
+        "lorp"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-sangar",
+      "name": "Якутск → Сангар: по Лене",
+      "origin": "yakutsk",
+      "destination": "sangar",
+      "basin_ids": [
+        "lena"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "sangar",
+          "mode": "river",
+          "title": "Речное направление через район Жатая",
+          "source_ids": [
+            "river-service"
+          ],
+          "via": [
+            "zhatay"
+          ],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "lena"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Короткий пример речного направления в центральной Якутии.",
+      "source_ids": [
+        "river-service"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "yana-water-winter",
+      "name": "Джебарики-Хая → Батагай: вода и зимник",
+      "origin": "dzhebariki_khaya",
+      "destination": "batagay",
+      "basin_ids": [
+        "lena",
+        "yana"
+      ],
+      "legs": [
+        {
+          "origin": "dzhebariki_khaya",
+          "destination": "lena_mouth",
+          "mode": "river",
+          "title": "По Алдану и Лене к морю",
+          "source_ids": [
+            "coal",
+            "natural-earth"
+          ],
+          "via": [
+            "sangar",
+            "zhigansk",
+            "kyusyur"
+          ],
+          "geometry_spec": {
+            "kind": "river_pair",
+            "river_ids": [
+              "aldan",
+              "lena"
+            ],
+            "junction": [
+              129.383718,
+              63.489936
+            ]
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "lena_mouth",
+          "destination": "nizhneyansk",
+          "mode": "sea",
+          "title": "Море Лаптевых и подход к Нижнеянску",
+          "source_ids": [
+            "coal"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "sea",
+            "via_coordinates": [
+              [
+                129.0,
+                72.9
+              ],
+              [
+                134.0,
+                72.6
+              ],
+              [
+                136.9,
+                72.0
+              ],
+              [
+                136.55,
+                71.8
+              ]
+            ]
+          },
+          "note": "Географическая схема. Устье реки и морской подход не детализированы как судовой ход.",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "nizhneyansk",
+          "destination": "ust_kuyga",
+          "mode": "river",
+          "title": "Вверх по Яне до Усть-Куйги",
+          "source_ids": [
+            "coal"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "yana"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        },
+        {
+          "origin": "ust_kuyga",
+          "destination": "batagay",
+          "mode": "winter",
+          "title": "Дальнейшая доставка автомобилем по зимнику",
+          "source_ids": [
+            "coal"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "waypoints"
+          },
+          "note": "Сезонное продолжение после водного завоза; это не один непрерывный рейс.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Опубликованная цепочка угольного снабжения Верхоянского района: речной и морской завоз, перевалка в Нижнеянске, затем речная доставка и зимний автодовоз.",
+      "source_ids": [
+        "coal"
+      ],
+      "evidence": "documented",
+      "transitions": [
+        {
+          "after_leg": 0,
+          "at": "lena_mouth",
+          "title": "Река → море",
+          "description": "Меняется акватория. Судно класса «река — море» может продолжить путь без перегрузки груза.",
+          "source_ids": [
+            "coal"
+          ],
+          "cargo_transshipment": false,
+          "kind": "waterway_change",
+          "confirmed": true
+        },
+        {
+          "after_leg": 1,
+          "at": "nizhneyansk",
+          "title": "Перевалка в Нижнеянске",
+          "description": "Источник прямо указывает перевалку и дальнейшую водную перевозку угля в Усть-Куйгу.",
+          "source_ids": [
+            "coal"
+          ],
+          "cargo_transshipment": true,
+          "kind": "cargo_transfer",
+          "confirmed": true
+        },
+        {
+          "after_leg": 2,
+          "at": "ust_kuyga",
+          "title": "Речная доставка → зимний автодовоз",
+          "description": "В Усть-Куйге груз передаётся для доставки автомобилем после начала зимних перевозок. Период хранения не задан.",
+          "source_ids": [
+            "coal"
+          ],
+          "cargo_transshipment": true,
+          "kind": "seasonal_transfer",
+          "confirmed": true
+        }
+      ],
+      "cargo": "Уголь",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "indigirka-river",
+      "name": "Чокурдах → Белая Гора: по Индигирке",
+      "origin": "chokurdakh",
+      "destination": "belaya_gora",
+      "basin_ids": [
+        "indigirka"
+      ],
+      "legs": [
+        {
+          "origin": "chokurdakh",
+          "destination": "belaya_gora",
+          "mode": "river",
+          "title": "Речной участок к Белой Горе",
+          "source_ids": [
+            "navigation-reference"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "indigirka"
+          },
+          "note": "",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Справочный водный участок бассейна Индигирки. Срок и доступность конкретной перевозки здесь не рассчитываются.",
+      "source_ids": [
+        "navigation-reference"
+      ],
+      "evidence": "documented",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "kolyma-coal",
+      "name": "Зырянка → Черский / Зелёный Мыс: по Колыме",
+      "origin": "zyryanka",
+      "destination": "chersky",
+      "basin_ids": [
+        "kolyma"
+      ],
+      "legs": [
+        {
+          "origin": "zyryanka",
+          "destination": "chersky",
+          "mode": "river",
+          "title": "Перевозка угля вниз по Колыме",
+          "source_ids": [
+            "kolyma"
+          ],
+          "via": [
+            "srednekolymsk"
+          ],
+          "geometry_spec": {
+            "kind": "river",
+            "river_id": "kolyma"
+          },
+          "note": "Среднеколымск — ориентир по пути. Черский обозначает район портового узла, не точное положение причала Зелёного Мыса.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Грузовое направление, подтверждённое историческим сообщением ЛОРП о перевозках угля.",
+      "source_ids": [
+        "kolyma"
+      ],
+      "evidence": "documented",
+      "transitions": [],
+      "cargo": "Уголь",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "air-kuyga",
+      "name": "Якутск → Усть-Куйга: авиадоставка",
+      "origin": "yakutsk",
+      "destination": "ust_kuyga",
+      "basin_ids": [
+        "lena",
+        "yana"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "mode": "air",
+          "title": "Авиационное направление из Якутска",
+          "source_ids": [
+            "air-directions",
+            "air-service"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "air"
+          },
+          "note": "Центры населённых пунктов обозначают авиационные узлы; линия не является траекторией рейса. Перечень направлений 2024 года, расписание и наличие грузового места не проверяются.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление присутствует в опубликованном перечне грузовой авиадоставки. Состав услуг и доступность требуют подтверждения перевозчиком.",
+      "source_ids": [
+        "air-directions",
+        "air-service"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "air-white",
+      "name": "Якутск → Белая Гора: авиадоставка",
+      "origin": "yakutsk",
+      "destination": "belaya_gora",
+      "basin_ids": [
+        "lena",
+        "indigirka"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "belaya_gora",
+          "mode": "air",
+          "title": "Авиационное направление из Якутска",
+          "source_ids": [
+            "air-directions",
+            "air-service"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "air"
+          },
+          "note": "Центры населённых пунктов обозначают авиационные узлы; линия не является траекторией рейса. Перечень направлений 2024 года, расписание и наличие грузового места не проверяются.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление присутствует в опубликованном перечне грузовой авиадоставки. Состав услуг и доступность требуют подтверждения перевозчиком.",
+      "source_ids": [
+        "air-directions",
+        "air-service"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "air-chokurdakh",
+      "name": "Якутск → Чокурдах: авиадоставка",
+      "origin": "yakutsk",
+      "destination": "chokurdakh",
+      "basin_ids": [
+        "lena",
+        "indigirka"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "chokurdakh",
+          "mode": "air",
+          "title": "Авиационное направление из Якутска",
+          "source_ids": [
+            "air-directions",
+            "air-service"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "air"
+          },
+          "note": "Центры населённых пунктов обозначают авиационные узлы; линия не является траекторией рейса. Перечень направлений 2024 года, расписание и наличие грузового места не проверяются.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление присутствует в опубликованном перечне грузовой авиадоставки. Состав услуг и доступность требуют подтверждения перевозчиком.",
+      "source_ids": [
+        "air-directions",
+        "air-service"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "air-olenek",
+      "name": "Якутск → Оленёк: авиадоставка",
+      "origin": "yakutsk",
+      "destination": "olenek",
+      "basin_ids": [
+        "lena",
+        "olenek"
+      ],
+      "legs": [
+        {
+          "origin": "yakutsk",
+          "destination": "olenek",
+          "mode": "air",
+          "title": "Авиационное направление из Якутска",
+          "source_ids": [
+            "air-directions",
+            "air-service"
+          ],
+          "via": [],
+          "geometry_spec": {
+            "kind": "air"
+          },
+          "note": "Центры населённых пунктов обозначают авиационные узлы; линия не является траекторией рейса. Перечень направлений 2024 года, расписание и наличие грузового места не проверяются.",
+          "duration_hours": null,
+          "cost_rub": null
+        }
+      ],
+      "summary": "Направление присутствует в опубликованном перечне грузовой авиадоставки. Состав услуг и доступность требуют подтверждения перевозчиком.",
+      "source_ids": [
+        "air-directions",
+        "air-service"
+      ],
+      "evidence": "service",
+      "transitions": [],
+      "cargo": "Грузы и контейнеры",
+      "ready_for_optimization": false,
+      "operational_status": "reference_only",
+      "checked_at": "2026-12-05"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rail",
+      "title": "Грузовое движение Беркакит — Томмот — Нижний Бестях",
+      "url": "https://rw-y.ru/press/news/v-avguste-zheleznodorozhnyy-vokzal-nizhniy-bestyakh-otmetil-svoe-10-letie/?special=Y",
+      "publisher": "АО «Железные дороги Якутии»",
+      "published_at": "2023-08-28",
+      "checked_at": "2026-12-05",
+      "note": "Подтверждает инфраструктуру и грузовое движение, не расписание конкретной партии."
+    },
+    {
+      "id": "tlc",
+      "title": "Перегрузка вагон — автомашина и доставка через Лену",
+      "url": "https://tlc-yakutia.ru/ao-gossnabsbyt/uslugi.html",
+      "publisher": "АО «Госснабсбыт Якутии»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Опубликованы перегрузка на автотранспорт и автодоставка через паромную и ледовую переправы."
+    },
+    {
+      "id": "coal",
+      "title": "Уголь: Джебарики-Хая — Нижнеянск — Усть-Куйга — Батагай; зимняя альтернатива через Тополиное",
+      "url": "https://gtrksakha.ru/news/2026/12/02/poryadka-70-tysyach-tonn-uglya-zavezut-po-avtozimniku-v-verhoyanskij-rajon/",
+      "publisher": "ГТРК «Саха» со ссылкой на МинЖКХ Якутии",
+      "published_at": "2026-12-02",
+      "checked_at": "2026-12-05",
+      "note": "Материал заимствован с сайта gtrksakha.ru. Подтверждает схему снабжения, не фактическую доступность пути сегодня."
+    },
+    {
+      "id": "river-service",
+      "title": "Перевозка грузов по Лене, Вилюю и Алдану",
+      "url": "https://rechservice.ru/perevozka-gruzov-po-r-lena-viljuj-aldan",
+      "publisher": "ООО «Речсервис»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "lorp",
+      "title": "География грузовых перевозок ЛОРП: от Усть-Кута до Тикси",
+      "url": "https://lorp.ru/",
+      "publisher": "ПАО «ЛОРП»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "kolyma",
+      "title": "Перевозка угля Зырянка — Зелёный Мыс",
+      "url": "https://lorp.ru/about/news/990-lorp-perevypolnil-plan-iyunya/",
+      "publisher": "ПАО «ЛОРП»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Историческое подтверждение грузового направления; наличие рейса в текущем сезоне не устанавливается."
+    },
+    {
+      "id": "navigation-reference",
+      "title": "Опубликованные водные участки Яны и Индигирки",
+      "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/",
+      "publisher": "ФБУ «Администрация Ленского бассейна»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "auto-services",
+      "title": "Автодоставка и автозимники: опубликованные направления",
+      "url": "https://svtrans14.ru/otpravit-gruz/tarify-avtoperevozki-gruza/?item=512",
+      "publisher": "СВТранс",
+      "published_at": "2026-11-26",
+      "checked_at": "2026-12-05",
+      "note": "Используется перечень направлений и разделение дорог и автозимников. Цены не импортируются."
+    },
+    {
+      "id": "air-directions",
+      "title": "Грузовые направления из Якутска: перечень 2024 года",
+      "url": "https://yks.aero/up/pageblockdocumentitem/file/Tarify%20na%20perevozku%20gruza%20na%20reysy%20AO%20Aviakompaniya%20Polyarnye%20avialinii%2001.05.24.pdf",
+      "publisher": "АО «Аэропорт Якутск»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Исторический перечень направлений. Актуальность тарифов, расписание и грузовая ёмкость не подтверждены; цены не используются.",
+      "effective_from": "2024-05-01"
+    },
+    {
+      "id": "air-service",
+      "title": "Организация грузовых авиаперевозок и грузовой терминал Якутска",
+      "url": "https://polar-aero.ru/uslugi/osnovnye/gruzoperevozki/",
+      "publisher": "АО «Полярные авиалинии»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "arcticgro",
+      "title": "Гидропосты и архив суточного расхода ArcticGRO",
+      "url": "https://arcticgreatrivers.org/data/",
+      "publisher": "Arctic Great Rivers Observatory",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Проверена официальная выгрузка v20261104: это расход воды, не уровень и не глубина."
+    },
+    {
+      "id": "gauge-coordinates",
+      "title": "Координаты гидропостов: Lammers et al., таблица 1",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2006JG000370",
+      "publisher": "Journal of Geophysical Research",
+      "published_at": "2007-11-22",
+      "checked_at": "2026-12-05",
+      "note": "Обзорные координаты постов. Для Индигирского используется отдельный каталог Arctic Data Center; это не Воронцово."
+    },
+    {
+      "id": "indigirka-coordinates",
+      "title": "Индигирский: каталог гидропостов Shiklomanov et al.",
+      "url": "https://doi.org/10.18739/A22Z12Q02",
+      "publisher": "Arctic Data Center",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Координаты 64.53° с.ш., 143.12° в.д.; выше нижнего участка Индигирки."
+    },
+    {
+      "id": "natural-earth",
+      "title": "Географическая речная сеть Natural Earth 1:10m",
+      "url": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "publisher": "Natural Earth",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Public domain. Не фарватеры и не границы бассейнов."
+    },
+    {
+      "id": "geonames",
+      "title": "Координаты населённых пунктов",
+      "url": "https://open-meteo.com/en/docs/geocoding-api",
+      "publisher": "Open-Meteo / GeoNames",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": ""
+    },
+    {
+      "id": "osm",
+      "title": "Тополиное: координата населённого пункта",
+      "url": "https://www.openstreetmap.org/way/1308274889",
+      "publisher": "OpenStreetMap contributors",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "© OpenStreetMap contributors, ODbL. Обзорная координата, не трасса зимника."
+    }
+  ]
+}
