@@ -24,7 +24,7 @@ const WinterAtlas=(()=>{
   return `<div class="ice-event"><span>${title}</span><strong>${date(event.date)}</strong><small>${escape(methods[event.method]||event.method)}</small><small>${range}:<br>${date(event.earliest)} — ${date(event.latest)}</small></div>`;
  }
  class Layer{
-  constructor({catalogue,onChange=()=>{}}){this.catalogue=catalogue;this.onChange=onChange;this.data=null;this.degraded=false;this.load=20;this.request=0;this.receivedAt=Date.now();}
+  constructor({catalogue,onChange=()=>{}}){this.catalogue=catalogue;this.onChange=onChange;this.data=null;this.degraded=false;this.load=20;this.days=14;this.request=0;this.receivedAt=Date.now();}
   now(){return this.data?Date.parse(this.data.as_of)+(Date.now()-this.receivedAt):Date.now();}
   gauge(id){return this.data?.gauges?.find(g=>g.id===id);}
   crossing(id){return this.data?.crossings?.find(c=>c.id===id);}
@@ -34,9 +34,9 @@ const WinterAtlas=(()=>{
   async refresh(){
    const sequence=++this.request;
    try{
-    const r=await fetch('/api/winter?load_t='+encodeURIComponent(this.load));if(!r.ok)throw Error(r.status);
+    const r=await fetch('/api/winter?load_t='+encodeURIComponent(this.load)+'&days='+this.days);if(!r.ok)throw Error(r.status);
     const data=await r.json();if(sequence!==this.request)return;
-    if(Number(data.load_t)!==this.load)throw Error('wrong load');
+    if(Number(data.load_t)!==this.load||Number(data.days)!==this.days)throw Error('wrong forecast settings');
     this.data=data;this.receivedAt=Date.now();this.degraded=false;
    }catch(error){if(sequence!==this.request)return;this.degraded=true;}
    this.paintStatus();this.onChange();

@@ -6,7 +6,7 @@
   <meta name="description" content="Пути доставки в Якутии: автомобиль и зимники, железная дорога, река и авиация. Участки, перегрузки, гидропосты и источники.">
   <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/route-map.css">
-  <script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/winter.js"></script><script defer src="/route-map.js"></script>
+  <script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/winter.js"></script><script defer src="/gauge-forecast.js"></script><script defer src="/route-map.js"></script>
 </head>
 <body>
   <header class="atlas-header">
@@ -27,6 +27,13 @@
     <label class="winter-load-label">Масса с грузом <input id="winter-load" type="number" min="0.5" max="100" step="0.5" value="20" aria-label="Полная масса автомобиля с грузом в тоннах"> т</label>
     <button id="winter-southwest" class="winter-quiet">Юг и запад · посты</button><button id="winter-crossings" class="winter-quiet">Статус переправы</button>
     <span id="winter-freshness" role="status">Загружаем сводку…</span><button id="winter-refresh" class="winter-quiet">Обновить</button>
+  </section>
+  <section class="gauge-forecast-toolbar" id="gauge-forecast-toolbar" aria-label="Прогноз на выбранную дату">
+    <label>Цвет постов <select id="gauge-forecast-mode"><option value="ice">Ледовое окно</option><option value="water">Маловодье</option></select></label>
+    <label>Через <input id="gauge-forecast-days" type="number" min="1" max="30" step="1" value="14" aria-label="Горизонт прогноза в днях"> дней</label>
+    <span id="gauge-target-date" role="status">Загружаем прогноз…</span>
+    <div id="gauge-color-legend" class="gauge-color-legend" aria-label="Легенда прогноза"></div>
+    <span id="water-freshness" role="status">Расход: ожидаем первый сбор</span>
   </section>
   <main class="atlas-layout" id="atlas-layout">
     <aside class="atlas-sidebar" aria-label="Выбор пути или точки">

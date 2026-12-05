@@ -37,7 +37,7 @@ const ICONS={
 const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`;
 const MODES={road:{name:'Автомобиль',color:'#bb7043',icon:'road'},winter:{name:'Зимник',color:'#9b7940',icon:'winter'},road_ferry:{name:'Авто + паром',color:'#bb7043',icon:'road'},rail:{name:'Железная дорога',color:'#68718f',icon:'rail'},river:{name:'Река',color:'#318eab',icon:'river'},sea:{name:'Морской участок',color:'#457caf',icon:'river'},river_sea:{name:'Река и море',color:'#457caf',icon:'river'},air:{name:'Авиация',color:'#9673a9',icon:'air'}};
 const EVIDENCE={documented:'Опубликованная схема',service:'Направление услуги',assembled:'Собрано по участкам'};
-let data,points,sources,basins,riversData,map,tileLayer,winterLayer,crossingLayer;
+let data,points,sources,basins,riversData,map,tileLayer,winterLayer,crossingLayer,forecastLayer;
 let riverLayer,riverLabels,nodeLayer,gaugeLayer,pathLayer,regionLayer;
 const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null};
 const selected=()=>data.journeys.find(r=>r.id===state.journeyId);
@@ -51,6 +51,7 @@ function sourceItems(ids){return [...new Set(ids)].map(id=>{const s=sources[id];
 function clearSelection(){state.journeyId=null;state.gaugeId=null;state.pointId=null;state.crossingId=null;state.leg=null;$('atlas-detail').scrollTop=0;}
 function writeUrl(){
  const u=new URL(location.href);for(const k of ['route','gauge','point','basin','crossing'])u.searchParams.delete(k);
+ if(forecastLayer){if(forecastLayer.days!==14)u.searchParams.set('days',forecastLayer.days);else u.searchParams.delete('days');if(forecastLayer.mode==='water')u.searchParams.set('forecast','water');else u.searchParams.delete('forecast');}
  if(state.journeyId)u.searchParams.set('route',state.journeyId);
  if(state.gaugeId)u.searchParams.set('gauge',state.gaugeId);
  if(state.crossingId)u.searchParams.set('crossing',state.crossingId);
@@ -60,7 +61,7 @@ function writeUrl(){
 }
 function renderTabs(){
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab)));
- const labels={routes:['ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ','Пути доставки','Нажмите на путь: увидите начало, конец, участки и смену транспорта.'],points:['ОТПРАВЛЕНИЕ · ПЕРЕВАЛКА · ПОЛУЧЕНИЕ','Основные точки','Обзорные координаты населённых пунктов и входных узлов.'],gauges:['ЛЕНА · ЯНА · ИНДИГИРКА · КОЛЫМА · ОЛЕНЁК','Гидропосты','Наблюдения, расчёт ледового окна и свежесть источников. Нажмите на пост.']};
+ const labels={routes:['ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ','Пути доставки','Нажмите на путь: увидите начало, конец, участки и смену транспорта.'],points:['ОТПРАВЛЕНИЕ · ПЕРЕВАЛКА · ПОЛУЧЕНИЕ','Основные точки','Обзорные координаты населённых пунктов и входных узлов.'],gauges:['ЛЕНА · ЯНА · ИНДИГИРКА · КОЛЫМА · ОЛЕНЁК','Гидропосты','Выберите горизонт над картой. Цвет показывает ледовое окно или сигнал маловодья; подробности — при наведении.']};
  const [eyebrow,title,description]=labels[state.tab];$('list-eyebrow').textContent=eyebrow;$('list-title').textContent=title;$('list-description').textContent=description;
  $('transport-filters').hidden=state.tab!=='routes';$('transfer-filter-label').hidden=state.tab!=='routes';
  $('atlas-search').placeholder=state.tab==='routes'?'Откуда, куда или через какой пункт':state.tab==='gauges'?'Река, гидропост или код':'Населённый пункт или узел';
@@ -85,7 +86,7 @@ function renderList(){
  }else if(state.tab==='points'){
   const rows=visiblePoints();count=rows.length;html=rows.map(p=>`<button class="point-card ${state.pointId===p.id?'selected':''}" data-point="${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${esc(p.role)}</small></button>`).join('');
  }else{
-  const rows=visibleGauges();count=rows.length;html=rows.map(g=>`<button class="point-card ${state.gaugeId===g.id?'selected':''}" data-gauge="${esc(g.id)}"><strong>${esc(g.river)} · ${esc(g.name)}</strong><small>Пост ${esc(g.station_code)} · ${esc(WinterAtlas.metric[g.variable])}<br>${winterLayer?.profile(g.id)?'Есть расчёт ледового окна':'Сохранённое наблюдение '+date(g.last_date)}</small></button>`).join('');
+  const rows=visibleGauges();count=rows.length;html=rows.map(g=>`<button class="point-card ${state.gaugeId===g.id?'selected':''}" data-gauge="${esc(g.id)}"><strong>${esc(g.river)} · ${esc(g.name)}</strong><small>Пост ${esc(g.station_code)} · ${esc(WinterAtlas.metric[g.variable])}<br>${esc(forecastLayer?.assessment(g).label||'Ожидаем прогноз')} · через ${forecastLayer?.days||14} дн.</small></button>`).join('');
  }
  $('atlas-visible').textContent=count;$('atlas-list').innerHTML=html||'<div class="empty"><strong>Ничего не найдено</strong>Измените бассейн, вид транспорта или поисковый запрос.</div>';
 }
@@ -103,7 +104,7 @@ function routeDetail(r){
 function gaugeDetail(g){
  const archiveLink=sources[g.source_ids[0]].url;
  const flag={P:'Предварительное (P)',A:'Утверждённое (A)',archive:'Архив измерений',measured:'Сохранённое измерение'};
- return `<div class="detail-inner"><div class="detail-header"><div><div class="detail-step-label">ГИДРОПОСТ · ${esc(g.station_code)}</div><h2>${esc(g.river)}<br>${esc(g.name)}</h2></div><button class="detail-close" data-clear aria-label="Закрыть гидропост">×</button></div><p class="detail-description">${esc(g.scope_note)}</p>${winterLayer?.gaugeCard(g)||''}<details class="gauge-archive"><summary>Сохранённая выборка · ${esc(WinterAtlas.metric[g.variable])}</summary><dl class="gauge-metadata"><div><dt>Показатель</dt><dd>${esc(WinterAtlas.metric[g.variable])}</dd></div><div><dt>Первое значение</dt><dd>${date(g.first_date)}</dd></div><div><dt>Последнее значение</dt><dd>${date(g.last_date)}</dd></div><div><dt>Значение в эту дату</dt><dd>${number(g.last_value)} ${esc(g.units)}</dd></div><div><dt>Статус</dt><dd>${esc(flag[g.last_flag])}</dd></div><div><dt>Версия</dt><dd>${esc(g.version)}</dd></div><div><dt>Значений / пропусков</dt><dd>${number(g.records)} / ${number(g.missing_rows)}</dd></div></dl><p class="data-age-note">Выборка проверена ${date(g.checked_at)}. Это не новое измерение сегодня. Расход воды не является уровнем поста или глубиной судового хода.</p><a class="source-dialog-link" href="${esc(safeUrl(archiveLink))}" target="_blank" rel="noopener noreferrer">Источник сохранённой выборки ↗</a></details><div class="detail-actions">${state.lastJourneyId?'<button class="quiet-button" data-return-route>К пути</button>':''}</div><h3>Источники данных и координат</h3>${sourceItems(g.source_ids)}</div>`;
+ return `<div class="detail-inner"><div class="detail-header"><div><div class="detail-step-label">ГИДРОПОСТ · ${esc(g.station_code)}</div><h2>${esc(g.river)}<br>${esc(g.name)}</h2></div><button class="detail-close" data-clear aria-label="Закрыть гидропост">×</button></div><p class="detail-description">${esc(g.scope_note)}</p>${forecastLayer?.card(g)||''}${winterLayer?.gaugeCard(g)||''}<details class="gauge-archive"><summary>Сохранённая выборка · ${esc(WinterAtlas.metric[g.variable])}</summary><dl class="gauge-metadata"><div><dt>Показатель</dt><dd>${esc(WinterAtlas.metric[g.variable])}</dd></div><div><dt>Первое значение</dt><dd>${date(g.first_date)}</dd></div><div><dt>Последнее значение</dt><dd>${date(g.last_date)}</dd></div><div><dt>Значение в эту дату</dt><dd>${number(g.last_value)} ${esc(g.units)}</dd></div><div><dt>Статус</dt><dd>${esc(flag[g.last_flag])}</dd></div><div><dt>Версия</dt><dd>${esc(g.version)}</dd></div><div><dt>Значений / пропусков</dt><dd>${number(g.records)} / ${number(g.missing_rows)}</dd></div></dl><p class="data-age-note">Выборка проверена ${date(g.checked_at)}. Это не новое измерение сегодня. Расход воды не является уровнем поста или глубиной судового хода.</p><a class="source-dialog-link" href="${esc(safeUrl(archiveLink))}" target="_blank" rel="noopener noreferrer">Источник сохранённой выборки ↗</a></details><div class="detail-actions">${state.lastJourneyId?'<button class="quiet-button" data-return-route>К пути</button>':''}</div><h3>Источники данных и координат</h3>${sourceItems(g.source_ids)}</div>`;
 }
 function crossingDetail(c){return `<div class="detail-inner"><div class="detail-header"><div><div class="detail-step-label">ЛЕДОВАЯ ПЕРЕПРАВА</div><h2>${esc(c.name)}</h2></div><button class="detail-close" data-clear aria-label="Закрыть переправу">×</button></div><p class="detail-description">${esc(c.notice)}</p>${winterLayer.crossingCard(c)}<h3>Посты поблизости</h3><p class="detail-note">Это отдельные посты наблюдений, не измерения на полосах переправы.</p>${c.reference_gauge_ids.map(id=>{const g=data.gauges.find(g=>g.id===id);return `<button class="gauge-link" data-gauge="${esc(id)}">${esc(g.river)} · ${esc(g.name)}</button>`;}).join('')}</div>`;}
 function pointDetail(p){
@@ -114,7 +115,7 @@ function renderDetail(){
  const r=selected(),g=data.gauges.find(g=>g.id===state.gaugeId),p=points[state.pointId],c=(data.crossings||[]).find(c=>c.id===state.crossingId);
  $('atlas-detail').innerHTML=r?routeDetail(r):g?gaugeDetail(g):c?crossingDetail(c):p?pointDetail(p):welcome();
  if(r){$('map-heading').textContent=points[r.origin].name+' → '+points[r.destination].name;$('map-subtitle').textContent=state.leg===null?'Вся цепочка · нажмите на участок в карточке':`Участок ${state.leg+1} из ${r.legs.length}`;}
- else if(g){$('map-heading').textContent=g.river+' · гидропост '+g.station_code;$('map-subtitle').textContent=g.name+' · наблюдения и расчёт льда';}
+ else if(g){$('map-heading').textContent=g.river+' · гидропост '+g.station_code;$('map-subtitle').textContent=g.name+' · прогноз на выбранную дату';}
  else if(c){$('map-heading').textContent=c.name;$('map-subtitle').textContent='Официальный статус переправы · '+winterLayer.load+' т';}
  else if(p){$('map-heading').textContent=p.name;$('map-subtitle').textContent='Обзорная точка доставки';}
  else{$('map-heading').textContent=state.basin==='all'?'Якутия и входные узлы':basins[state.basin].name;$('map-subtitle').textContent='Выберите путь слева или точку на карте';}
@@ -123,7 +124,7 @@ function renderDetail(){
 }
 function renderRiverLayer(){
  riverLayer.clearLayers();riverLabels.clearLayers();if(!riversData||!$('layer-rivers').checked)return;
- L.geoJSON(riversData,{pane:'rivers',onEachFeature:(f,l)=>l.bindTooltip('<strong>'+esc(f.properties.name)+'</strong><br>Статус всей реки не определяется.<br>Выберите конкретную переправу или гидропост.'),style:f=>({color:basins[f.properties.basin_id].color,weight:state.basin==='all'||f.properties.basin_id===state.basin?2:1,opacity:state.basin==='all'||f.properties.basin_id===state.basin?.72:.17})}).addTo(riverLayer);
+ L.geoJSON(riversData,{pane:'rivers',onEachFeature:(f,l)=>l.bindTooltip(forecastLayer.mode==='water'?forecastLayer.riverTooltip(f.properties.name):'<strong>'+esc(f.properties.name)+'</strong><br>Статус всей реки не определяется.<br>Выберите конкретную переправу или гидропост.'),style:f=>({color:forecastLayer.mode==='water'?forecastLayer.river(f.properties.name).color:basins[f.properties.basin_id].color,weight:state.basin==='all'||f.properties.basin_id===state.basin?2:1,opacity:state.basin==='all'||f.properties.basin_id===state.basin?.72:.17})}).addTo(riverLayer);
  for(const f of riversData.features){
   if(state.basin!=='all'&&f.properties.basin_id!==state.basin)continue;
   const lines=f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates];const longest=[...lines].sort((a,b)=>b.length-a.length)[0];const p=longest[Math.floor(longest.length*.55)];
@@ -146,8 +147,8 @@ function renderGaugeLayer(){
  gaugeLayer.clearLayers();if(!$('layer-gauges').checked)return;
  for(const g of data.gauges){
   if(state.basin!=='all'&&g.basin_id!==state.basin&&g.id!==state.gaugeId)continue;
-  const marker=L.marker([g.lat,g.lon],{title:g.river+' · '+g.name,zIndexOffset:500,icon:L.divIcon({className:'gauge-marker'+(winterLayer.profile(g.id)?' has-forecast':''),html:icon('gauge'),iconSize:[24,24],iconAnchor:[12,12]})});
-  marker.bindTooltip(winterLayer.gaugeTooltip(g),{className:'winter-map-tooltip',opacity:1});marker.on('click',()=>selectGauge(g.id));marker.addTo(gaugeLayer);
+  const marker=L.marker([g.lat,g.lon],{title:g.river+' · '+g.name,zIndexOffset:500,icon:L.divIcon({className:'gauge-marker forecast-'+forecastLayer.assessment(g).status,html:icon('gauge'),iconSize:[24,24],iconAnchor:[12,12]})});
+  marker.bindTooltip(forecastLayer.tooltip(g),{className:'winter-map-tooltip',opacity:1});marker.on('click',()=>selectGauge(g.id));marker.addTo(gaugeLayer);
  }
 }
 function renderPathLayer(){
@@ -223,10 +224,22 @@ function initMap(){
  riverLayer=L.layerGroup().addTo(map);riverLabels=L.layerGroup().addTo(map);nodeLayer=L.layerGroup().addTo(map);gaugeLayer=L.layerGroup().addTo(map);pathLayer=L.layerGroup().addTo(map);crossingLayer=L.layerGroup().addTo(map);regionLayer=L.layerGroup().addTo(map);
  L.marker([66.5,133],{interactive:false,icon:L.divIcon({className:'region-label',html:'РЕСПУБЛИКА САХА<br>(ЯКУТИЯ)',iconSize:[245,40],iconAnchor:[120,20]})}).addTo(regionLayer);
  map.on('zoomend',()=>{if(data){renderPointLayer();renderPathLayer();}});new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
- const resizeHeader=()=>document.documentElement.style.setProperty('--atlas-offset',document.querySelector('.atlas-header').offsetHeight+document.querySelector('.atlas-toolbar').offsetHeight+$('winter-toolbar').offsetHeight+'px');
- const observer=new ResizeObserver(resizeHeader);for(const el of document.querySelectorAll('.atlas-header,.atlas-toolbar,.winter-toolbar'))observer.observe(el);resizeHeader();
+ const resizeHeader=()=>document.documentElement.style.setProperty('--atlas-offset',Array.from(document.querySelectorAll('.atlas-header,.atlas-toolbar,.winter-toolbar,.gauge-forecast-toolbar')).reduce((n,el)=>n+el.offsetHeight,0)+'px');
+ const observer=new ResizeObserver(resizeHeader);for(const el of document.querySelectorAll('.atlas-header,.atlas-toolbar,.winter-toolbar,.gauge-forecast-toolbar'))observer.observe(el);resizeHeader();
+}
+function renderForecast(){
+ if(!forecastLayer)return;
+ forecastLayer.paintControls();renderList();renderGaugeLayer();renderRiverLayer();
+ document.querySelectorAll('[data-gauge-forecast]').forEach(el=>{const g=data.gauges.find(g=>g.id===el.dataset.gaugeForecast);if(g)el.outerHTML=forecastLayer.card(g);});
 }
 function installEvents(){
+ $('gauge-forecast-days').addEventListener('change',()=>{
+  const days=Number($('gauge-forecast-days').value);
+  if(!Number.isInteger(days)||days<1||days>30){$('gauge-forecast-days').value=forecastLayer.days;return;}
+  forecastLayer.days=winterLayer.days=days;writeUrl();renderForecast();
+  winterLayer.refresh();forecastLayer.refresh();
+ });
+ $('gauge-forecast-mode').addEventListener('change',()=>{forecastLayer.mode=$('gauge-forecast-mode').value;writeUrl();renderForecast();});
  $('atlas-home').addEventListener('click',()=>{clearSelection();state.basin='all';state.query='';state.mode='all';state.transferOnly=false;syncControls();update();fitOverview();});
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
  $('atlas-basin').addEventListener('change',()=>{state.basin=$('atlas-basin').value;clearSelection();filterChanged();fitOverview();});
@@ -252,8 +265,8 @@ function installEvents(){
   const b=$('atlas-tiles');if(tileLayer){map.removeLayer(tileLayer);tileLayer=null;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Включить подробную карту OpenStreetMap');status('');return;}
   tileLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Выключить подробную карту OpenStreetMap');tileLayer.on('tileerror',()=>status('Подробная карта недоступна. Речная сеть и пути сохранены.'));
  });
- $('winter-load').addEventListener('change',()=>{const value=Number($('winter-load').value);if(!Number.isFinite(value)||value<=0||value>100){$('winter-load').value=winterLayer.load;return;}winterLayer.load=value;winterLayer.degraded=true;winterLayer.repaintCards();renderCrossingLayer();renderPathLayer();winterLayer.refresh();});
- $('winter-refresh').addEventListener('click',async()=>{const b=$('winter-refresh');b.disabled=true;try{const r=await fetch('/api/winter/refresh',{method:'POST'});if(!r.ok)throw Error(r.status);await winterLayer.refresh();setTimeout(()=>winterLayer.refresh(),5000);}catch(error){winterLayer.degraded=true;winterLayer.paintStatus();winterLayer.onChange();}finally{b.disabled=Boolean(winterLayer.data?.updating);}});
+ $('winter-load').addEventListener('change',()=>{const value=Number($('winter-load').value);if(!Number.isFinite(value)||value<=0||value>100){$('winter-load').value=winterLayer.load;return;}winterLayer.load=value;winterLayer.degraded=true;renderForecast();winterLayer.repaintCards();renderCrossingLayer();renderPathLayer();winterLayer.refresh();});
+ $('winter-refresh').addEventListener('click',async()=>{const b=$('winter-refresh');b.disabled=true;try{const responses=await Promise.all([fetch('/api/winter/refresh',{method:'POST'}),fetch('/api/gauge-water/refresh',{method:'POST'})]);if(responses.some(r=>!r.ok))throw Error('refresh failed');await Promise.all([winterLayer.refresh(),forecastLayer.refresh()]);setTimeout(()=>{winterLayer.refresh();forecastLayer.refresh();},5000);}catch(error){winterLayer.degraded=true;forecastLayer.degraded=true;winterLayer.paintStatus();winterLayer.onChange();}finally{b.disabled=Boolean(winterLayer.data?.updating||forecastLayer.data?.updating);}});
  $('winter-southwest').addEventListener('click',()=>{clearSelection();state.tab='gauges';state.query='';state.basin='lena';syncControls();update();fitBounds(data.gauges.filter(g=>g.basin_id==='lena'&&g.lat<64).map(g=>[g.lat,g.lon]));mobileMap();});
  $('winter-crossings').addEventListener('click',()=>{const c=data.crossings?.[0];if(c)selectCrossing(c.id);});
  $('atlas-sources').addEventListener('click',()=>$('atlas-source-dialog').showModal());$('atlas-close-dialog').addEventListener('click',()=>$('atlas-source-dialog').close());
@@ -263,7 +276,12 @@ async function startAtlas(){
  document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));initMap();
  try{
   const response=await fetch('/api/atlas');if(!response.ok)throw Error(response.status);data=await response.json();
-  winterLayer=new WinterAtlas.Layer({catalogue:()=>data,onChange:()=>{winterLayer.repaintCards();renderList();renderGaugeLayer();renderCrossingLayer();renderPathLayer();}});
+  winterLayer=new WinterAtlas.Layer({catalogue:()=>data,onChange:()=>{winterLayer.repaintCards();renderForecast();renderCrossingLayer();renderPathLayer();}});
+  forecastLayer=new GaugeForecast.Layer({catalogue:()=>data,winter:winterLayer,onChange:renderForecast});
+  const settings=new URLSearchParams(location.search),days=Number(settings.get('days'));
+  if(Number.isInteger(days)&&days>=1&&days<=30)forecastLayer.days=winterLayer.days=days;
+  if(settings.get('forecast')==='water')forecastLayer.mode='water';
+  $('gauge-forecast-days').value=forecastLayer.days;$('gauge-forecast-mode').value=forecastLayer.mode;
   points=Object.fromEntries(data.points.map(p=>[p.id,p]));sources=Object.fromEntries(data.sources.map(s=>[s.id,s]));basins=Object.fromEntries(data.basins.map(b=>[b.id,b]));
   $('routes-total').textContent=data.journeys.length;$('points-total').textContent=data.points.length;$('gauges-total').textContent=data.gauges.length;
   $('atlas-basin').innerHTML='<option value="all">Вся Якутия</option>'+data.basins.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
@@ -276,7 +294,7 @@ async function startAtlas(){
   renderRiverLayer();
   const r=query.get('route'),g=query.get('gauge'),p=query.get('point'),c=query.get('crossing');
   if(data.journeys.some(x=>x.id===r))selectRoute(r);else if(data.gauges.some(x=>x.id===g))selectGauge(g);else if((data.crossings||[]).some(x=>x.id===c))selectCrossing(c);else if(points[p])selectPoint(p);else fitOverview();
-  winterLayer.refresh();setInterval(()=>{if(!document.hidden)winterLayer.refresh();},60000);
+  winterLayer.refresh();forecastLayer.refresh();setInterval(()=>{if(!document.hidden){winterLayer.refresh();forecastLayer.refresh();}},60000);
  }catch(error){console.error(error);$('atlas-list').innerHTML='<div class="empty"><strong>Не удалось загрузить пути</strong>Обновите страницу после запуска сервера карты.</div>';$('atlas-detail').innerHTML='<div class="empty">Каталог путей недоступен.</div>';status('Данные карты недоступны. Обновите страницу.');}
 }
 startAtlas();

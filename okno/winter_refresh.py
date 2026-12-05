@@ -213,9 +213,11 @@ class WinterService:
     def auto_refresh(self):
         return self._scheduler is not None and self._scheduler.is_alive()
 
-    def snapshot(self, load_t=20):
+    def snapshot(self, load_t=20, days=14):
         if not 0<load_t<=100:
             raise ValueError('Масса должна быть больше 0 и не больше 100 т')
+        if not isinstance(days, int) or not 1 <= days <= 30:
+            raise ValueError('Горизонт должен быть от 1 до 30 дней')
         now=self.clock();data=load_json(self.directory/'snapshot.json',load_json(BOOTSTRAP))
         catalogue=load_json(CATALOGUE)
         gauges=[]
@@ -232,12 +234,13 @@ class WinterService:
             gauges.append(dict(id=gauge['id'],measurements=dated,
                 undated=sorted([r for r in rows if not r.get('observed_at') and r['metric']=='ice_cm'],
                                key=lambda r:r.get('fetched_at',r['available_at']))[-1:],
-                forecast=profile_for_load(profile,load_t,now)))
+                forecast=profile_for_load(profile,load_t,now,days)))
         return dict(as_of=now.isoformat(),checked_at=data.get('checked_at'),interval_hours=self.interval_seconds/3600,
             auto_refresh=self.auto_refresh,
             updating=self._worker is not None and self._worker.is_alive(),sources=data.get('sources',{}),
             gauges=gauges,crossings=[{**c,'assessment':official_status(c['id'],data.get('notices',[]),data.get('sources',{}),load_t,now)}
-                for c in catalogue.get('crossings',[])],load_t=load_t)
+                for c in catalogue.get('crossings',[])],load_t=load_t,days=days,
+            target_date=(now+timedelta(days=days)).date().isoformat())
 
     def request_refresh(self):
         with self._lock:

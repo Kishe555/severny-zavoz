@@ -12,6 +12,7 @@ from okno.map_weather import WeatherService
 from okno.navigation import NavigationService
 from okno.route_atlas import load_atlas, journey_geojson
 from okno.winter_refresh import WinterService
+from okno.gauge_water import WaterService
 
 ROOT = Path(__file__).resolve().parent
 NETWORK_PATH = ROOT / "data/routes/yakutia.json"
@@ -61,7 +62,7 @@ def as_geojson(network: dict) -> dict:
     return {"type": "FeatureCollection", "features": features}
 
 
-def create_app(weather=None, navigation=None, winter=None):
+def create_app(weather=None, navigation=None, winter=None, water=None):
     weather = weather or WeatherService(load_network,
         interval_seconds=float(os.environ.get("MAP_WEATHER_REFRESH_MINUTES", "120")) * 60,
         directory=os.environ.get("MAP_WEATHER_DIRECTORY", str(ROOT / "data/northern_supply/runtime/map_weather")))
@@ -70,6 +71,9 @@ def create_app(weather=None, navigation=None, winter=None):
     winter = winter or WinterService(
         directory=os.environ.get('MAP_WINTER_DIRECTORY', str(ROOT/'data/northern_supply/runtime/winter')),
         interval_seconds=float(os.environ.get('MAP_WINTER_REFRESH_HOURS', '24'))*3600)
+    water = water or WaterService(
+        directory=os.environ.get('MAP_WATER_DIRECTORY', str(ROOT/'data/northern_supply/runtime/gauge_water')),
+        interval_seconds=float(os.environ.get('MAP_WATER_REFRESH_HOURS', '24'))*3600)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -79,23 +83,28 @@ def create_app(weather=None, navigation=None, winter=None):
             navigation.start()
         if os.environ.get('OKNO_WINTER_AUTO_REFRESH', os.environ.get('OKNO_MAP_WEATHER_AUTO_REFRESH', '1'))=='1':
             winter.start()
+        if os.environ.get('OKNO_WATER_AUTO_REFRESH', os.environ.get('OKNO_MAP_WEATHER_AUTO_REFRESH', '1'))=='1':
+            water.start()
         try:
             yield
         finally:
             weather.stop()
             navigation.stop()
             winter.stop()
+            water.stop()
 
     app = FastAPI(title="Северный завоз · Пути доставки", version="0.4.0", lifespan=lifespan)
     app.state.weather = weather
     app.state.navigation = navigation
     app.state.winter = winter
+    app.state.water = water
 
     @app.get("/api/health")
     def health():
         network = load_network()
         return {"status": "ok", "points": len(network["points"]), "connections": len(network["routes"]),
-                "weather_auto_refresh": weather.auto_refresh, "navigation_auto_refresh": navigation.auto_refresh}
+                "weather_auto_refresh": weather.auto_refresh, "navigation_auto_refresh": navigation.auto_refresh,
+                "water_auto_refresh": water.auto_refresh}
 
     @app.get("/api/network")
     def get_network():
@@ -111,8 +120,16 @@ def create_app(weather=None, navigation=None, winter=None):
         return JSONResponse(load_atlas(), headers={'Cache-Control': 'no-store'})
 
     @app.get('/api/winter')
-    def get_winter(load_t: float = Query(default=20, gt=0, le=100)):
-        return JSONResponse(winter.snapshot(load_t), headers={'Cache-Control':'no-store'})
+    def get_winter(load_t: float = Query(default=20, gt=0, le=100), days: int = Query(default=14, ge=1, le=30)):
+        return JSONResponse(winter.snapshot(load_t, days), headers={'Cache-Control':'no-store'})
+
+    @app.get('/api/gauge-water')
+    def get_gauge_water(days: int = Query(default=14, ge=1, le=30)):
+        return JSONResponse(water.snapshot(days), headers={'Cache-Control':'no-store'})
+
+    @app.post('/api/gauge-water/refresh', status_code=202)
+    def refresh_gauge_water():
+        return dict(started=water.request_refresh())
 
     @app.post('/api/winter/refresh', status_code=202)
     def refresh_winter():
