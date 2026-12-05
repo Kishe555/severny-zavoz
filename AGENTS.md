@@ -15,6 +15,7 @@
 - `okno/northern_conditions.py` — подключение прогноза уровня (`okno/low_water.py`), спутника и погоды.
 - `okno/navigation_forecast.py` — прогнозы Яны и Индигирки (расход GloFAS → глубина перекатов, начало ледовых явлений); `docs/NAVIGATION_FORECAST.md` — метод, допущения, качество; `scripts/build_yana_2026.py` строит из них календарь сценария `yana_2026.json`.
 - `okno/northern_retro.py` — ретро-проверка «как было / как было бы» (`scripts/retro_yana_2026.py`, `docs/RETRO_2026.md`).
+- `docs/PILOT_AND_EFFECT.md` — пилот и эффект в двух сценариях; расчёт `scripts/effect_estimate.py` → `reports/effect/` (после ретро-проверки).
 - `okno/northern_supply_io.py` — импорт/экспорт CSV, отчёт о решении.
 - `data/northern_supply/lena_demo.json` — синтетический демо-сценарий (Лена, 15.08.2023) и CSV-шаблоны рядом. Даты — ISO, объём — в тоннах, стоимость — в рублях, глубина и осадка — в метрах, уровень поста — в сантиметрах.
 - `app/northern_dashboard.py` — экран логиста (Streamlit); `map_server.py` + `web/` + `data/routes/yakutia.json` — карта справочных связей Якутии и бассейна Лены (`docs/LENA_BASIN_WEATHER.md`).
@@ -57,6 +58,7 @@ node --check web/app.js && node --check web/weather.js
 .venv/bin/python scripts/build_yana_2026.py
 .venv/bin/python scripts/evaluate_navigation_forecast.py
 .venv/bin/python scripts/retro_yana_2026.py
+.venv/bin/python scripts/effect_estimate.py
 ```
 
 `check_lena_case.py` проверяет баланс груза во всех сценариях и перезаписывает отчёты в `reports/lena_case_*`. Если отчёты изменились, это видно в `git diff`.
