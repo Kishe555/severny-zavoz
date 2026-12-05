@@ -1621,13 +1621,13 @@
   "cost_tolerance_rub": 3.1578359569275,
   "savings_eligible": true,
   "conditions": {
-    "engine_sha256": "7c74e1b1cde2bfa3cebd1e47d7ac2f1206735074de7c1ef03072fcfd9cdd84bc",
+    "engine_sha256": "56088f6f1e38e84d03f0fb291c214e2fb82740d1f1a8eb207154d345dc1ce157",
     "level_policy": null,
     "weather_enabled": false,
     "weather_capacity": [],
     "provenance": {}
   },
-  "calculation_hash": "0de220de7da46aca5b86758c1d897e43f4205c409878165bfa0d554dc1445bde",
+  "calculation_hash": "c015f5cbefcb5f331229478d245fb61aca1b9b7602307d5cb897ac8b9ea3d900",
   "cost_difference_rub": 2732429.96123,
   "savings_rub": 2732429.96123,
   "savings_percent": 86.52855938370497,

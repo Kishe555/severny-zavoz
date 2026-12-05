@@ -51,6 +51,12 @@ def finite(value, name, *, positive=False):
     return float(value)
 
 
+def route_prices(route):
+    """The base rate may already include handling; never charge it twice."""
+    return dict(transport=route['transport_rub_t'],
+                transfer=0. if route.get('handling_included', False) else route['transfer_rub_t'])
+
+
 def validate(scenario):
     s = deepcopy(scenario)
     if s.get('schema_version') != 1 or not isinstance(s.get('synthetic'), bool):
@@ -85,6 +91,8 @@ def validate(scenario):
             raise ValueError('Длительность плеча — целое число 1–14 суток')
         for k in ('capacity_t_day', 'transport_rub_t', 'transfer_rub_t'):
             finite(r[k], k)
+        if 'handling_included' in r and type(r['handling_included']) is not bool:
+            raise ValueError(f"{r['id']}: «Обработка включена в тариф» — true/false")
         if ('trip_capacity_t' in r) != ('trip_fixed_rub' in r):
             raise ValueError(f"{r['id']}: для целых рейсов нужны и вместимость рейса, и фиксированная стоимость рейса")
         if 'trip_capacity_t' in r:
@@ -129,6 +137,22 @@ def validate(scenario):
         inv_keys.append((r['node'], r['cargo']))
     if len(inv_keys) != len(set(inv_keys)):
         raise ValueError('Повторная строка запасов получателя')
+    facility_nodes={}
+    for r in s['inventory']:
+        fid=r.get('facility_id')
+        if fid is not None and not isinstance(fid,str):
+            raise ValueError('facility_id: нужна строка')
+        if fid:
+            if fid in facility_nodes and facility_nodes[fid]!=r['node']:
+                raise ValueError('Один энергообъект не может принадлежать разным узлам')
+            facility_nodes[fid]=r['node']
+        if r.get('facility_kind') and r['facility_kind'] not in ('diesel_station','boiler','warehouse','other'):
+            raise ValueError('Тип объекта: diesel_station, boiler, warehouse или other')
+    for part in ('orders','routes','inventory'):
+        for r in s[part]:
+            for key in ('facility_id','facility_name','facility_kind','receiver_organization','contract_ref','contractor'):
+                if key in r and not isinstance(r[key],str):
+                    raise ValueError(f'{key}: нужна строка')
     if not {(o['destination'], o['cargo']) for o in orders.values()} <= set(inv_keys):
         raise ValueError('Для каждого получателя и груза нужны запасы и потребление')
     if len(s['calendar']) > 2000:
@@ -353,7 +377,7 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
                 else:
                     changed = start != d
                 revision = o['change_rub_t'] if changed else 0.
-                components=dict(transport=r['transport_rub_t'],transfer=r['transfer_rub_t'],revision=revision)
+                components=dict(**route_prices(r),revision=revision)
                 idx=lp.var(sum(components.values()),cap[(rid,d)])
                 x[(o['id'],rid,t)]=idx; parts[idx]=components; xdur[idx]=dur[(rid,d)]
     groups={1:[],2:[]}; deadline_groups={1:[],2:[]}

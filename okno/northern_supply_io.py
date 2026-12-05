@@ -18,6 +18,10 @@ TABLE_FIELDS={
  'calendar':['route_id','date','published_on','confirmed','closed','capacity_t','depth_m','source'],
 }
 NUMERIC={'quantity_t','change_rub_t','initial_t','daily_consumption_t','safety_stock_t','cost_rub','capacity_t','depth_m'}
+OPTIONAL_FIELDS={
+ 'orders':{'contract_ref','basis'},
+ 'inventory':{'facility_id','facility_name','facility_kind','receiver_organization','basis'},
+}
 
 
 def parse_table(raw,kind):
@@ -28,12 +32,15 @@ def parse_table(raw,kind):
     try:delimiter=csv.Sniffer().sniff(text[:4096],delimiters=',;\t').delimiter
     except csv.Error:delimiter=','
     reader=csv.DictReader(io.StringIO(text),delimiter=delimiter)
-    if set(reader.fieldnames or [])!=set(TABLE_FIELDS[kind]):
+    actual=set(reader.fieldnames or []); required=set(TABLE_FIELDS[kind])
+    if not required<=actual or not actual<=required|OPTIONAL_FIELDS.get(kind,set()):
         raise ValueError(f'Нужны столбцы: {", ".join(TABLE_FIELDS[kind])}')
     result=[]
     for number,row in enumerate(reader,2):
         if None in row or any(v is None for v in row.values()):raise ValueError(f'Строка {number}: число полей не совпадает')
         parsed={k:v.strip() for k,v in row.items()}
+        for key in OPTIONAL_FIELDS.get(kind,set()):
+            if not parsed.get(key):parsed.pop(key,None)
         try:
             for k,v in list(parsed.items()):
                 if k in NUMERIC:parsed[k]=None if k=='depth_m' and not v else float(v.replace(',','.'))

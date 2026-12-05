@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 
-from .northern_supply import EPS, day, row_kind
+from .northern_supply import EPS, day, row_kind, route_prices
 
 MODES = {'river': 'река', 'road': 'автомобиль', 'road_ferry': 'автомобиль и паром', 'air': 'авиация', 'rail': 'железная дорога'}
 COSTS = {'transport': 'перевозка', 'transfer': 'погрузка, выгрузка и перевалка', 'storage': 'хранение',
@@ -377,7 +377,7 @@ def alternatives(s, result, o, legs, caps, used):
     for rid in chosen | set(o['planned_route']):
         r = routes[rid]
         chosen_price[(r['origin'], r['destination'])] = min(
-            chosen_price.get((r['origin'], r['destination']), 1e18), r['transport_rub_t'] + r['transfer_rub_t'])
+            chosen_price.get((r['origin'], r['destination']), 1e18), sum(route_prices(r).values()))
     out = []
     dates = sorted({c['date'] for c in result['capacity']})
     for r in s['routes']:
@@ -393,7 +393,7 @@ def alternatives(s, result, o, legs, caps, used):
             continue
         rows = [caps[(r['id'], d)] for d in dates if (r['id'], d) in caps and d <= o['due_on']]
         open_rows = [c for c in rows if c['capacity_t'] > EPS]
-        price = r['transport_rub_t'] + r['transfer_rub_t']
+        price = sum(route_prices(r).values())
         if not open_rows:
             reason = pd.Series([c['reason'] for c in rows]).mode()
             out.append(f"{r['name']}: недопустимо до срока — {reason.iloc[0] if len(reason) else 'нет данных'}")

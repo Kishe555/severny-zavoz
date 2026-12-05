@@ -21,6 +21,7 @@ from okno import river_view as RV
 from app import planner_view as PV
 from app import planner_compact as C
 from okno import planner_presentation as P
+from okno import organizations as O
 from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 
@@ -248,7 +249,7 @@ def retro_tab(scenario):
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={**PV.EXPERIMENTS,'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+FOCUS={**PV.EXPERIMENTS,O.DEMO_NAME:O.DEMO_PATH,'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 

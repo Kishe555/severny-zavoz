@@ -94,19 +94,25 @@ def full_report(s,cmp,extra=None):
     """One ZIP contains full inputs/results, readable HTML, tables and audit."""
     tables={'orders':orders_table(s,cmp),'costs':costs_table(cmp),'changes':actions_table(s,cmp),
             'weekly_original':W.weekly(s,cmp['baseline']), 'weekly_proposal':W.weekly(s,cmp['proposal'])}
+    details=dict(extra or {})
+    if s.get('organization_id')=='energotranssnab' or any(r.get('facility_id') for r in s['inventory']):
+        from . import organizations as O
+        tables.update(energy_supply=O.supply_table(s,cmp),tariffs=O.tariff_table(s))
+        details['supply_monitoring']=O.supply_rows(s,cmp)
+        if s.get('organization_id')==O.ORG_ID:details['organization']=O.profile()
     body=['<!doctype html><meta charset="utf-8"><title>Полный отчёт планировщика</title>',
           '<style>body{font:14px sans-serif;max-width:1400px;margin:30px auto;padding:16px}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccd;padding:7px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>',
           '<h1>'+html.escape(s.get('title','План поставок'))+'</h1>',
           '<p>'+html.escape(W.verdict(s,cmp))+'</p>',
           '<p>Объёмы — тонны; расходы — рубли. Будущий незапланированный довоз не считается выполненным или оплаченным.</p>']
     if s.get('synthetic'):body.append('<p><b>Демонстрационные данные и допущения; не реальный план оператора.</b></p>')
-    for name,frame in tables.items():body.extend(['<h2>'+html.escape(name)+'</h2>',frame.to_html(index=False,escape=True)])
-    for name,value in [('Входные данные',s),('Полный результат, причины и ограничения',cmp),('Дополнительные данные',extra or {})]:
+    for name,frame in tables.items():body.extend(['<h2>'+html.escape(name)+'</h2>',frame.to_html(index=False,escape=True,na_rep='—')])
+    for name,value in [('Входные данные',s),('Полный результат, причины и ограничения',cmp),('Дополнительные данные',details)]:
         body.extend(['<h2>'+name+'</h2>','<pre>'+html.escape(json.dumps(value,ensure_ascii=False,indent=2,default=str))+'</pre>'])
     out=io.BytesIO()
     with ZipFile(out,'w',ZIP_DEFLATED) as z:
         z.writestr('report.html','\n'.join(body))
-        for name,value in [('scenario.json',s),('result.json',cmp),('details.json',extra or {})]:
+        for name,value in [('scenario.json',s),('result.json',cmp),('details.json',details)]:
             z.writestr(name,json.dumps(value,ensure_ascii=False,indent=2,default=str))
         for name,frame in tables.items():z.writestr(name+'.csv',frame.to_csv(index=False,sep=';').encode('utf-8-sig'))
     return out.getvalue()

@@ -1,4 +1,4 @@
-"""Единое окно прототипа: две вкладки — планирование и карта путей доставки.
+"""Единое окно: планирование, карта и организация-заказчик.
 
 .venv/bin/streamlit run app/northern_dashboard.py
 Карта (map_server.py, FastAPI) запускается автоматически на порту MAP_PORT (по умолчанию 3017),
@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 import streamlit as st  # noqa: E402
 
 from app.northern_supply_view import render  # noqa: E402
+from app.organization_view import render as render_organization  # noqa: E402
 
 MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
 
@@ -59,8 +60,13 @@ def map_page():
                f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
 
 
-page = st.navigation([st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
-                              url_path='plan', default=True),
-                      st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map')],
+def organization_page():
+    render_organization(planner)
+
+
+planner=st.Page(planner_page,title='Планирование и корректировка',icon=':material/local_shipping:',url_path='plan',default=True)
+page = st.navigation([planner,
+                      st.Page(map_page,title='Карта путей доставки',icon=':material/map:',url_path='map'),
+                      st.Page(organization_page,title='Организация',icon=':material/business:',url_path='organization')],
                      position='top')
 page.run()

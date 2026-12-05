@@ -1,6 +1,6 @@
 """Explain the supplied scenario's economics without changing the M3 objective."""
 from collections import defaultdict
-from .northern_supply import prepare_state, validate
+from .northern_supply import prepare_state, validate, route_prices
 
 
 def planned_budget(scenario):
@@ -26,7 +26,7 @@ def planned_budget(scenario):
             route = routes[rid]
             rows.append(dict(order_id=order['id'], route_id=rid, mode=route['mode'],
                 quantity_t=quantity, transport_rub=quantity * route['transport_rub_t'],
-                transfer_rub=quantity * route['transfer_rub_t']))
+                transfer_rub=quantity * route_prices(route)['transfer']))
     transport = sum(r['transport_rub'] for r in rows)
     transfer = sum(r['transfer_rub'] for r in rows)
     return dict(transport_rub=transport, transfer_rub=transfer,
@@ -47,7 +47,7 @@ def cost_audit(scenario, comparison):
             totals[row['route_id']] += row['quantity_t']
         result[variant] = [dict(route_id=rid, mode=routes[rid]['mode'], quantity_t=q,
             transport_rub_t=routes[rid]['transport_rub_t'],
-            transfer_rub_t=routes[rid]['transfer_rub_t'],
+            transfer_rub_t=route_prices(routes[rid])['transfer'],
             transport_rub=q * routes[rid]['transport_rub_t'],
-            transfer_rub=q * routes[rid]['transfer_rub_t']) for rid, q in totals.items()]
+            transfer_rub=q * route_prices(routes[rid])['transfer']) for rid, q in totals.items()]
     return result

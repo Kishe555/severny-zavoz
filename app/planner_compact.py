@@ -9,6 +9,26 @@ import streamlit.components.v1 as components
 from okno import planner_presentation as P, planner_weekly as W, river_view as RV
 from okno.northern_supply import compare, engine_fingerprint, load_scenario, day
 from app.lena_case_map import html as map_html
+from okno import organizations as O
+
+
+def organization_tools(s,cmp):
+    st.subheader('Запасы объектов снабжения')
+    rows=O.supply_rows(s,cmp)
+    risky=[r for r in rows if r['proposal_first_shortage']]
+    if risky:
+        earliest=min(r['proposal_first_shortage'] for r in risky)
+        st.warning(f'В расчётном плане дефицит у {len(risky)} получателей; первая дата {earliest}. '
+                   'Сравните сроки прибытия и доступные мощности.')
+    st.dataframe(O.supply_table(s,cmp),hide_index=True,width='stretch')
+    st.caption('Дни без новых поставок рассчитаны по запасу на дату решения и постоянному введённому расходу. '
+               'Это условный расчёт, не прогноз отключения. Дефицит учитывает прибытия, включая уже отправленные партии. '
+               'Страховой запас — контрольный показатель; М3 не гарантирует его постоянное поддержание.')
+    with st.expander('Договорные тарифы: что оплачивается отдельно'):
+        st.dataframe(O.tariff_table(s),hide_index=True,width='stretch')
+        st.caption('Если обработка включена в базовый тариф, дополнительная обработка равна нулю. '
+                   'Фиксированные рейсы, хранение и простой учитываются отдельно. '
+                   'Договор / закупка — справочная связь, не автоматический допуск изменения договора.')
 
 
 def result_view(s,cmp,prefix='main'):
@@ -35,6 +55,8 @@ def result_view(s,cmp,prefix='main'):
                 'Увеличьте горизонт, чтобы оценить их выполнение.')
     st.subheader('Выполнение поставок')
     st.dataframe(P.orders_table(s,cmp),hide_index=True,width='stretch')
+    if s.get('organization_id')==O.ORG_ID or any(r.get('facility_id') for r in s['inventory']):
+        organization_tools(s,cmp)
     st.subheader('Изменения на карте')
     names={n['id']:n['name'] for n in s['nodes']}
     options=[None]+[o['id'] for o in s['orders']]
