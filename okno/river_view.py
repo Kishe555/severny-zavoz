@@ -21,8 +21,8 @@ from . import navigation_view as nav
 from .northern_supply import capacities, day, row_kind
 from .paths import DATA
 
-RIVER_OF_NODE = {'nizhneyansk': 'Яна', 'ust_kuyga': 'Яна', 'batagay': 'Яна',
-                 'chokurdakh': 'Индигирка', 'belaya_gora': 'Индигирка'}
+RIVER_OF_NODE = {'nizhneyansk': 'Яна', 'ust_kuyga': 'Яна', 'batagay': 'Яна', 'verkhoyansk': 'Яна',
+                 'chokurdakh': 'Индигирка', 'belaya_gora': 'Индигирка', 'khonuu': 'Индигирка'}
 # Плечи, которым прогноз перекатов меняет глубину (критическая точка — расход у перекатов).
 RIFTS = {'Яна': ('yana_river', 'yana_lighter'), 'Индигирка': ('indigirka_river', 'indigirka_lighter')}
 STATUS = {'доступен': '#0aac23', 'доступен с ограничениями': '#fbb315', 'закрыт': '#dc3c3d',

@@ -220,11 +220,15 @@ def report_md(s, cmp, title=None):
     h = headline(s, cmp)
     L = [f"# {title or s.get('title', 'Сценарий')}: полный разбор", '',
          f"Дата решения {day(s['as_of']):%d.%m.%Y}, горизонт {s['horizon_days']} сут. "
-         + ('Заявки и расчётные параметры синтетические; проверяйте происхождение каждой ставки в источниках сценария.' if s.get('synthetic') else ''), '',
+         + ('Реальные опубликованные объёмы; дополнительные параметры — явно указанные допущения. Это условная реконструкция.' if s.get('data_mode')=='evidence_based_reconstruction' else
+            'Заявки и расчётные параметры синтетические; проверяйте происхождение каждой ставки в источниках сценария.' if s.get('synthetic') else ''), '',
          f"**Итог:** {W.verdict(s, cmp)}", '',
          '## Что изменилось в условиях', '', s.get('conditions_changed', ''), '', _md_table(conditions(s)), '',
          '## Что поменяли по каждой заявке', '', _md_table(order_changes(s, cmp)), '',
          '## Стоимость и сервис', '', _md_table(W.compare_table(cmp, s)), '']
+    if s.get('parameter_provenance'):
+        from .real_shipments import provenance_table
+        L += ['## Происхождение данных и допущения', '', _md_table(provenance_table(s)), '']
     sf = W.shortfall(s, cmp)
     if sf:
         L += ['## Чего выполнить нельзя', '', sf['status'] + '. ' + sf['delivered'] + '.', '']

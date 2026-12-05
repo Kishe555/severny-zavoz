@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-06",
+  "sources": [
+    {
+      "id": "ets_2015",
+      "title": "ОАО «Энерготрансснаб» о навигации — 2015",
+      "url": "https://www.yakutskenergo.ru/press/news/news-company/18382/",
+      "published_on": "2015-07-06",
+      "publisher": "ПАО «Якутскэнерго» / ОАО «Энерготрансснаб»",
+      "access": "Текст первичного корпоративного сообщения проверен по индексу поиска; прямой запрос сейчас возвращает 503.",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "court_2024",
+      "title": "Дело А58-3823/2025: решение от 26.11.2025",
+      "url": "https://www.zakonrf.info/arbsud/doc-fb8cefdf-66b2-5184-8126-4080af6c6539/",
+      "published_on": "2025-11-26",
+      "publisher": "АС Республики Саха (Якутия), перепечатка на ZakonRF",
+      "access": "Прочитана перепечатка судебного акта. Оригинал и движение дела требуют сверки в КАД; вступление в силу не проверено.",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "ind_2015",
+      "title": "Танкеры ОАО «ЛОРП» прибыли на Белую Гору",
+      "url": "https://old.sakhaparliament.ru/ekonomika/2015/08/tankeryi-oao-lorp-pribyili-na-beluyu-go/",
+      "published_on": "2015-08-14",
+      "publisher": "Ил Тумэн, сообщение пресс-службы ОАО «ЛОРП»",
+      "access": "Полный текст доступен через индекс поиска; прямой сайт сейчас возвращает ошибку базы данных.",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "lorp_2020",
+      "title": "Дневник навигации ЛОРП: Арктика — на контроле Правительства Якутии",
+      "url": "https://lorp.ru/about/news/641-dnevnik-navigatsii-lorp-arktika-na-kontrole-pravitelstva-yakutii/",
+      "published_on": "2020-07-07",
+      "publisher": "ПАО «ЛОРП»",
+      "access": "Прочитан первичный сайт перевозчика.",
+      "checked_on": "2026-12-06"
+    }
+  ],
+  "cases": [
+    {
+      "id": "yana_2015",
+      "title": "Яна · фактическое снабжение ДЭС, 2015",
+      "river": "Яна",
+      "organization": "ОАО «Энерготрансснаб»; получатель ОАО «Сахаэнерго»",
+      "source_id": "ets_2015",
+      "status": "Сообщена фактическая доставка",
+      "observed_on": "2015-07-06",
+      "facts": [
+        {
+          "cargo": "Дизельное топливо",
+          "origin": "Усть-Куйгинская и Нижнеянская нефтебазы, распределение между ними не раскрыто",
+          "destination": "Батагай",
+          "planned_t": 11050,
+          "delivered_t": 11068,
+          "arrived_t": null
+        },
+        {
+          "cargo": "Дизельное топливо",
+          "origin": "Те же две нефтебазы",
+          "destination": "Верхоянск",
+          "planned_t": 1200,
+          "delivered_t": 1085,
+          "arrived_t": null
+        }
+      ],
+      "notes": [
+        "В сообщении указаны 6 СПН по 600 т: это грузоподъёмность судов, не суточная мощность маршрута.",
+        "Публикация заявляет полное выполнение, но её числа дают 12 250 т плана и 12 153 т доставки. Перевыполнение Батагая на 18 т не закрывает 115 т разницы по Верхоянску.",
+        "Точная дата каждого рейса, договорные сроки, ставки и запасы не раскрыты."
+      ]
+    },
+    {
+      "id": "yana_2024_waybills",
+      "title": "Яна · реальные накладные и остановка в Нижнеянске, 2024",
+      "river": "Яна",
+      "organization": "АО «Энерготрансснаб» / ПАО «ЛОРП», для нужд Янских ЭС",
+      "source_id": "court_2024",
+      "status": "Перевозка начата; конечный пункт не достигнут на дату среза",
+      "observed_on": "2024-11-18",
+      "contract": "42/24-138 от 20.05.2024",
+      "manifest": [
+        {
+          "waybill_id": "004275",
+          "cargo_name": "Жидкости технические",
+          "quantity_t": 4.8,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004277",
+          "cargo_name": "Пиломатериал",
+          "quantity_t": 1.9,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004278",
+          "cargo_name": "Битум нефтяной",
+          "quantity_t": 2,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004281",
+          "cargo_name": "Маты прошивные",
+          "quantity_t": 2,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004282",
+          "cargo_name": "Труба оцинкованная",
+          "quantity_t": 20,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004284",
+          "cargo_name": "Энерголес",
+          "quantity_t": 1,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004288",
+          "cargo_name": "Емкость",
+          "quantity_t": 3,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004289",
+          "cargo_name": "Бульдозер и части запасные",
+          "quantity_t": 19,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004290",
+          "cargo_name": "Блок модуль 12,4×2,6×3 м",
+          "quantity_t": 291,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004294",
+          "cargo_name": "Блок модуль 12×3,06×2,8 м",
+          "quantity_t": 103,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004297",
+          "cargo_name": "Оборудование и комплектующие",
+          "quantity_t": 6.4,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004300",
+          "cargo_name": "Оборудование и комплектующие",
+          "quantity_t": 7.2,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004301",
+          "cargo_name": "Кабели",
+          "quantity_t": 32,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004302",
+          "cargo_name": "Прокат ч/м",
+          "quantity_t": 3.9,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004312",
+          "cargo_name": "Прокат ч/м",
+          "quantity_t": 18,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004313",
+          "cargo_name": "Части машин и оборудования",
+          "quantity_t": 1.1,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004314",
+          "cargo_name": "Части машин и оборудования",
+          "quantity_t": 2.9,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004322",
+          "cargo_name": "Оборудование и комплектующие",
+          "quantity_t": 2.5,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004326",
+          "cargo_name": "Материалы строительные",
+          "quantity_t": 7,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004327",
+          "cargo_name": "Прокат ч/м",
+          "quantity_t": 19,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004330",
+          "cargo_name": "Прокат ч/м",
+          "quantity_t": 4.6,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004332",
+          "cargo_name": "Части запасные",
+          "quantity_t": 3.4,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004334",
+          "cargo_name": "Мебель",
+          "quantity_t": 2.5,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004358",
+          "cargo_name": "Инструменты",
+          "quantity_t": 0.4,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004359",
+          "cargo_name": "Лист металлический",
+          "quantity_t": 5.7,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004360",
+          "cargo_name": "Резервуар",
+          "quantity_t": 0.9,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004370",
+          "cargo_name": "Оборудование",
+          "quantity_t": 2.2,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        },
+        {
+          "waybill_id": "004376",
+          "cargo_name": "Оборудование и комплектующие",
+          "quantity_t": 3.2,
+          "origin": "yakutsk",
+          "destination": "ust_kuyga",
+          "accepted_from": "2024-07-19",
+          "accepted_through": "2024-08-20",
+          "release_on": null,
+          "departure_on": null,
+          "arrival_on": null,
+          "source_id": "court_2024"
+        }
+      ],
+      "facts": [
+        {
+          "cargo": "ТМЦ по 28 перечисленным накладным",
+          "origin": "Якутск (Даркылах)",
+          "destination": "Усть-Куйга; фактическая промежуточная точка — Нижнеянск",
+          "planned_t": 570.6,
+          "delivered_t": 0,
+          "arrived_t": null
+        }
+      ],
+      "notes": [
+        "Факт по приведённым в акте сведениям: груз принят 19.07–20.08.2024, находился в Нижнеянске и не был доставлен в Усть-Куйгу на 18.11.2024. Индивидуальные даты движения не опубликованы.",
+        "Нумерация источника имеет пропуски; извлечены 28 видимых строк, отсутствующие строки не восстановлены.",
+        "Лимит всего договора 54 705 231,31 руб. с НДС 20% — не цена этих 28 отправок и не тариф руб./т. Заявленная неустойка не является доказанным ущербом или экономией.",
+        "30.09.2024 — обсуждаемая в деле граница навигации; не подставляется автоматически как индивидуальный договорный срок каждой заявки.",
+        "Судебный акт опубликован после событий: он документирует ретроспективу, но не является прогнозом, доступным логисту в 2024 году."
+      ]
+    },
+    {
+      "id": "indigirka_2015",
+      "title": "Индигирка · танкер в Белой Горе и доставка в Хонуу, 2015",
+      "river": "Индигирка",
+      "organization": "ОАО «ЛОРП», Белогорский судоходный участок; точная связь с «Энерготрансснабом» не подтверждена",
+      "source_id": "ind_2015",
+      "status": "Раздельно: прибытие танкера и завершённая доставка в Хонуу",
+      "observed_on": "2015-08-14",
+      "facts": [
+        {
+          "cargo": "Дизель, «Ленанефть-2032»",
+          "origin": null,
+          "destination": "Белая Гора, причал нефтебазы",
+          "planned_t": null,
+          "delivered_t": null,
+          "arrived_t": 2200
+        },
+        {
+          "cargo": "Нефтяное котельное топливо",
+          "origin": null,
+          "destination": "Хонуу",
+          "planned_t": null,
+          "delivered_t": 2200,
+          "arrived_t": null
+        },
+        {
+          "cargo": "Газоконденсат",
+          "origin": null,
+          "destination": "Хонуу",
+          "planned_t": null,
+          "delivered_t": 600,
+          "arrived_t": null
+        },
+        {
+          "cargo": "Светлые нефтепродукты",
+          "origin": null,
+          "destination": "Хонуу",
+          "planned_t": null,
+          "delivered_t": 300,
+          "arrived_t": null
+        },
+        {
+          "cargo": "Дизельное топливо",
+          "origin": null,
+          "destination": "Хонуу",
+          "planned_t": null,
+          "delivered_t": 2000,
+          "arrived_t": null
+        }
+      ],
+      "notes": [
+        "2 200 т в Белой Горе — прибытие и начало выгрузки; полное завершение выгрузки отдельно не подтверждено.",
+        "5 100 т в Хонуу — прямо сообщённая доставка, сумма четырёх видов груза.",
+        "Танкер «Ленанефть-2003» с 2 300 т описан как находящийся на подходе: в фактически доставленный объём не включён.",
+        "Дата публикации 14.08; сообщение содержит срез на 11.08 и слово «сегодня». Точная дата прибытия не восстанавливается по этому слову."
+      ]
+    },
+    {
+      "id": "indigirka_2020",
+      "title": "Индигирка · перемещение бензина Чокурдах — Белая Гора, 2020",
+      "river": "Индигирка",
+      "organization": "ПАО «ЛОРП»; принадлежность заявки «Энерготрансснабу» не установлена",
+      "source_id": "lorp_2020",
+      "status": "Сообщено перемещение / отгрузка; прибытие отдельно не подтверждено",
+      "observed_on": "2020-07-07",
+      "facts": [
+        {
+          "cargo": "Автобензин Рег-92",
+          "origin": "Чокурдахская нефтебаза",
+          "destination": "Белая Гора",
+          "planned_t": null,
+          "delivered_t": null,
+          "arrived_t": null,
+          "reported_shipped_t": 479.9
+        }
+      ],
+      "notes": [
+        "Формулировка источника описывает отгрузку 479,9 т. Её нельзя автоматически считать подтверждением полной доставки.",
+        "На Яне тот же источник сообщает отгрузку 4 300 т на Усть-Куйгу; это не завершённая доставка и не добавляется к показателю факта."
+      ]
+    }
+  ]
+}

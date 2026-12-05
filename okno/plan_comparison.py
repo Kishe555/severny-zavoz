@@ -19,7 +19,9 @@ def identity(scenario, order_id=None):
     selected = orders(scenario, order_id)
     start = day(scenario['as_of']) + timedelta(days=1)
     end = day(scenario['as_of']) + timedelta(days=scenario['horizon_days'])
-    if not scenario['synthetic']:
+    if scenario.get('data_mode')=='evidence_based_reconstruction':
+        basis = 'Реальные накладные или агрегированные объёмы из опубликованного источника + явно указанные допущения. Корректировка — условная реконструкция, не подтверждённая историческая экономия.'
+    elif not scenario['synthetic']:
         basis = 'План по введённым данным оператора.'
     elif scenario.get('organization_id') == 'energotranssnab':
         basis = 'Модельный пример снабжения АО «Энерготрансснаб»; заявки и параметры не являются утверждённым планом компании.'

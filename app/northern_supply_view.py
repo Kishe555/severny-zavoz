@@ -258,7 +258,9 @@ def retro_tab(scenario):
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
+FOCUS={'Яна: реальные объёмы 2015 + допущения':ROOT/'data/real_shipments/yana_2015_mixed_normal.json',
+       'Индигирка: реальные объёмы 2015 + допущения':ROOT/'data/real_shipments/indigirka_2015_mixed_normal.json',
+       'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 
@@ -328,21 +330,28 @@ def render():
         st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
         st.caption('Потенциальный заказчик — АО «Энерготрансснаб», ежедневный пользователь — логист или диспетчер. '
                    'Профиль, закупки и пример снабжения вынесены в отдельные страницы. Пилот и оплата не подтверждены.')
-    st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
-    st.title('Поставки, запасы и корректировка плана')
-    st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
-    passport=PC.identity(scenario)
-    with st.container(border=True):
-        st.markdown('**Выбранный план: '+passport['title']+'**')
-        st.caption(f"Решение на {day(scenario['as_of']):%d.%m.%Y} · период {passport['start']:%d.%m.%Y}–"
-                   f"{passport['end']:%d.%m.%Y} · заявок {len(passport['order_ids'])} · {W.t(passport['quantity_t'])}")
-        st.write(passport['basis'])
-        st.caption('Этот выбор слева относится к вкладкам «Яна», «Индигирка» и «Недельный план и объяснения». '
-                   'Во вкладках «Сценарии», «Ретроспектива» и «Перевозки организации» есть отдельные подписанные примеры.')
-    if scenario['synthetic']:
-        st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
-    else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
+    real_view=st.session_state.get('planner_main_tab')=='Реальные поставки'
+    if real_view:
+        st.title('Реальные поставки и проверка корректировщика')
+        st.caption('Документированные факты выделены отдельно от учебных сценариев. Расчётные примеры дополняют недостающие условия явно указанными аналогами и допущениями.')
+    else:
+        st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
+        st.title('Поставки, запасы и корректировка плана')
+        st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
+        passport=PC.identity(scenario)
+        with st.container(border=True):
+            st.markdown('**Выбранный план: '+passport['title']+'**')
+            st.caption(f"Решение на {day(scenario['as_of']):%d.%m.%Y} · период {passport['start']:%d.%m.%Y}–"
+                       f"{passport['end']:%d.%m.%Y} · заявок {len(passport['order_ids'])} · {W.t(passport['quantity_t'])}")
+            st.write(passport['basis'])
+            st.caption('Этот выбор слева относится к вкладкам «Яна», «Индигирка» и «Недельный план и объяснения». '
+                       'Во вкладках «Реальные поставки», «Сценарии», «Ретроспектива» и «Перевозки организации» есть отдельные подписанные примеры.')
+        if scenario.get('data_mode')=='evidence_based_reconstruction':
+            st.warning('СМЕШАННЫЙ ПРИМЕР: опубликованные объёмы сохранены. Даты, стоимость и условия — явно указанные допущения. Это не утверждённый план и не доказанная историческая экономия.')
+        elif scenario['synthetic']:
+            st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
+                       'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
+        else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
     try:frame,meta=forecast_cached(scenario['as_of'])
@@ -354,9 +363,9 @@ def render():
         else:policy=conditions.caution_policy(frame,threshold)
     action=st.container()
     main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных',
-                  'Ретроспектива','Перевозки организации','Справка'],
+                  'Реальные поставки','Ретроспектива','Перевозки организации','Справка'],
                  key='planner_main_tab',on_change='rerun')
-    with main[7]:
+    with main[8]:
         st.subheader('Как читать расчёт')
         st.write('Сначала снабжение и сроки грузов 1-й категории, затем 2-й, затем довоз остатка и расходы. '
                  'Недовоз всегда показан отдельно; отсутствие отправок не считается экономией.')
@@ -426,7 +435,7 @@ def render():
         st.subheader('Исходные обязательства')
         st.dataframe(table(scenario['orders'],nodes,routes),hide_index=True)
         if policy_error:action.error(policy_error)
-        run=action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
+        run=False if real_view else action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
         if run or (result is None and not policy_error):
             try:
                 with action, st.spinner('М3: сначала критические поставки, затем полные расходы…'):
@@ -580,9 +589,13 @@ def render():
         PV.data_tab(scenario)
     if main[5].open:
         with main[5]:
-            from app.retrospective_view import render as show_retrospective
-            show_retrospective(embedded=True)
+            from app.real_shipments_view import render as show_real_shipments
+            show_real_shipments()
     if main[6].open:
         with main[6]:
+            from app.retrospective_view import render as show_retrospective
+            show_retrospective(embedded=True)
+    if main[7].open:
+        with main[7]:
             from app.company_shipments import render as show_shipments
             show_shipments(embedded=True)

@@ -27,6 +27,11 @@ INK = '#283845'
 # ------------------------------------------------------------------ вкладка реки
 def river_tab(scenario, result, river):
     as_of = day(scenario['as_of'])
+    if scenario.get('parameter_provenance'):
+        from okno.real_shipments import provenance_table
+        st.warning('Реальные объёмы + сценарные условия. Это условная проверка, а не утверждённый план или разрешение на проход.')
+        with st.expander('Параметры смешанного примера: что реально, а что принято условно'):
+            st.dataframe(provenance_table(scenario), hide_index=True, width='stretch')
     st.subheader(f'{river}: условия на {as_of:%d.%m.%Y} и прогноз')
     relevant = RV.river_orders(scenario, river)
     st.info(f"Выбран план «{scenario.get('title', 'План оператора')}». Здесь показаны условия {river} и "
@@ -49,6 +54,8 @@ def river_tab(scenario, result, river):
         st.markdown('**Погодные ограничения, значимые для транспорта**')
         st.dataframe(wl, hide_index=True, width='stretch') if len(wl) else st.caption('Погодных ограничений в условиях сценария нет.')
     try:
+        if scenario.get('data_mode') == 'evidence_based_reconstruction':
+            raise ValueError('Этот расчёт использует явно заданный сценарный календарь; прогноз другого сезона не подставляется.')
         d = RV.daily(river, as_of)
         win = RV.navigation_window(river, as_of)
     except (ValueError, KeyError, OSError) as exc:
@@ -341,6 +348,10 @@ def _timeline(s, c):
 def plan_overview(s, c, prefix, title=None, order_id=None):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
     plan_passport(s, order_id)
+    if s.get('parameter_provenance'):
+        from okno.real_shipments import provenance_table
+        with st.expander('Реальные данные, аналоги и синтетические допущения'):
+            st.dataframe(provenance_table(s), hide_index=True, width='stretch')
     view_s, view_c = PC.map_scope(s,c,order_id)
     h = D.headline(s,c) if order_id is None else PC.order_metrics(s,c,order_id)
     st.markdown('##### 2. Итог корректировки')

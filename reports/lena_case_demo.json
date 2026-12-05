@@ -16,11 +16,11 @@
     "sunk_cost_rub": 7500.0,
     "total_cost_rub": 3165335.9569275,
     "service": {
-      "critical_shortage_ton_days": 0.0,
       "critical_due_gap_t": 0.0,
-      "other_shortage_ton_days": 0.0,
+      "critical_shortage_ton_days": 0.0,
+      "remaining_due_priority_1_t": 0.0,
       "other_due_gap_t": 0.0,
-      "remaining_due_priority_1_t": 0.0
+      "other_shortage_ton_days": 0.0
     },
     "status": "optimal",
     "horizon_end": "2023-08-22",
@@ -831,11 +831,11 @@
     "sunk_cost_rub": 7500.0,
     "total_cost_rub": 432905.9956975,
     "service": {
-      "critical_shortage_ton_days": 0.0,
       "critical_due_gap_t": 0.0,
-      "other_shortage_ton_days": 0.0,
+      "critical_shortage_ton_days": 0.0,
+      "remaining_due_priority_1_t": 0.0,
       "other_due_gap_t": 0.0,
-      "remaining_due_priority_1_t": 0.0
+      "other_shortage_ton_days": 0.0
     },
     "status": "optimal",
     "horizon_end": "2023-08-22",
@@ -1619,15 +1619,166 @@
   "same_service": true,
   "kept_original_plan": false,
   "cost_tolerance_rub": 3.1578359569275,
+  "evaluation": {
+    "baseline": {
+      "name": "Исходный план",
+      "orders": [
+        {
+          "order_id": "FOOD-01",
+          "priority": 1,
+          "cargo": "food",
+          "cargo_name": "Продовольствие",
+          "destination": "sangar",
+          "destination_name": "Сангар",
+          "due_on": "2023-08-22",
+          "due_in_horizon": true,
+          "required_t": 30,
+          "delivered_t": 29.9999995,
+          "counted_t": 29.9999995,
+          "missing_t": 4.999999987376214e-07
+        },
+        {
+          "order_id": "FUEL-01",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Дизельное топливо",
+          "destination": "zhatay",
+          "destination_name": "Жатай",
+          "due_on": "2023-08-21",
+          "due_in_horizon": true,
+          "required_t": 50,
+          "delivered_t": 50,
+          "counted_t": 50.0,
+          "missing_t": 0.0
+        },
+        {
+          "order_id": "MED-01",
+          "priority": 1,
+          "cargo": "medicine",
+          "cargo_name": "Медицинские грузы",
+          "destination": "sangar",
+          "destination_name": "Сангар",
+          "due_on": "2023-08-22",
+          "due_in_horizon": true,
+          "required_t": 5,
+          "delivered_t": 5,
+          "counted_t": 5.0,
+          "missing_t": 0.0
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 85,
+          "covered_t": 84.9999995,
+          "missing_t": 4.999999987376214e-07,
+          "share": 0.9999999941176471,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 0,
+          "covered_t": 0,
+          "missing_t": 0.0,
+          "share": null,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 3157835.9569275,
+        "movement_rub": 3093749.957375,
+        "other_rub": 64085.999552500005,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "proposal": {
+      "name": "Корректировка",
+      "orders": [
+        {
+          "order_id": "FOOD-01",
+          "priority": 1,
+          "cargo": "food",
+          "cargo_name": "Продовольствие",
+          "destination": "sangar",
+          "destination_name": "Сангар",
+          "due_on": "2023-08-22",
+          "due_in_horizon": true,
+          "required_t": 30,
+          "delivered_t": 30,
+          "counted_t": 30.0,
+          "missing_t": 0.0
+        },
+        {
+          "order_id": "FUEL-01",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Дизельное топливо",
+          "destination": "zhatay",
+          "destination_name": "Жатай",
+          "due_on": "2023-08-21",
+          "due_in_horizon": true,
+          "required_t": 50,
+          "delivered_t": 50,
+          "counted_t": 50.0,
+          "missing_t": 0.0
+        },
+        {
+          "order_id": "MED-01",
+          "priority": 1,
+          "cargo": "medicine",
+          "cargo_name": "Медицинские грузы",
+          "destination": "sangar",
+          "destination_name": "Сангар",
+          "due_on": "2023-08-22",
+          "due_in_horizon": true,
+          "required_t": 5,
+          "delivered_t": 4.9999995,
+          "counted_t": 4.9999995,
+          "missing_t": 4.999999996257998e-07
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 85,
+          "covered_t": 84.9999995,
+          "missing_t": 4.999999987376214e-07,
+          "share": 0.9999999941176471,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 0,
+          "covered_t": 0,
+          "missing_t": 0.0,
+          "share": null,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 425405.9956975,
+        "movement_rub": 355299.9966,
+        "other_rub": 70105.9990975,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "chosen": "Корректировка",
+    "reason": "покрытие одинаковое; дешевле: 425 406 ₽ против 3 157 836 ₽",
+    "saving_note": "относительно варианта «Исходный план» с той же поставкой",
+    "service_complete": true,
+    "shortfalls": []
+  },
   "savings_eligible": true,
   "conditions": {
-    "engine_sha256": "1500133e80d6a80f282c622b052af92f1b4552a5bc6c1615ad40a35b79779ff0",
+    "engine_sha256": "75e01816e07bd887b692314749f0fb3b72eca4aa6c44e74717fd8e1d4c9b81e5",
     "level_policy": null,
     "weather_enabled": false,
     "weather_capacity": [],
     "provenance": {}
   },
-  "calculation_hash": "4a3e9b9b2b0fe5dfda377a4fab56c9adb7bee6eef26ff9d22892809607568957",
+  "calculation_hash": "dbb1d4d7ad1c49bd91bc365225c822dee253166df84129e86a45bf0b59642e03",
   "cost_difference_rub": 2732429.96123,
   "savings_rub": 2732429.96123,
   "savings_percent": 86.52855938370497,
