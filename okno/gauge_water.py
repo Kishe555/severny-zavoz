@@ -40,6 +40,14 @@ def series(envelope, gauge):
         raise ValueError('Повреждён исходный ответ')
     if distance([gauge['lon'], gauge['lat']], [payload['longitude'], payload['latitude']]) > 15:
         raise ValueError('Ячейка GloFAS слишком далеко от поста')
+    if envelope.get('river_match_verified'):
+        cell = gauge.get('verified_water_cell') or {}
+        if not isinstance(cell, dict):
+            raise ValueError('Некорректная запись привязки ячейки')
+        if (not str(cell.get('source_url') or '').startswith('https://') or cell.get('river') != gauge.get('river')
+                or not cell.get('verified_at') or date.fromisoformat(cell['verified_at']) > stamp(envelope['fetched_at']).date()
+                or distance([cell['lon'], cell['lat']], [payload['longitude'], payload['latitude']]) > 1):
+            raise ValueError('Нет подтверждения привязки ячейки к реке')
     if payload['daily_units'].get('river_discharge') != 'm³/s':
         raise ValueError('Не подтверждены единицы расхода')
     daily = payload['daily']
@@ -61,7 +69,9 @@ def series(envelope, gauge):
 
 
 def fetch(gauge, now, *, historical=False):
-    params = dict(latitude=gauge['lat'], longitude=gauge['lon'],
+    cell = gauge.get('verified_water_cell')
+    selected = cell if cell else gauge
+    params = dict(latitude=selected['lat'], longitude=selected['lon'],
                   daily='river_discharge', models='seamless_v4')
     if historical:
         params.update(start_date=f'{now.year-10}-01-01', end_date=f'{now.year-1}-12-31')
@@ -72,6 +82,7 @@ def fetch(gauge, now, *, historical=False):
     payload = response.json()
     envelope = dict(gauge_id=gauge['id'], lat=gauge['lat'], lon=gauge['lon'],
                     model='seamless_v4', source_url=response.url, fetched_at=now.isoformat(),
+                    river_match_verified=bool(cell),
                     payload=payload, training_until=f'{now.year-1}-12-31' if historical else None,
                     sha256=hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest())
     series(envelope, gauge)
@@ -129,9 +140,15 @@ def assess(gauge, row, history, now, days):
         q = forecast[target]
         state = 'high' if q <= q20 else 'watch' if q <= q35 else 'low'
         labels = dict(high='Высокий сигнал маловодья', watch='Пониженная водность', low='Сигнал маловодья не выявлен')
+        verified = bool(env.get('river_match_verified') and history.get('river_match_verified'))
+        if not verified:
+            return {**base, 'label': 'Привязка ячейки не проверена',
+                    'threshold_q20_m3s': round(q20, 2), 'threshold_q35_m3s': round(q35, 2),
+                    'reason': 'Доступен справочный расход ячейки, но её принадлежность нужному руслу не подтверждена. Сигнал реки не классифицируется.'}
         return {**base, 'status': state, 'label': labels[state],
+                'river_match_verified': True,
                 'threshold_q20_m3s': round(q20, 2), 'threshold_q35_m3s': round(q35, 2),
-                'reason': 'Сравнение прогнозного расхода с сезонными Q20/Q35 за предыдущие годы. Это сигнал в ячейке GloFAS; соответствие ячейки руслу требует проверки. Глубина и допуск судна не определяются.'}
+                'reason': 'Сравнение прогнозного расхода с сезонными Q20/Q35 за предыдущие годы в проверенной ячейке. Глубина и допуск судна не определяются.'}
     except (ValueError, KeyError, TypeError, OverflowError) as exc:
         return {**base, 'status': 'unknown', 'label': 'Нет оценки маловодья', 'reason': str(exc)}
 
@@ -154,7 +171,14 @@ def update(directory=DIRECTORY, *, now=None, catalogue=None, fetcher=fetch):
             if any(d.month in (6, 7, 8, 9) for d in series(forecast, gauge)):
                 path = directory/'history'/(gauge['id']+'.json')
                 history = load_json(path)
-                if history.get('training_until') != f'{now.year-1}-12-31':
+                try:
+                    series(history, gauge)
+                    same_cell = (bool(history.get('river_match_verified')) == bool(forecast.get('river_match_verified'))
+                                 and distance([history['payload']['longitude'], history['payload']['latitude']],
+                                              [forecast['payload']['longitude'], forecast['payload']['latitude']]) <= 1)
+                except (KeyError, ValueError, TypeError):
+                    same_cell = False
+                if history.get('training_until') != f'{now.year-1}-12-31' or not same_cell:
                     history = fetcher(gauge, now, historical=True)
                     series(history, gauge)
                     atomic_json(path, history)

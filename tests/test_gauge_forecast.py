@@ -14,7 +14,9 @@ from okno.winter_refresh import WinterService, load_json
 from map_server import create_app
 
 NOW = datetime(2026, 8, 1, 12, tzinfo=timezone.utc)
-GAUGE = dict(id='gauge-3219', lat=60.30, lon=134.42)
+GAUGE = dict(id='gauge-3219', lat=60.30, lon=134.42, river='Алдан',
+             verified_water_cell=dict(lat=60.30, lon=134.42, river='Алдан',
+                                      source_url='https://example.org/test-cell-proof', verified_at='2025-01-01'))
 
 
 def envelope(rows, now=NOW):
@@ -22,7 +24,8 @@ def envelope(rows, now=NOW):
                    daily_units=dict(river_discharge='m³/s'),
                    daily=dict(time=[d for d, _ in rows], river_discharge=[v for _, v in rows]))
     return signed(dict(gauge_id=GAUGE['id'], lat=60.30, lon=134.42, model='seamless_v4',
-                       source_url='https://example.org/forecast', fetched_at=now.isoformat(), payload=payload))
+                       source_url='https://example.org/forecast', fetched_at=now.isoformat(),
+                       river_match_verified=True, payload=payload))
 
 
 def signed(env):
@@ -55,6 +58,20 @@ def test_future_years_never_change_seasonal_bands():
     limit = seasonal_bands(past, (NOW+timedelta(days=14)).date(), NOW.year)
     past.update({datetime(2026, 8, d).date(): 100000 for d in range(1, 32)})
     assert seasonal_bands(past, (NOW+timedelta(days=14)).date(), NOW.year) == limit
+
+
+def test_nearest_cell_alone_cannot_classify_a_river():
+    row, history = water(20)
+    row['forecast']['river_match_verified'] = False
+    a = assess(GAUGE, row, history, NOW, 14)
+    assert a['status'] == 'unknown' and a['discharge_m3s'] == 20
+    assert not a['river_match_verified']
+    row['forecast']['river_match_verified'] = True
+    for cell in ({}, {**GAUGE['verified_water_cell'], 'river': 'другая река'},
+                 {**GAUGE['verified_water_cell'], 'verified_at': '2027-01-01'},
+                 {**GAUGE['verified_water_cell'], 'source_url': None}, 'broken'):
+        gauge = {**GAUGE, 'verified_water_cell': cell}
+        assert assess(gauge, row, history, NOW, 14)['status'] == 'unknown'
 
 
 @pytest.mark.parametrize('change', [
