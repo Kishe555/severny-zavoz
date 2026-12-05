@@ -1,0 +1,17 @@
+{
+  "ice_training_last_hydro_year": 2024,
+  "ice_point_id": "yakutsk_crossing",
+  "ice_event": "spring_ice_breakup",
+  "supported_months": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "files": {
+    "models/m1_close.cbm": "4a466e92ae5c90ef89208bd25bde3dadaa071431ede4c1ac65b5aad7250b7222",
+    "data/processed/m1_dataset_close.csv": "6591de14179210553e3846be2b01ea14384262d3f4ec22deed8de1ce3d7f3937",
+    "data/processed/yakutsk_sat_seasons.csv": "99f4716ee90c938b101f252ff2fca3b704f775a98f3336ddedcaac17edcbe098"
+  },
+  "notice": "Архивная М1 весеннего разрушения ледостава. Не дата открытия навигации; не модель осеннего ледостава."
+}

@@ -19,6 +19,7 @@ window.WeatherLayer = class {
   const p=this.data?.points.find(item=>item.id===id);
   if(!p)return {id,level:'unknown',freshness:'missing',hours:[],alerts:[]};
   const old=!p.fetched_at||Date.now()-Date.parse(p.fetched_at)>this.data.refresh_interval_minutes*60000;
+  if(this.historical)return {...p,level:'unknown',freshness:'outside_scenario'};
   return this.degraded||old?{...p,level:'unknown',freshness:old?'stale':'unavailable'}:p;
  }
  routeLevel(id){
@@ -29,13 +30,14 @@ window.WeatherLayer = class {
   return worst;
  }
  matches(id){const filter=document.getElementById('weather-filter').value,level=this.routeLevel(id);return filter==='all'||(filter==='affected'?['attention','high'].includes(level):level===filter);}
- badge(id){const level=this.routeLevel(id);return `<span class="weather-badge ${level}">${WeatherLayer.labels[level]}</span>`;}
+ badge(id){if(this.historical)return '';const level=this.routeLevel(id);return `<span class="weather-badge ${level}">${WeatherLayer.labels[level]}</span>`;}
  color(id){const level=this.routeLevel(id);return this.enabled&&['attention','high'].includes(level)?WeatherLayer.colors[level]:null;}
  summary(p){
   const s=p.summary;if(!s)return 'Почасовой прогноз ещё не получен или неполон.';
   return `Ветер до ${s.wind_max_ms.toFixed(1)} м/с · порывы до ${s.gust_max_ms.toFixed(1)} м/с · минимум ${s.temperature_min_c.toFixed(0)} °C · осадки до ${s.precipitation_max_mm.toFixed(1)} мм/ч`;
  }
  detail(route){
+  if(this.historical)return '<section class="route-weather"><h3>Погода для даты рейса</h3><p>Текущий прогноз исключён: нужны погодные выпуски, доступные на выбранную дату и покрывающие этот рейс.</p></section>';
   const esc=WeatherLayer.escape;
   const cards=[...new Set([route.origin,route.destination])].map(id=>{
    const p=this.point(id),node=this.network.points.find(n=>n.id===id);
