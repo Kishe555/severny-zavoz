@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 import streamlit as st  # noqa: E402
 
+from app import ui  # noqa: E402
 from app.northern_supply_view import render  # noqa: E402
 
 MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
@@ -52,16 +53,21 @@ def organization_page():
 
 def map_page():
     st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
-    st.markdown('<style>.block-container{padding-top:3.2rem;padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
+    ui.inject()
+    st.markdown('<style>.block-container{padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
     try:
         with st.spinner('Запускаем карту…'):
             map_server()
     except (RuntimeError, OSError) as exc:
-        st.error(f'Карта недоступна: {exc}. Запустите вручную: .venv/bin/python map_server.py --port {MAP_PORT}')
+        st.error(f'Карта не запустилась: {exc}. Запустите её вручную командой '
+                 f'`.venv/bin/python map_server.py --port {MAP_PORT}` и обновите страницу.')
         return
-    st.iframe(f'http://localhost:{MAP_PORT}/', height=880)
-    st.caption(f'Атлас путей доставки, лёд и переправы, гидропосты. Отдельное окно: http://localhost:{MAP_PORT}/ · '
-               f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
+    # Карта открывается с того же адреса, что и приложение: с телефона в той же сети это IP ноутбука, а не localhost.
+    host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
+    base = f'http://{host}:{MAP_PORT}'
+    st.iframe(f'{base}/', height=880)
+    st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
+               f'прежняя карта погоды и навигации: {base}/conditions.html')
 
 
 planner_entry = st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',

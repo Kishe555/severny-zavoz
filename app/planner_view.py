@@ -14,6 +14,7 @@ from okno import river_view as RV
 from okno.northern_supply import EPS, ROOT, compare, day, load_scenario, engine_fingerprint
 import hashlib
 from app import plan_map as PM
+from app import ui
 from okno import plan_digest as D
 from okno import organizations as O
 from okno import plan_comparison as PC
@@ -21,7 +22,7 @@ from okno import plan_comparison as PC
 EXPERIMENTS = {'Эксперимент: Всё хорошо': ROOT / 'data/northern_supply/experiments/good.json',
                'Эксперимент: Возникли ограничения': ROOT / 'data/northern_supply/experiments/restricted.json',
                'Эксперимент: Критическая ситуация': ROOT / 'data/northern_supply/experiments/critical.json'}
-INK = '#283845'
+INK = ui.INK
 
 
 # ------------------------------------------------------------------ вкладка реки
@@ -43,16 +44,16 @@ def river_tab(scenario, result, river):
     wl = RV.weather_limits(scenario, river)
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown('**Подтверждено на дату решения: официальные ограничения**')
-        st.dataframe(off, hide_index=True, width='stretch') if len(off) else st.caption('Официальных закрытий, известных на дату решения, нет.')
+        st.markdown('**Официальные ограничения на дату решения**')
+        st.dataframe(off, hide_index=True, width='stretch') if len(off) else st.caption('На дату решения официальных закрытий нет.')
     with c2:
-        st.markdown('**Погодные ограничения, значимые для транспорта**')
-        st.dataframe(wl, hide_index=True, width='stretch') if len(wl) else st.caption('Погодных ограничений в условиях сценария нет.')
+        st.markdown('**Погодные ограничения**')
+        st.dataframe(wl, hide_index=True, width='stretch') if len(wl) else st.caption('В условиях сценария погодных ограничений нет.')
     try:
         d = RV.daily(river, as_of)
         win = RV.navigation_window(river, as_of)
     except (ValueError, KeyError, OSError) as exc:
-        st.warning(f'Прогноз модели на эту дату недоступен: {exc}')
+        st.warning(f'Прогноз модели на эту дату недоступен: {exc}. Ниже — только условия сценария.')
         d = None
     if d is not None:
         ice = d['ice']
@@ -68,12 +69,12 @@ def river_tab(scenario, result, river):
         st.plotly_chart(_river_chart(river, d, scenario), width='stretch', key=f'river_chart_{river}')
         st.caption(f"Пункт расхода: {d['point']}. {d['basis']}. Прогноз 1–21 сут; далее в условиях задачи — "
                    'сезонный сценарий (10-й процентиль расхода дня за 1997–2025), он подписан в источнике строки.')
-    st.markdown('**Календарь условий по участкам (то, что видит планировщик)**')
+    st.markdown('**Календарь условий по участкам**')
     if len(cond):
         st.plotly_chart(_calendar_chart(cond), width='stretch', key=f'river_cal_{river}')
         kinds = cond.groupby('kind').size().to_dict()
-        st.caption('Основание дней: ' + '; '.join(f'{k} — {v}' for k, v in kinds.items()) +
-                   '. «Данных недостаточно» — нет подтверждения или глубины на весь период плеча, либо прибытие за горизонтом.')
+        st.caption('Именно эти условия видит расчёт. Основание дней: ' + '; '.join(f'{k} — {v}' for k, v in kinds.items()) +
+                   '. «Данных недостаточно» — нет подтверждения или глубины на весь путь по плечу, либо прибытие за горизонтом.')
     with st.expander('Гидропосты и точки данных'):
         st.dataframe(RV.gauges(river), hide_index=True, width='stretch')
         st.caption('Исторические посты не обозначаются действующими. Спутниковый модуль проекта (М2) обучен на точках Лены; '
@@ -83,13 +84,13 @@ def river_tab(scenario, result, river):
     st.divider()
     orders = RV.river_orders(scenario, river)
     if not orders:
-        st.info('В сценарии нет заказов с получателем на этой реке.')
+        st.info('В сценарии нет заявок с получателем на этой реке.')
         return
     if not result:
         st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
         return
     names = {n['id']: n['name'] for n in scenario['nodes']}
-    oid = st.selectbox('Рассматриваемый заказ', [o['id'] for o in orders], key=f'river_order_{river}',
+    oid = st.selectbox('Заявка', [o['id'] for o in orders], key=f'river_order_{river}',
                        format_func=lambda x: next(f"{o['id']}: {o.get('cargo_name', o['cargo'])}, {names[o['origin']]} → "
                                                   f"{names[o['destination']]}, {o['quantity_t']:g} т" for o in orders if o['id'] == x))
     order_view(scenario, result, oid)
@@ -100,25 +101,25 @@ def _river_chart(river, d, scenario):
     p, f = d['past'], d['forecast']
     fig.add_scatter(x=p.date, y=p.depth, name='Индекс глубины до даты решения (модель)', line=dict(color=INK, width=2))
     fig.add_scatter(x=f.date, y=f.depth_90, line=dict(width=0), showlegend=False, hoverinfo='skip')
-    fig.add_scatter(x=f.date, y=f.depth_10, fill='tonexty', fillcolor='rgba(22,125,157,.15)', line=dict(width=0),
+    fig.add_scatter(x=f.date, y=f.depth_10, fill='tonexty', fillcolor='rgba(27,94,122,.14)', line=dict(width=0),
                     name='Прогноз 10–90 %')
-    fig.add_scatter(x=f.date, y=f.depth_50, name='Прогноз, медиана', line=dict(color='#167d9d', width=2, dash='dash'))
+    fig.add_scatter(x=f.date, y=f.depth_50, name='Прогноз, медиана', line=dict(color=ui.FAIRWAY, width=2, dash='dash'))
     rid = RV.RIFTS[river][0]
     r = next((x for x in scenario['routes'] if x['id'] == rid), None)
     if r:
         need = r['loaded_draft_m'] + r['under_keel_m']
-        fig.add_hline(y=need, line=dict(color='#dc3c3d', width=1, dash='dot'),
+        fig.add_hline(y=need, line=dict(color=ui.DANGER, width=1, dash='dot'),
                       annotation_text=f"судно в грузу: {need:.2f} м".replace('.', ','), annotation_position='bottom left')
     if river == 'Яна':
         from okno import navigation_view as nav
         b = nav.bulletins()
         b = b[(b.date >= pd.Timestamp(p.date.min())) & (b.date <= pd.Timestamp(day(scenario['as_of'])))]
         if len(b):
-            fig.add_scatter(x=b.date, y=b.kuyga_severny_cm / 100, mode='markers', marker=dict(size=8, color='#f18a59'),
+            fig.add_scatter(x=b.date, y=b.kuyga_severny_cm / 100, mode='markers', marker=dict(size=8, color='#d9822b'),
                             name='Замер АЛБ: лимитирующая глубина Усть-Куйга — Северный')
     ice = d['ice']
     if not ice['reached']:
-        fig.add_vrect(x0=ice['q10'], x1=ice['q90'], fillcolor='rgba(120,150,200,.12)', line_width=0,
+        fig.add_vrect(x0=ice['q10'], x1=ice['q90'], fillcolor='rgba(27,94,122,.07)', line_width=0,
                       annotation_text='начало ледовых явлений 10–90 %', annotation_position='top left')
     fig.update_layout(height=340, margin=dict(l=5, r=5, t=30, b=5), yaxis_title='м', xaxis_tickformat='%d.%m',
                       legend=dict(orientation='h', y=-0.15), hovermode='x unified')
@@ -169,7 +170,7 @@ def _reasons(scenario, result):
 
 # ------------------------------------------------------------------ наглядный разбор плана
 TRANSPORT_COLORS = PM.COLORS
-PLAN_GREY, CORR_GREEN = '#9aa3ad', '#1f8a7a'
+PLAN_GREY, CORR_GREEN = ui.PLAN, ui.CORR
 
 
 def _delta_t(new, old):
@@ -192,7 +193,7 @@ def priority_block(s, c):
         cp, cb = p['coverage'][str(cat)], b['coverage'][str(cat)]
         diff = cp['covered_t'] - cb['covered_t']
         col.metric(f'Покрытие {cat}-й категории', _share(cp),
-                   None if cp['share'] is None or abs(diff) < 0.5 else f"{diff:+,.0f} т к исходному плану".replace(',', ' '))
+                   None if cp['share'] is None or abs(diff) < 0.5 else f"{diff:+,.0f} т".replace(',', ' '))
         col.caption('Заявок этой категории нет.' if cp['share'] is None else
                     f"К сроку {W.t(cp['covered_t'])} из {W.t(cp['required_t'])}; исходный план — {_share(cb)}.")
     cost, base_cost = p['cost']['rub'], b['cost']['rub']
@@ -332,7 +333,7 @@ def _timeline(s, c):
     fig.add_scatter(x=[due[r.split(' · ')[0]] for r in rows], y=rows, mode='markers', name='срок заявки',
                     marker=dict(symbol='line-ns-open', size=20, color='#c0392b', line=dict(width=3, color='#c0392b')),
                     hoverinfo='skip')
-    fig.add_vline(x=pd.Timestamp(s['as_of']).timestamp() * 1000, line=dict(color='#283845', width=1, dash='dot'))
+    fig.add_vline(x=pd.Timestamp(s['as_of']).timestamp() * 1000, line=dict(color=ui.INK, width=1, dash='dot'))
     fig.update_layout(height=90 + 30 * len(rows), margin=dict(l=5, r=5, t=10, b=5), xaxis_tickformat='%d.%m',
                       yaxis_title=None, legend=dict(orientation='h', y=-0.1, title=None), bargap=.25)
     return fig
@@ -536,31 +537,36 @@ def experiments_tab():
     st.caption('Пять заявок на Яне и Индигирке; исходный план составлен 27.08.2026, новые условия пришли 31.08.2026. '
                'Объёмы, запасы, мощности и тарифы (кроме авиатарифа) — синтетические. Сборка — scripts/build_experiments.py.')
     runs = {}
-    with st.spinner('Расчёт трёх примеров…'):
+    with st.spinner('Считаем три примера…'):
         for name, path in EXPERIMENTS.items():
-            runs[name] = _run_experiment(str(path))
+            try:
+                runs[name] = _run_experiment(str(path))
+            except (ValueError, KeyError, OSError, RuntimeError) as exc:
+                st.error(f'Пример «{name.split(": ")[1]}» не рассчитан: {exc}. Пересоберите примеры: scripts/build_experiments.py.')
+                return
     short = {name: name.split(': ')[1] for name in EXPERIMENTS}
     heads = {name: D.headline(*runs[name]) for name in EXPERIMENTS}
     cols = st.columns(3)
     for col, name in zip(cols, EXPERIMENTS):
         h = heads[name]
         with col.container(border=True):
-            st.markdown(f'**{short[name]}**')
+            st.markdown(f'**{short[name]}** ' + (ui.chip('план полный', 'ok') if h['complete'] else ui.chip('всё не успеть', 'danger')),
+                        unsafe_allow_html=True)
             ev = runs[name][1]['evaluation']['proposal']
             cost = ev['cost']['rub']
-            st.markdown(f"1-я категория: **{_share(ev['coverage']['1'])}** · 2-я: **{_share(ev['coverage']['2'])}**  \n"
-                        f"Стоимость: **{'неизвестна' if cost is None else W.rub(cost)}**")
+            st.markdown(f"1-я категория: **{_share(ev['coverage']['1'])}** · 2-я: **{_share(ev['coverage']['2'])}**")
+            ui.stat('Стоимость плана', 'неизвестна' if cost is None else W.rub(cost))
             st.caption('Экономия: ' + (W.rub(h['saved_rub']) if h['saved_rub'] is not None else 'не считается — поставка отличается от исходной'))
             st.caption(f"Недовоз к сроку: {W.t(h['gap_plan'])} → **{W.t(h['gap_prop'])}**  \n"
-                       f"Пути: {'**изменены**' if h['routes_changed'] else 'те же'} · "
-                       f"{'план полный' if h['complete'] else 'всё выполнить нельзя'}")
+                       f"Пути: {'**изменены**' if h['routes_changed'] else 'те же, что в плане'}")
     fig = go.Figure()
     fig.add_bar(x=list(short.values()), y=[heads[n]['gap_plan'] for n in EXPERIMENTS], name='Исходный план', marker_color=PLAN_GREY,
                 text=[W.t(heads[n]['gap_plan']) for n in EXPERIMENTS], textposition='outside')
     fig.add_bar(x=list(short.values()), y=[heads[n]['gap_prop'] for n in EXPERIMENTS], name='Корректировка', marker_color=CORR_GREEN,
                 text=[W.t(heads[n]['gap_prop']) for n in EXPERIMENTS], textposition='outside')
     fig.update_layout(barmode='group', height=300, margin=dict(l=5, r=5, t=40, b=5), yaxis_title='т',
-                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', y=1.12, x=.6))
+                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', y=-0.15, x=0),
+                      xaxis=dict(tickangle=0))
     st.plotly_chart(fig, width='stretch', key='exp_overview')
     tabs = st.tabs([f'{i + 1}. {short[n]}' for i, n in enumerate(EXPERIMENTS)])
     for i, (tab, name) in enumerate(zip(tabs, EXPERIMENTS)):
@@ -576,15 +582,15 @@ def experiments_tab():
 
 # ------------------------------------------------------------------ ввод данных
 def data_tab(scenario):
-    st.subheader('Ввод данных: шаблоны, загрузка, редактирование')
-    st.caption('Заполните шаблон XLSX (все листы) или CSV по одному листу, либо отредактируйте таблицы ниже. '
-               'У каждой стоимости — единица в заголовке. Перевозку задайте в руб./т или в руб./т·км с расстоянием, '
-               'но не обоими способами. Неизвестное можно задать вручную или синтетически — с пометкой в «Основании».')
+    st.subheader('Ввод данных')
+    st.caption('Скачайте шаблон XLSX, заполните его и загрузите. Можно загрузить один лист в CSV или поправить таблицы прямо здесь. '
+               'Единица указана в заголовке столбца. Перевозку задайте в руб./т или в руб./т·км с расстоянием — одним способом. '
+               'Если значение неизвестно, впишите допущение и отметьте это в столбце «Основание».')
     c1, c2 = st.columns(2)
-    c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty')
-    c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current')
-    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key='planner_upload')
-    sheet = st.selectbox('Лист для CSV', list(PIO.SHEETS), key='planner_csv_sheet')
+    c1.download_button('Скачать пустой шаблон XLSX', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty')
+    c2.download_button('Скачать текущие данные в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current')
+    up = st.file_uploader('Файл с данными: XLSX или CSV', type=['xlsx', 'csv'], key='planner_upload')
+    sheet = st.selectbox('Какой лист заменяет CSV', list(PIO.SHEETS), key='planner_csv_sheet')
     tables = {}
     if up is not None:
         try:
@@ -604,14 +610,15 @@ def data_tab(scenario):
         for w in warnings:
             st.warning(w)
         if errors:
-            st.error('Исправьте ошибки — план не пересчитан:\n' + '\n'.join(f'- {e}' for e in errors[:40]))
+            st.error(f'Найдено ошибок: {len(errors)}. План не пересчитан — исправьте строки и нажмите «Проверить и применить» снова:\n'
+                     + '\n'.join(f'- {e}' for e in errors[:40]))
         else:
             st.session_state['planner_override'] = dict(base=scenario.get('id'), scenario=s)
             st.session_state.pop('case_result', None)
-            st.success('Данные приняты. Пересчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
+            st.success('Данные приняты. Нажмите «Рассчитать риск и корректировку» над вкладками.')
             st.rerun()
     if st.session_state.get('planner_override'):
-        if st.button('Вернуть исходные данные сценария', key='planner_reset'):
+        if st.button('Вернуть данные сценария', key='planner_reset'):
             st.session_state.pop('planner_override', None)
             st.session_state.pop('case_result', None)
             st.rerun()

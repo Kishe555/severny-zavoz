@@ -1,4 +1,36 @@
 [theme]
-# Карточки и графики экрана логиста рассчитаны на светлую тему.
+# Экран логиста рассчитан на светлую тему. Значения — .interface-design/system.md.
 base = "light"
-primaryColor = "#167d9d"
+primaryColor = "#1b5e7a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f6"
+textColor = "#14212b"
+linkColor = "#1b5e7a"
+borderColor = "#14212b1a"
+dataframeBorderColor = "#14212b1a"
+dataframeHeaderBackgroundColor = "#f3f5f6"
+showWidgetBorder = true
+baseFontSize = 15
+baseRadius = "6px"
+buttonRadius = "6px"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+headingFontSizes = ["26px", "20px", "17px", "15px", "15px", "14px"]
+metricValueFontSize = "26px"
+metricValueFontWeight = 600
+greenColor = "#2e7d4f"
+greenBackgroundColor = "#e9f4ed"
+orangeColor = "#a3670a"
+orangeBackgroundColor = "#fbf2e2"
+yellowColor = "#a3670a"
+yellowBackgroundColor = "#fbf2e2"
+redColor = "#c0392b"
+redBackgroundColor = "#fcecea"
+blueColor = "#1b5e7a"
+blueBackgroundColor = "#e8f1f5"
+
+[theme.sidebar]
+backgroundColor = "#f3f5f6"
+
+[client]
+# Кнопка Deploy и меню разработчика логисту не нужны.
+toolbarMode = "minimal"

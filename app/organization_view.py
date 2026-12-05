@@ -5,15 +5,16 @@ import pandas as pd
 import streamlit as st
 
 from okno import organizations as O
+from app import ui
 from app.scenario_selection import choose_example
 
 
 def render(planner_page=None):
     p=O.profile();sources={s['id']:s for s in p['sources']}
     st.set_page_config(page_title='Северный завоз · Энерготрансснаб',page_icon='🏢',layout='wide')
-    st.markdown('<style>.block-container{padding-top:3.5rem}</style>',unsafe_allow_html=True)
-    st.title('Организация · '+p['name'])
-    st.caption(f"ИНН {p['inn']} · {p['location']} · источники проверены {p['checked_at']}")
+    ui.inject()
+    ui.header('Северный завоз · организация', p['name'],
+              f"ИНН {p['inn']} · {p['location']} · источники проверены {p['checked_at']}")
     st.info(p['pilot_status'])
     st.write(p['purpose'])
     left,right=st.columns([1.3,1])
