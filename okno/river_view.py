@@ -187,7 +187,10 @@ def apply_model_forecast(scenario, rivers=('Яна', 'Индигирка')):
                                 depth_m=round(value, 2), delay_days=0, source=src))
             d += timedelta(days=1)
     keys = {(r['route_id'], r['date'], r['published_on']) for r in new}
-    s['calendar'] = [r for r in s['calendar'] if (r['route_id'], r['date'], r['published_on']) not in keys] + new
+    # Replace forecasts only. A restriction published on the issue date remains
+    # a separate mandatory layer, even when its route/date/publication coincide.
+    s['calendar'] = [r for r in s['calendar'] if row_kind(r) != 'forecast' or
+                     (r['route_id'], r['date'], r['published_on']) not in keys] + new
     return s
 
 

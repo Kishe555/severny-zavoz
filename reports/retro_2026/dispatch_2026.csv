@@ -1,11 +1,10 @@
 policy,year,decided_on,order_id,route_id,departure,planned_t,executed_t,rule
 plan,2026,2026-09-20,IND-FOOD-BG,air_white,2026-09-21,6.0,6.0,plan
 plan,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,plan
-plan,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.0000451998776,148.0000451998776,plan
+plan,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,147.99999949999983,147.99999949999983,plan
 plan,2026,2026-09-21,IND-FOOD-BG,air_white,2026-09-22,6.0,6.0,plan
 plan,2026,2026-09-21,IND-FOOD-CH,air_chokurdakh,2026-09-22,6.0,6.0,plan
 plan,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,plan
-plan,2026,2026-09-21,YANA-FOOD,lena_down,2026-09-22,4.5199872147350106e-05,4.5199872147350106e-05,plan
 plan,2026,2026-09-22,IND-FOOD-BG,air_white,2026-09-23,6.0,6.0,plan
 plan,2026,2026-09-22,IND-FOOD-CH,air_chokurdakh,2026-09-23,6.0,6.0,plan
 plan,2026,2026-09-22,YANA-BUILD,sea_yana,2026-09-23,1500.0,1500.0,plan
@@ -13,14 +12,13 @@ plan,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,plan
 plan,2026,2026-09-23,IND-FOOD-BG,air_white,2026-09-24,6.0,6.0,plan
 plan,2026,2026-09-23,IND-FOOD-CH,air_chokurdakh,2026-09-24,6.0,6.0,plan
 plan,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,900.0,900.0,plan
-plan,2026,2026-09-23,YANA-BUILD,sea_yana,2026-09-24,1499.9999999000001,1499.9999999000001,plan
-plan,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,551.9999546001227,551.9999546001227,plan
+plan,2026,2026-09-23,YANA-BUILD,sea_yana,2026-09-24,1499.9999994999998,1499.9999994999998,plan
 plan,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,plan
 plan,2026,2026-09-24,IND-FOOD-BG,air_white,2026-09-25,6.0,6.0,plan
 plan,2026,2026-09-24,IND-FOOD-CH,air_chokurdakh,2026-09-25,6.0,6.0,plan
 plan,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,900.0,900.0,plan
 plan,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1500.0,1500.0,plan
-plan,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,1200.0,908.5714285714286,plan
+plan,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,999.9999994999998,908.5714285714286,plan
 plan,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,plan
 plan,2026,2026-09-25,IND-FOOD-BG,air_white,2026-09-26,6.0,6.0,plan
 plan,2026,2026-09-25,IND-FOOD-CH,air_chokurdakh,2026-09-26,6.0,6.0,plan
@@ -30,10 +28,10 @@ plan,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,1500.0,1500.0,plan
 plan,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,plan
 plan,2026,2026-09-26,IND-FOOD-BG,air_white,2026-09-27,6.0,6.0,plan
 plan,2026,2026-09-26,IND-FOOD-CH,air_chokurdakh,2026-09-27,6.0,6.0,plan
-plan,2026,2026-09-26,YANA-BUILD,yana_river,2026-09-27,908.5714285714286,462.85714285714226,plan
+plan,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,908.5714285714286,462.85714285714226,plan
 plan,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,plan
-plan,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.0000451998776,148.0000451998776,plan
-plan,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,1351.999189085745,1351.999189085745,plan
+plan,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,147.99999949999983,147.99999949999983,plan
+plan,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,1352.0000005000002,1352.0000005000002,plan
 plan,2026,2026-09-27,IND-FOOD-BG,air_white,2026-09-28,6.0,6.0,plan
 plan,2026,2026-09-27,IND-FOOD-CH,air_chokurdakh,2026-09-28,6.0,6.0,plan
 plan,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,291.42857142857144,171.42857142857125,plan
@@ -41,7 +39,7 @@ plan,2026,2026-09-27,YANA-COAL,yana_river,2026-09-28,668.5714285714283,462.85714
 plan,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,plan
 plan,2026,2026-09-28,IND-FOOD-BG,air_white,2026-09-29,6.0,6.0,plan
 plan,2026,2026-09-28,IND-FOOD-CH,air_chokurdakh,2026-09-29,6.0,6.0,plan
-plan,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,231.42857142857113,154.2857142857141,plan
+plan,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,231.42857092857034,154.2857142857141,plan
 plan,2026,2026-09-28,YANA-COAL,yana_river,2026-09-29,462.85714285714226,462.85714285714226,plan
 plan,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,plan
 plan,2026,2026-09-29,IND-FOOD-BG,air_white,2026-09-30,6.0,6.0,plan
@@ -52,9 +50,9 @@ plan,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,462.85714285714226,462.8571
 plan,2026,2026-09-30,IND-FOOD-BG,air_white,2026-10-01,6.0,6.0,plan
 plan,2026,2026-09-30,IND-FOOD-CH,air_chokurdakh,2026-10-01,6.0,6.0,plan
 plan,2026,2026-09-30,IND-FUEL-BG,indigirka_river,2026-10-01,171.42857142857125,0.0,plan
-plan,2026,2026-09-30,YANA-BUILD,yana_river,2026-10-01,0.0009125715471327567,0.0009125715471327567,plan
-plan,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,719.9990874284523,719.9990874284523,plan
+plan,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,550.8571418571414,550.8571418571414,plan
 plan,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,plan
+plan,2026,2026-09-30,YANA-FUEL,yana_river,2026-10-01,169.14285764285853,169.14285764285853,plan
 plan,2026,2026-10-01,IND-FOOD-BG,air_white,2026-10-02,6.0,6.0,plan
 plan,2026,2026-10-01,IND-FOOD-CH,air_chokurdakh,2026-10-02,6.0,6.0,plan
 plan,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,154.2857142857141,0.0,plan
@@ -62,10 +60,9 @@ plan,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,1200.0,1200.0,plan
 plan,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,plan
 plan,2026,2026-10-02,IND-FOOD-BG,air_white,2026-10-03,6.0,6.0,plan
 plan,2026,2026-10-02,IND-FOOD-CH,air_chokurdakh,2026-10-03,6.0,6.0,plan
-plan,2026,2026-10-02,YANA-BUILD,yana_river,2026-10-03,0.0008508574371717259,0.0008508574371717259,plan
-plan,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,310.85710291396003,310.85710291396003,plan
+plan,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,952.0000010000035,952.0000010000035,plan
 plan,2026,2026-10-02,YANA-FOOD,air_kuyga,2026-10-03,6.0,6.0,plan
-plan,2026,2026-10-02,YANA-FUEL,yana_river,2026-10-03,889.1420462286028,889.1420462286028,plan
+plan,2026,2026-10-02,YANA-FUEL,yana_river,2026-10-03,247.9999984999962,247.9999984999962,plan
 plan,2026,2026-10-03,IND-FOOD-BG,air_white,2026-10-04,6.0,6.0,plan
 plan,2026,2026-10-03,IND-FOOD-CH,air_chokurdakh,2026-10-04,6.0,6.0,plan
 plan,2026,2026-10-03,YANA-FOOD,air_kuyga,2026-10-04,6.0,6.0,plan
@@ -76,57 +73,66 @@ plan,2026,2026-10-05,IND-FOOD-BG,air_white,2026-10-06,6.0,6.0,plan
 plan,2026,2026-10-05,IND-FOOD-CH,air_chokurdakh,2026-10-06,6.0,6.0,plan
 plan,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,plan
 plan,2026,2026-10-06,IND-FOOD-BG,air_white,2026-10-07,6.0,6.0,plan
-plan,2026,2026-10-06,IND-FOOD-CH,air_chokurdakh,2026-10-07,5.998947485524695,5.998947485524695,plan
-plan,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999909600250248,5.999909600250248,plan
+plan,2026,2026-10-06,IND-FOOD-CH,air_chokurdakh,2026-10-07,6.0,6.0,plan
+plan,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,6.0,6.0,plan
+plan,2026,2026-10-07,IND-FOOD-BG,air_white,2026-10-08,6.0,6.0,plan
+plan,2026,2026-10-07,IND-FOOD-CH,air_chokurdakh,2026-10-08,6.0,6.0,plan
+plan,2026,2026-10-08,IND-FOOD-BG,air_white,2026-10-09,6.0,6.0,plan
+plan,2026,2026-10-08,IND-FOOD-CH,air_chokurdakh,2026-10-09,6.0,6.0,plan
+plan,2026,2026-10-09,IND-FOOD-BG,air_white,2026-10-10,6.0,6.0,plan
+plan,2026,2026-10-09,IND-FOOD-CH,air_chokurdakh,2026-10-10,6.0,6.0,plan
+plan,2026,2026-10-10,IND-FOOD-BG,air_white,2026-10-11,6.0,6.0,plan
+plan,2026,2026-10-10,IND-FOOD-CH,air_chokurdakh,2026-10-11,5.999999499999831,5.999999499999831,plan
+plan,2026,2026-10-11,IND-FOOD-BG,air_white,2026-10-12,6.0,6.0,plan
+plan,2026,2026-10-12,IND-FOOD-BG,air_white,2026-10-13,6.0,6.0,plan
 no_forecast,2026,2026-09-20,IND-FOOD-BG,lena_down,2026-09-21,150.0,150.0,no_forecast
 no_forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,no_forecast
-no_forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,570.0,570.0,no_forecast
+no_forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,900.0,900.0,no_forecast
 no_forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,1500.0,1500.0,no_forecast
 no_forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.00053480000133,148.00053480000133,no_forecast
-no_forecast,2026,2026-09-21,IND-FUEL-CH,sea_indigirka,2026-09-22,600.0,600.0,no_forecast
-no_forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,100.0,100.0,no_forecast
+no_forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.00000050000017,148.00000050000017,no_forecast
+no_forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,300.0,300.0,no_forecast
+no_forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,151.99999949999983,151.99999949999983,no_forecast
 no_forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,no_forecast
 no_forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-21,YANA-FOOD,lena_down,2026-09-22,0.0005348000522644725,0.0005348000522644725,no_forecast
-no_forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,1400.0,1400.0,no_forecast
-no_forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,900.0,900.0,no_forecast
+no_forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,1348.0000005000002,1348.0000005000002,no_forecast
+no_forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,600.0,600.0,no_forecast
 no_forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,1500.0,1500.0,no_forecast
 no_forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,no_forecast
 no_forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,no_forecast
 no_forecast,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,900.0,900.0,no_forecast
-no_forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,900.0,900.0,no_forecast
-no_forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,751.9994651999987,751.9994651999987,no_forecast
+no_forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,200.0,200.0,no_forecast
+no_forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,1000.0,1000.0,no_forecast
 no_forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,600.0,600.0,no_forecast
-no_forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,72.85714285714295,72.85714285714295,no_forecast
-no_forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,630.0000000000003,630.0000000000003,no_forecast
+no_forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,1300.0,1300.0,no_forecast
+no_forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,497.14285714285705,291.42857142857144,no_forecast
+no_forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,300.0000000000001,300.00000000000006,no_forecast
+no_forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,600.0,599.9999999999999,no_forecast
 no_forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1500.0,1500.0,no_forecast
-no_forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,848.0005348000013,770.4690573325727,no_forecast
+no_forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,651.9999994999998,651.9999994999998,no_forecast
 no_forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,151.99946519999867,138.10237123885594,no_forecast
+no_forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,100.0,100.0,no_forecast
 no_forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,428.5714285714284,231.42857142857116,no_forecast
 no_forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,no_forecast
-no_forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,851.9994651999987,851.9994651999987,no_forecast
+no_forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,1500.0,1500.0,no_forecast
 no_forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,1000.0,668.5714285714283,no_forecast
 no_forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-25,YANA-FUEL,sea_yana,2026-09-26,648.0005348000013,648.0005348000013,no_forecast
 no_forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,359.9999999999997,188.57142857142844,no_forecast
-no_forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,91.42857142857144,91.42857142857144,no_forecast
-no_forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,908.5714285714286,462.85714285714226,no_forecast
 no_forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.00053480000133,148.00053480000133,no_forecast
-no_forecast,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,1103.4280366285698,1103.4280366285698,no_forecast
+no_forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.00000050000017,148.00000050000017,no_forecast
+no_forecast,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,1149.1428568928568,1149.1428568928568,no_forecast
+no_forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,91.42857142857144,91.42857142857144,no_forecast
+no_forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,908.5714285714286,462.85714285714226,no_forecast
 no_forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,250.0,250.0,no_forecast
 no_forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,291.42857142857144,171.42857142857125,no_forecast
+no_forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,331.4285714285717,331.4285714285717,no_forecast
 no_forecast,2026,2026-09-27,YANA-COAL,yana_river,2026-09-28,668.5714285714283,462.8571428571422,no_forecast
 no_forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-27,YANA-FUEL,yana_lighter,2026-09-28,331.4285714285717,331.4285714285717,no_forecast
 no_forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_lighter,2026-09-29,250.0,0.0,no_forecast
 no_forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,231.42857142857113,154.2857142857141,no_forecast
 no_forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,no_forecast
+no_forecast,2026,2026-09-28,YANA-COAL,yana_river,2026-09-29,462.85714285714226,462.85714285714226,no_forecast
 no_forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-28,YANA-FUEL,yana_river,2026-09-29,462.85714285714226,462.85714285714226,no_forecast
 no_forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_lighter,2026-09-30,250.0,0.0,no_forecast
 no_forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_river,2026-09-30,188.57142857142844,0.0,no_forecast
 no_forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,400.0,400.0,no_forecast
@@ -134,84 +140,83 @@ no_forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,no_forecast
 no_forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,462.85714285714226,462.85714285714226,no_forecast
 no_forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_lighter,2026-10-01,250.0,0.0,no_forecast
 no_forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_river,2026-10-01,171.42857142857125,0.0,no_forecast
-no_forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,719.9999999999994,719.9999999999994,no_forecast
+no_forecast,2026,2026-09-30,YANA-COAL,yana_lighter,2026-10-01,400.0,400.0,no_forecast
 no_forecast,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,no_forecast
-no_forecast,2026,2026-09-30,YANA-FUEL,yana_lighter,2026-10-01,400.0,400.0,no_forecast
+no_forecast,2026,2026-09-30,YANA-FUEL,yana_river,2026-10-01,719.9999999999994,719.9999999999994,no_forecast
 no_forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,154.2857142857141,0.0,no_forecast
-no_forecast,2026,2026-10-01,YANA-COAL,yana_lighter,2026-10-02,400.0,400.0,no_forecast
+no_forecast,2026,2026-10-01,YANA-COAL,yana_lighter,2026-10-02,374.2857142857156,374.2857142857156,no_forecast
 no_forecast,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,no_forecast
+no_forecast,2026,2026-10-01,YANA-FUEL,yana_lighter,2026-10-02,25.714285714284415,25.714285714284415,no_forecast
 no_forecast,2026,2026-10-01,YANA-FUEL,yana_river,2026-10-02,1200.0,1200.0,no_forecast
-no_forecast,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,443.81665695314086,443.81665695314086,no_forecast
+no_forecast,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,1200.0,1200.0,no_forecast
 no_forecast,2026,2026-10-02,YANA-FOOD,air_kuyga,2026-10-03,6.0,6.0,no_forecast
-no_forecast,2026,2026-10-02,YANA-FUEL,yana_river,2026-10-03,756.1833430468591,756.1833430468591,no_forecast
 no_forecast,2026,2026-10-03,YANA-FOOD,air_kuyga,2026-10-04,6.0,6.0,no_forecast
+no_forecast,2026,2026-10-03,YANA-FOOD,yana_river,2026-10-04,148.00000050000017,148.00000050000017,no_forecast
+no_forecast,2026,2026-10-03,YANA-FUEL,yana_river,2026-10-04,734.2857145357175,734.2857145357175,no_forecast
 no_forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,no_forecast
-no_forecast,2026,2026-10-04,YANA-FOOD,yana_river,2026-10-05,148.00053480000133,0.0,no_forecast
 no_forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,no_forecast
-no_forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.9985277997861886,5.9985277997861886,no_forecast
+no_forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.9999989999996615,5.9999989999996615,no_forecast
 forecast,2026,2026-09-20,IND-FOOD-BG,air_chokurdakh,2026-09-21,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FOOD-BG,air_white,2026-09-21,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,900.0,900.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,942.857142857143,942.857142857143,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,307.14285714285694,307.14285714285694,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,307.14285714285694,307.14285714285694,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,942.857142857143,942.857142857143,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-21,IND-FOOD-BG,air_chokurdakh,2026-09-22,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-21,IND-FOOD-BG,air_white,2026-09-22,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,97.142857142857,97.142857142857,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,324.28571428571473,324.28571428571473,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,492.8571428571423,492.8571428571423,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,1250.0,1250.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,925.7142857142853,925.7142857142853,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-22,IND-FOOD-BG,air_chokurdakh,2026-09-23,5.999700000082157,5.999700000082157,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-22,IND-FOOD-BG,air_chokurdakh,2026-09-23,5.999999499999831,5.999999499999831,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-22,IND-FOOD-BG,air_white,2026-09-23,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,292.8571428571423,292.8571428571423,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-22,YANA-BUILD,sea_yana,2026-09-23,0.0005242286538305052,0.0005242286538305052,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,1379.9994757713466,1379.9994757713466,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,980.0000000000005,980.0000000000005,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-23,IND-FOOD-BG,air_white,2026-09-24,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,IND-FOOD-BG,indigirka_river,2026-09-24,17.999700000082157,17.999700000082157,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-BUILD,sea_yana,2026-09-24,2.4857177322701318e-05,2.4857177322701318e-05,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,88.57142857142787,88.57142857142787,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_lighter,2026-09-24,50.0,50.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,892.8571428571431,892.8571428571431,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,IND-FOOD-BG,indigirka_river,2026-09-24,17.99999949999983,17.99999949999983,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,117.14285714285597,117.14285714285597,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,307.14285714285694,307.14285714285694,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,428.57140371425066,428.57140371425066,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,307.14285714285694,307.14285714285694,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-FUEL,yana_lighter,2026-09-24,50.0,50.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,892.8571428571431,892.8571428571431,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FOOD-BG,air_white,2026-09-25,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,250.0,250.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,248.57142857142833,248.57142857142833,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,600.0,600.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,262.8571528571465,262.8571528571465,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-24,YANA-COAL,yana_lighter,2026-09-25,324.2857142857146,324.2857142857146,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,262.85714285714266,262.85714285714266,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_lighter,2026-09-25,358.571428571429,358.571428571429,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,891.4285714285711,891.4285714285711,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_lighter,2026-09-25,34.28571428571422,34.28571428571422,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,891.4285714285711,891.4285714285711,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FOOD-BG,air_white,2026-09-26,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,250.0,250.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,162.8571428571425,162.8571428571425,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-BUILD,yana_river,2026-09-26,0.00024908588602556847,0.00024908588602556847,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_lighter,2026-09-26,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,565.7140366283993,565.7140366283993,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,399.9999999999999,399.9999999999999,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-26,IND-FOOD-BG,air_chokurdakh,2026-09-27,5.999165799915772,5.999165799915772,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_lighter,2026-09-26,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,165.71428571428544,165.71428571428544,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-26,IND-FOOD-BG,air_chokurdakh,2026-09-27,5.9999995000002855,5.9999995000002855,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FOOD-BG,air_white,2026-09-27,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_lighter,2026-09-27,250.0,250.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,102.8571428571426,102.8571428571426,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,177.14288200003455,177.14288200003455,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,117.14285714285597,117.14285714285597,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,28.571403714250664,28.571403714250664,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,325.71428571428567,325.71428571428567,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,88.57142857142924,88.57142857142924,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-27,IND-FOOD-BG,air_white,2026-09-28,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-27,IND-FOOD-BG,indigirka_river,2026-09-28,5.999165799915772,5.999165799915772,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,25.714285714285893,25.714285714285893,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,188.57113857148715,188.57113857148715,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-27,IND-FOOD-BG,indigirka_lighter,2026-09-28,5.9999995000002855,5.9999995000002855,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,85.71428571428618,85.71428571428618,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,42.85714285714272,42.85714285714272,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,262.85714285714266,262.85714285714266,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-27,YANA-FUEL,yana_lighter,2026-09-28,137.14285714285734,137.14285714285734,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-28,IND-FOOD-BG,air_white,2026-09-29,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-28,YANA-FUEL,yana_lighter,2026-09-29,262.85714285714266,262.85714285714266,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-29,IND-FOOD-BG,air_white,2026-09-30,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-09-30,IND-FOOD-BG,air_white,2026-10-01,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
@@ -227,140 +232,167 @@ forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,"forecast: гл�
 forecast,2026,2026-10-05,IND-FOOD-BG,air_white,2026-10-06,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
 forecast,2026,2026-10-06,IND-FOOD-BG,air_white,2026-10-07,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999165799831189,5.999165799831189,"forecast: глубина 10 %, лёд 50 %"
-forecast,2026,2026-09-20,IND-FOOD-BG,lena_down,2026-09-21,149.99970000005305,149.99970000005305,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-07,IND-FOOD-BG,air_white,2026-10-08,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-07,YANA-FOOD,air_kuyga,2026-10-08,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-08,IND-FOOD-BG,air_white,2026-10-09,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-08,YANA-FOOD,air_kuyga,2026-10-09,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-09,IND-FOOD-BG,air_white,2026-10-10,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-09,YANA-FOOD,air_kuyga,2026-10-10,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-10,IND-FOOD-BG,air_white,2026-10-11,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-10,YANA-FOOD,air_kuyga,2026-10-11,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-11,YANA-FOOD,air_kuyga,2026-10-12,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-10-12,YANA-FOOD,air_kuyga,2026-10-13,6.0,6.0,"forecast: глубина 10 %, лёд 50 %"
+forecast,2026,2026-09-20,IND-FOOD-BG,air_white,2026-09-21,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,IND-FOOD-BG,lena_down,2026-09-21,64.28571428571308,64.28571428571308,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,900.0,900.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,942.857142857143,942.857142857143,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,230.00029999994695,230.00029999994695,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,307.14285714285694,307.14285714285694,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,97.142857142857,97.142857142857,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,324.2857142857147,324.2857142857147,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,558.5714285714282,558.5714285714282,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,IND-FUEL-CH,sea_indigirka,2026-09-21,341.4285714285718,341.4285714285718,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,147.9999995000005,147.9999995000005,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,1250.0,1250.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-21,IND-FOOD-BG,air_white,2026-09-22,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,900.0,900.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,1250.0,1250.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-21,YANA-FOOD,lena_down,2026-09-22,19.99970000004714,19.99970000004714,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,925.7142857142853,925.7142857142853,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,300.0,300.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-22,IND-FUEL-CH,sea_indigirka,2026-09-23,600.0,600.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-22,YANA-BUILD,sea_yana,2026-09-23,0.00022342856345858308,0.00022342856345858308,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,660.0000000000009,660.0000000000009,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-22,IND-FOOD-BG,air_white,2026-09-23,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,719.9997765714361,719.9997765714361,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,1119.9999999999995,1119.9999999999995,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-23,IND-FOOD-BG,air_white,2026-09-24,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,900.0,900.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-BUILD,sea_yana,2026-09-24,2.4857145945134107e-05,2.4857145945134107e-05,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,517.14283228571,517.14283228571,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_lighter,2026-09-24,50.0,50.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,892.857142857143,892.857142857143,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,307.142857142857,307.142857142857,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,777.1428571428568,777.1428571428568,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-FUEL,yana_lighter,2026-09-24,50.0,50.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,1200.0,1200.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,IND-FOOD-BG,air_white,2026-09-25,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,250.0,250.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,248.57142857142833,248.57142857142833,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,50.000000000010346,50.000000000010346,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1500.0,1500.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,324.2857142857147,324.2857142857147,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_lighter,2026-09-25,358.5714285714289,358.5714285714289,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,567.1428571428564,567.1428571428564,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,388.5714285714281,388.5714285714281,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,258.5714285714282,258.5714285714282,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1462.8571428571427,1462.8571428571427,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_lighter,2026-09-25,358.5714285714289,358.5714285714289,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,891.4285714285711,891.4285714285711,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-25,IND-FOOD-BG,air_white,2026-09-26,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,250.0,250.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,162.8571428571425,162.8571428571425,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-BUILD,yana_river,2026-09-26,0.00022342856345858308,0.00022342856345858308,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_lighter,2026-09-26,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,102.85711799999706,102.85711799999706,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,462.8569442857248,462.8569442857248,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_lighter,2026-09-26,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,565.7142857142853,565.7142857142853,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-26,IND-FOOD-BG,air_white,2026-09-27,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_lighter,2026-09-27,250.0,250.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,102.8571428571426,102.8571428571426,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-BUILD,sea_yana,2026-09-27,0.0002722857557273528,0.0002722857557273528,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,174.28601142861555,174.28601142861555,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,230.00029999994695,230.00029999994695,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,174.28544199999408,174.28544199999408,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,31.42827428566966,31.42827428566966,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,189.99970285711493,189.99970285711493,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,205.7142857142852,205.7142857142852,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,147.9999995000005,147.9999995000005,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,858.4285719285712,858.4285719285712,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-27,IND-FOOD-BG,air_white,2026-09-28,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,250.0,250.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,42.85714285714272,42.85714285714272,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,399.9997028570983,399.9997028570983,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_lighter,2026-09-29,241.4285714285361,0.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-28,IND-FOOD-BG,air_white,2026-09-29,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_lighter,2026-09-29,250.0,0.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,8.571428571428392,8.571428571428392,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_lighter,2026-09-30,249.999678714217,0.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,17.14285714282107,17.14285714282107,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-29,YANA-FUEL,yana_lighter,2026-09-30,382.8571428571789,382.8571428571789,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,245.71428571428578,245.71428571428578,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-28,YANA-FUEL,yana_lighter,2026-09-29,154.28571428571422,154.28571428571422,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-29,IND-FOOD-BG,air_white,2026-09-30,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_lighter,2026-09-30,250.0,0.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-29,YANA-FUEL,yana_lighter,2026-09-30,400.0,400.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,17.142857142856784,17.142857142856784,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_lighter,2026-10-01,249.9996537142165,0.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,267.1425571429097,267.1425571429097,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-09-30,YANA-FOOD,yana_river,2026-10-01,230.00029999994695,230.00029999994695,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,8.571058142788445,0.0,"forecast: глубина 10 %, лёд 90 %"
-forecast,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,515.7145857142692,515.7145857142692,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-30,IND-FOOD-BG,air_white,2026-10-01,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_lighter,2026-10-01,250.0,0.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-30,YANA-COAL,yana_lighter,2026-10-01,292.7142857142876,292.7142857142876,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,497.14285714285666,497.14285714285666,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,IND-FOOD-BG,air_white,2026-10-02,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_lighter,2026-10-02,250.0,0.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,8.571428571428392,0.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,198.7142852142847,198.7142852142847,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-01,YANA-FUEL,yana_river,2026-10-02,441.2857147857144,441.2857147857144,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-02,IND-FOOD-BG,air_white,2026-10-03,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-02,YANA-FOOD,air_kuyga,2026-10-03,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-02,YANA-FOOD,yana_river,2026-10-03,147.9999995000005,147.9999995000005,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-03,IND-FOOD-BG,air_white,2026-10-04,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-03,YANA-FOOD,air_kuyga,2026-10-04,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-04,IND-FOOD-BG,air_white,2026-10-05,1.7142857142869161,1.7142857142869161,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
+forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,6.0,6.0,"forecast: глубина 10 %, лёд 90 %"
 forecast,2026,2026-09-20,IND-FOOD-BG,air_chokurdakh,2026-09-21,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FOOD-BG,air_white,2026-09-21,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,750.0,750.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,50.0,50.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,100.0,100.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-21,IND-FOOD-BG,air_chokurdakh,2026-09-22,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-21,IND-FOOD-BG,air_white,2026-09-22,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,812.8571428571429,812.8571428571429,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,687.1428571428571,687.1428571428571,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-21,IND-FUEL-CH,sea_indigirka,2026-09-22,42.857142857142435,42.857142857142435,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,1300.0,1300.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,1300.0,1300.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-22,IND-FOOD-BG,air_chokurdakh,2026-09-23,5.99970000005942,5.99970000005942,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-22,IND-FOOD-BG,air_chokurdakh,2026-09-23,5.999999499998921,5.999999499998921,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-22,IND-FOOD-BG,air_white,2026-09-23,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,335.7142857142851,335.7142857142851,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-22,YANA-BUILD,sea_yana,2026-09-23,0.00029251434534671716,0.00029251434534671716,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,1299.9997074856547,1299.9997074856547,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,461.4285714285709,461.4285714285709,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-23,IND-FOOD-BG,air_white,2026-09-24,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,IND-FOOD-BG,indigirka_river,2026-09-24,17.99970000005942,17.99970000005942,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-23,IND-FOOD-BG,indigirka_river,2026-09-24,17.99999949999892,17.99999949999892,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,77.1428571428568,77.1428571428568,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-BUILD,sea_yana,2026-09-24,0.00016940009027166525,0.00016940009027166525,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,1149.9998305999097,1149.9998305999097,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,50.0,50.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-23,IND-FUEL-CH,sea_indigirka,2026-09-24,557.1428571428576,557.1428571428576,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,1200.0,1200.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-FUEL,yana_lighter,2026-09-24,50.0,50.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,1150.0,1150.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FOOD-BG,air_white,2026-09-25,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,250.0,250.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,342.8571428571425,291.42857142857144,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,600.0,600.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1250.0,1250.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,1100.0,832.8571428571428,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,1200.0,908.5714285714286,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,100.0,75.71428571428571,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FOOD-BG,air_white,2026-09-26,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,250.0,250.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,257.1428571428571,231.42857142857113,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-BUILD,yana_river,2026-09-26,0.00029251434534671716,0.00021524640506645216,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_lighter,2026-09-26,291.42857142857144,291.42857142857144,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,908.5711360570832,668.5712133250232,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,467.1428571428572,343.74663072776275,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_lighter,2026-09-26,391.42857142857144,391.42857142857144,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,441.42857142857133,324.8247978436656,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FOOD-BG,air_white,2026-09-27,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_lighter,2026-09-27,250.0,250.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,188.57142857142844,188.57142857142844,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-BUILD,sea_yana,2026-09-27,0.00011727496530511416,0.00011727496530511416,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,231.42845415360526,231.42845415360526,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,531.428571428571,462.85714285714226,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,168.57154584639474,168.57154584639474,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-27,IND-FOOD-BG,air_white,2026-09-28,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,250.0,250.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,128.57142857142816,128.57142857142816,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-27,YANA-COAL,yana_lighter,2026-09-28,400.0,400.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-27,YANA-COAL,yana_river,2026-09-28,274.2857142857139,274.2857142857139,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-27,YANA-FUEL,yana_lighter,2026-09-28,400.0,400.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-28,IND-FOOD-BG,air_white,2026-09-29,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,85.71428571428544,85.71428571428544,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-28,YANA-BUILD,yana_lighter,2026-09-29,6.394305410140078e-05,6.394305410140078e-05,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,245.7143390461971,245.7143390461971,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-28,YANA-COAL,yana_river,2026-09-29,137.14285714285654,137.14285714285654,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-28,YANA-FUEL,yana_lighter,2026-09-29,154.2855970107488,154.2855970107488,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-29,IND-FOOD-BG,air_white,2026-09-30,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,400.0,400.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-29,YANA-COAL,yana_river,2026-09-30,257.1428571428571,257.1428571428571,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,372.8571428571461,372.8571428571461,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-29,YANA-COAL,yana_river,2026-09-30,217.6819407008078,217.6819407008078,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,68.5714285714279,68.5714285714279,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,108.0323450134772,108.0323450134772,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-30,IND-FOOD-BG,air_white,2026-10-01,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_river,2026-10-01,50.00000000000017,0.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,331.42838870359776,331.42838870359776,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,308.5714285714282,308.5714285714282,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-10-01,IND-FOOD-BG,air_white,2026-10-02,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
@@ -373,50 +405,59 @@ forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,"forecast: гл�
 forecast,2026,2026-10-05,IND-FOOD-BG,air_white,2026-10-06,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-10-06,IND-FOOD-BG,air_white,2026-10-07,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
-forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999387771352303,5.999387771352303,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-07,IND-FOOD-BG,air_white,2026-10-08,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-07,YANA-FOOD,air_kuyga,2026-10-08,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-08,IND-FOOD-BG,air_white,2026-10-09,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-08,YANA-FOOD,air_kuyga,2026-10-09,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-09,IND-FOOD-BG,air_white,2026-10-10,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-09,YANA-FOOD,air_kuyga,2026-10-10,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-10,IND-FOOD-BG,air_white,2026-10-11,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-10,YANA-FOOD,air_kuyga,2026-10-11,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-11,IND-FOOD-BG,air_white,2026-10-12,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-11,YANA-FOOD,air_kuyga,2026-10-12,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
+forecast,2026,2026-10-12,YANA-FOOD,air_kuyga,2026-10-13,6.0,6.0,"forecast: глубина 50 %, лёд 50 %"
 forecast,2026,2026-09-20,IND-FOOD-BG,lena_down,2026-09-21,150.0,150.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,900.0,900.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,1357.428567171427,1357.428567171427,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,557.1428571428569,557.1428571428569,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,657.4285714285725,657.4285714285725,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.0000085142883,148.0000085142883,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,900.0000000000002,900.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.00000049999744,148.00000049999744,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,842.5714285714275,842.5714285714275,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,900.0,900.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,1500.0,1500.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-21,YANA-FOOD,lena_down,2026-09-22,3.3714288747432875e-06,3.3714288747432875e-06,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,1500.0,1500.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,351.9999914857117,351.9999914857117,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-22,IND-FUEL-CH,sea_indigirka,2026-09-23,600.0000000000009,600.0000000000009,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,1500.0,1500.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,1148.0000085142883,1148.0000085142883,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,900.0,900.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,1483.7142942285736,1483.7142942285736,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,1142.571432828573,1142.571432828573,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,657.4285714285725,657.4285714285725,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,250.0,250.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,1500.0,1500.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,342.57142857142753,342.57142857142753,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,214.2857142857144,214.2857142857144,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,342.8571428571425,291.42857142857144,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,300.00000000000017,300.0000000000001,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,600.0,599.9999999999999,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1394.2857142857138,1394.2857142857138,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,214.8571343428539,195.2130534886501,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,642.8571428571431,642.8571428571431,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1225.7142857142858,1225.7142857142858,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,1000.0,908.5714285714286,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-24,YANA-FUEL,yana_river,2026-09-25,785.1428656571461,713.3583750827785,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,250.0,250.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,230.0,230.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,257.1428571428571,231.42857142857113,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,119.99999999999864,119.99999999999864,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_lighter,2026-09-26,91.42857142857144,91.42857142857144,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,162.5012237113466,119.57637216495311,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,622.8571428571383,622.8571428571383,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,773.7142862142819,569.3369275916411,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,746.070204860082,548.9950564064752,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_lighter,2026-09-26,91.42857142857144,91.42857142857144,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,134.8571423571467,99.23450097978716,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_lighter,2026-09-27,250.0,250.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,188.57142857142844,188.57142857142844,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-BUILD,sea_yana,2026-09-27,0.00016002861684683012,0.00016002861684683012,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,425.78199440353444,370.84238222243306,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,70.66307240835567,70.66307240835567,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.0000085142883,148.0000085142883,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,105.64657702503655,92.0147606347092,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.00000049999744,148.00000049999744,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,329.3369275916443,329.3369275916443,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,531.428571428571,462.85714285714226,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,250.0,250.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,128.57142857142816,128.57142857142816,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-27,YANA-COAL,yana_river,2026-09-28,274.2857142857139,274.2857142857139,"forecast: глубина 50 %, лёд 90 %"
@@ -424,71 +465,71 @@ forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,"forecast: гл�
 forecast,2026,2026-09-27,YANA-FUEL,yana_lighter,2026-09-28,400.0,400.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_lighter,2026-09-29,250.0,0.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,85.71428571428544,85.71428571428544,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-28,YANA-COAL,yana_river,2026-09-29,137.14285714285654,137.14285714285654,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-28,YANA-FUEL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-28,YANA-FUEL,yana_river,2026-09-29,137.14285714285654,137.14285714285654,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_lighter,2026-09-30,250.0,0.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_river,2026-09-30,68.57142857142827,0.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,369.2253264668159,369.2253264668159,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,400.0,400.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-09-29,YANA-FUEL,yana_lighter,2026-09-30,30.774673533184114,30.774673533184114,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,325.714285714285,325.714285714285,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_lighter,2026-10-01,250.0,0.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_river,2026-10-01,77.14285714285705,0.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-09-30,YANA-COAL,yana_lighter,2026-10-01,237.14285714285734,237.14285714285734,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,771.4285714285712,771.4285714285712,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_lighter,2026-10-02,250.0,0.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,94.28571428571384,0.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,972.8571428571432,972.8571428571432,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-10-01,YANA-FOOD,yana_river,2026-10-02,148.00000049999744,148.00000049999744,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-10-01,YANA-FUEL,yana_river,2026-10-02,291.4285714285685,291.4285714285685,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,1080.000000000001,1080.000000000001,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-02,YANA-FOOD,air_kuyga,2026-10-03,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-03,YANA-FOOD,air_kuyga,2026-10-04,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-10-04,YANA-FOOD,yana_river,2026-10-05,148.0000085142883,0.0,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,"forecast: глубина 50 %, лёд 90 %"
-forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999474428567737,5.999474428567737,"forecast: глубина 50 %, лёд 90 %"
+forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999999000002845,5.999999000002845,"forecast: глубина 50 %, лёд 90 %"
 forecast,2026,2026-09-20,IND-FOOD-BG,lena_down,2026-09-21,150.0,150.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-20,IND-FOOD-CH,lena_down,2026-09-21,120.0,120.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,900.0,900.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,100.0,100.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-20,IND-FUEL-BG,sea_indigirka,2026-09-21,557.1428571428569,557.1428571428569,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-20,IND-FUEL-CH,sea_indigirka,2026-09-21,342.8571428571431,342.8571428571431,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-20,YANA-COAL,sea_yana,2026-09-21,1500.0,1500.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-20,YANA-FOOD,air_kuyga,2026-09-21,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.00000851428376,148.00000851428376,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-20,YANA-FUEL,sea_yana,2026-09-21,1200.0,1200.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,900.0,900.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,1500.0,1500.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-20,YANA-FOOD,lena_down,2026-09-21,148.00000050000108,148.00000050000108,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-21,IND-FUEL-BG,sea_indigirka,2026-09-22,635.714285714286,635.714285714286,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-21,YANA-COAL,sea_yana,2026-09-22,500.0,500.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-21,YANA-COAL,yana_river,2026-09-22,800.0,800.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-21,YANA-FOOD,air_kuyga,2026-09-22,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-21,YANA-FOOD,lena_down,2026-09-22,3.3714295568643138e-06,3.3714295568643138e-06,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,299.99999999999955,299.99999999999955,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-22,YANA-COAL,sea_yana,2026-09-23,51.99999148571624,51.99999148571624,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-21,YANA-FUEL,sea_yana,2026-09-22,1000.0,1000.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-22,IND-FUEL-BG,sea_indigirka,2026-09-23,75.71428571428493,75.71428571428493,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-22,IND-FUEL-CH,sea_indigirka,2026-09-23,257.1428571428569,257.1428571428569,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-22,YANA-COAL,yana_river,2026-09-23,1200.0,1200.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-22,YANA-FOOD,air_kuyga,2026-09-23,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,1448.0000085142838,1448.0000085142838,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-22,YANA-FUEL,sea_yana,2026-09-23,1500.0,1500.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-23,IND-FUEL-BG,sea_indigirka,2026-09-24,900.0,900.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,1500.0,1500.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,100.0,100.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-23,YANA-COAL,sea_yana,2026-09-24,1164.5714285714255,1164.5714285714255,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-23,YANA-COAL,yana_river,2026-09-24,1000.0,1000.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-23,YANA-FOOD,air_kuyga,2026-09-24,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-23,YANA-FUEL,yana_river,2026-09-24,1100.0,1100.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_lighter,2026-09-25,250.0,250.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-23,YANA-FUEL,sea_yana,2026-09-24,148.00000050000108,148.00000050000108,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-24,IND-FUEL-BG,indigirka_river,2026-09-25,342.8571428571425,291.42857142857144,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-24,IND-FUEL-CH,sea_indigirka,2026-09-25,600.0,600.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1332.5714328285694,1332.5714328285694,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-24,IND-FUEL-BG,sea_indigirka,2026-09-25,831.4285714285722,831.4285714285722,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-24,YANA-COAL,sea_yana,2026-09-25,1422.8571428571452,1422.8571428571452,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-24,YANA-COAL,yana_river,2026-09-25,1000.0,908.5714285714286,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-24,YANA-FOOD,air_kuyga,2026-09-25,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_lighter,2026-09-26,250.0,250.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-25,IND-FUEL-BG,indigirka_river,2026-09-26,257.1428571428571,231.42857142857113,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-25,IND-FUEL-CH,sea_indigirka,2026-09-26,900.0,900.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,264.0000042571394,264.0000042571394,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-25,YANA-COAL,sea_yana,2026-09-26,1500.0,1500.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-25,YANA-COAL,yana_lighter,2026-09-26,91.42857142857144,91.42857142857144,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-25,YANA-COAL,yana_river,2026-09-26,128.57142857142674,94.6091644204838,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-25,YANA-FOOD,air_kuyga,2026-09-26,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,780.0000000000018,573.9622641509445,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-25,YANA-FUEL,yana_river,2026-09-26,908.5714285714286,668.5714285714283,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_lighter,2026-09-27,250.0,250.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-26,IND-FUEL-BG,indigirka_river,2026-09-27,188.57142857142844,188.57142857142844,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-26,YANA-BUILD,sea_yana,2026-09-27,0.00015428575989062665,0.00015428575989062665,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-26,YANA-COAL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-26,YANA-COAL,yana_river,2026-09-27,531.428571428571,462.85714285714226,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-26,YANA-FOOD,air_kuyga,2026-09-27,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.00000851428376,148.00000851428376,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-26,YANA-FOOD,sea_yana,2026-09-27,148.00000050000108,148.00000050000108,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-26,YANA-FUEL,sea_yana,2026-09-27,1351.999999499999,1351.999999499999,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-26,YANA-FUEL,yana_lighter,2026-09-27,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-26,YANA-FUEL,yana_river,2026-09-27,531.428571428571,462.85714285714226,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_lighter,2026-09-28,250.0,250.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-27,IND-FUEL-BG,indigirka_river,2026-09-28,128.57142857142816,128.57142857142816,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-27,YANA-COAL,yana_river,2026-09-28,274.2857142857139,274.2857142857139,"forecast: глубина 50 %, лёд по факту"
@@ -496,25 +537,30 @@ forecast,2026,2026-09-27,YANA-FOOD,air_kuyga,2026-09-28,6.0,6.0,"forecast: гл�
 forecast,2026,2026-09-27,YANA-FUEL,yana_lighter,2026-09-28,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_lighter,2026-09-29,250.0,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-28,IND-FUEL-BG,indigirka_river,2026-09-29,85.71428571428544,85.71428571428544,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-28,YANA-COAL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-28,YANA-COAL,yana_river,2026-09-29,137.14285714285654,137.14285714285654,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-28,YANA-FOOD,air_kuyga,2026-09-29,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-28,YANA-FUEL,yana_lighter,2026-09-29,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-28,YANA-FUEL,yana_river,2026-09-29,137.14285714285654,137.14285714285654,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_lighter,2026-09-30,250.0,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-29,IND-FUEL-BG,indigirka_river,2026-09-30,68.57142857142827,0.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,151.67654135094574,151.67654135094574,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-29,YANA-COAL,yana_lighter,2026-09-30,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-29,YANA-FOOD,air_kuyga,2026-09-30,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-29,YANA-FUEL,yana_lighter,2026-09-30,248.32345864905426,248.32345864905426,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-29,YANA-FUEL,yana_river,2026-09-30,325.714285714285,325.714285714285,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_lighter,2026-10-01,250.0,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-30,IND-FUEL-BG,indigirka_river,2026-10-01,77.14285714285705,0.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-09-30,YANA-COAL,yana_river,2026-10-01,771.4285714285712,771.4285714285712,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-30,YANA-COAL,yana_lighter,2026-10-01,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-09-30,YANA-FOOD,air_kuyga,2026-10-01,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-09-30,YANA-FUEL,yana_river,2026-10-01,771.4285714285712,771.4285714285712,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_lighter,2026-10-02,250.0,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-01,IND-FUEL-BG,indigirka_river,2026-10-02,94.28571428571384,0.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,956.5714370857121,956.5714370857121,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-01,YANA-COAL,yana_river,2026-10-02,1200.0,1200.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-01,YANA-FOOD,air_kuyga,2026-10-02,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-01,YANA-FUEL,yana_lighter,2026-10-02,400.0,400.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-02,YANA-COAL,yana_river,2026-10-03,1165.714285714283,1165.714285714283,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-02,YANA-FOOD,air_kuyga,2026-10-03,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-02,YANA-FUEL,yana_river,2026-10-03,34.285714285716836,34.285714285716836,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-03,YANA-FOOD,air_kuyga,2026-10-04,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-03,YANA-FOOD,yana_river,2026-10-04,148.00000050000108,148.00000050000108,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-04,YANA-COAL,yana_river,2026-10-05,647.4285714285734,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-04,YANA-FOOD,air_kuyga,2026-10-05,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-10-04,YANA-FOOD,yana_river,2026-10-05,148.00000851428376,0.0,"forecast: глубина 50 %, лёд по факту"
 forecast,2026,2026-10-05,YANA-FOOD,air_kuyga,2026-10-06,6.0,6.0,"forecast: глубина 50 %, лёд по факту"
-forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999478542858469,5.999478542858469,"forecast: глубина 50 %, лёд по факту"
+forecast,2026,2026-10-06,YANA-FOOD,air_kuyga,2026-10-07,5.999998999998752,5.999998999998752,"forecast: глубина 50 %, лёд по факту"

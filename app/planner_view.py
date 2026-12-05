@@ -11,9 +11,11 @@ import streamlit.components.v1 as components
 from okno import planner_io as PIO
 from okno import planner_weekly as W
 from okno import river_view as RV
-from okno.northern_supply import EPS, ROOT, compare, day, load_scenario
+from okno.northern_supply import EPS, ROOT, compare, day, load_scenario, engine_fingerprint
+import hashlib
 from app import plan_map as PM
 from okno import plan_digest as D
+from okno import organizations as O
 
 EXPERIMENTS = {'Эксперимент: Всё хорошо': ROOT / 'data/northern_supply/experiments/good.json',
                'Эксперимент: Возникли ограничения': ROOT / 'data/northern_supply/experiments/restricted.json',
@@ -205,21 +207,31 @@ def _delta_t(new, old):
 
 def _kpis(h):
     k = st.columns(4)
-    k[0].metric('Сэкономлено с учётом довоза', W.rub(h['saved_rub']),
-                f"{h['saved_pct']:.1f} %" if abs(h['saved_rub']) >= 1 else None)
+    k[0].metric('Расходы в горизонте', W.rub(h['cost_prop']))
+    k[0].caption('Только хранение и ожидание: новых перевозок нет.' if not h['has_movements'] else
+                 'Все учтённые расходы; недовезённый остаток показан отдельно.')
     k[1].metric('Доставлено вовремя', W.t(h['on_time_prop']), _delta_t(h['on_time_prop'], h['on_time_plan']))
     k[2].metric('Недовоз к сроку', W.t(h['gap_prop']), _delta_t(h['gap_prop'], h['gap_plan']), delta_color='inverse')
     k[3].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
                 None if abs(h['deficit_prop'] - h['deficit_plan']) < 0.5 else
                 f"{h['deficit_prop'] - h['deficit_plan']:+,.0f} т·сут".replace(',', ' '), delta_color='inverse')
+    st.caption(f"Доставлено всего: {W.t(h['delivered_prop'])}. Осталось доставить: {W.t(h['remaining_prop'])}.")
+    if h['saved_rub'] is not None:
+        st.info(f"Экономия при сопоставимом полном выполнении: {W.rub(h['saved_rub'])} ({h['saved_pct']:.1f} %).")
+    else:
+        st.caption('Экономия не заявляется: сроки или полнота выполнения вариантов различаются. '
+                   'Условный будущий довоз не добавляется к расходам как уже построенная перевозка.')
 
 
 def _maps(s, c, key):
-    if not D.routes_changed(c):
+    different_loads = len(W.plan_diff(c['baseline'], c['proposal'])) > 0
+    if not D.routes_changed(c) and not different_loads:
         st.info('**Пути не изменились** — корректировка идёт теми же плечами, что и исходный план '
                 '(меняются только даты или объёмы партий). Поэтому карта одна.')
         components.html(PM.html(s, c['proposal'], 'baseline'), height=430, scrolling=False)
         return
+    if not D.routes_changed(c):
+        st.caption('Плечи те же; на двух картах можно сравнить изменённую загрузку. Тонны и транспорт — в подсказках.')
     left, right = st.columns(2)
     with left:
         st.markdown('**Исходный план**  \n<span style="color:#c0392b">красный пунктир</span> — путь, по которому груз не прошёл',
@@ -249,13 +261,12 @@ def _tons_chart(s, c):
 
 
 def _cost_chart(s, c):
-    e = W.economics(s, c)
     fig = go.Figure()
     x = ['Исходный план', 'Корректировка']
-    fig.add_bar(x=x, y=[e['plan_rub'] / 1e6, e['proposal_rub'] / 1e6], name='Перевозка по плану', marker_color='#1f3864')
-    fig.add_bar(x=x, y=[e['plan_completion_rub'] / 1e6, e['proposal_completion_rub'] / 1e6],
-                name='Довоз недовезённого (зимник / авиация)', marker_color='#c0392b')
-    for xi, v in zip(x, (e['plan_full_rub'], e['proposal_full_rub'])):
+    for name in c['proposal']['costs']:
+        fig.add_bar(x=x, y=[c[k]['costs'].get(name, 0.) / 1e6 for k in ('baseline', 'proposal')],
+                    name=W.COSTS.get(name, name))
+    for xi, v in zip(x, (c['baseline']['remaining_cost_rub'], c['proposal']['remaining_cost_rub'])):
         fig.add_annotation(x=xi, y=v / 1e6, text=f'<b>{v / 1e6:,.1f} млн ₽</b>'.replace(',', ' ').replace('.', ','),
                            showarrow=False, yanchor='bottom')
     fig.update_layout(barmode='stack', height=320, margin=dict(l=5, r=5, t=30, b=5), yaxis_title='млн ₽',
@@ -295,9 +306,12 @@ def plan_overview(s, c, prefix, title=None):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
     h = D.headline(s, c)
     _kpis(h)
-    ok = h['saved_rub'] >= 0 and h['gap_prop'] <= h['gap_plan'] + 0.5
-    (st.success if ok and h['complete'] else st.warning)(W.verdict(s, c) + ('' if h['complete'] else
+    (st.success if h['complete'] else st.warning)(W.verdict(s, c) + ('' if h['complete'] else
                                                                             ' Выполнить всё в горизонте нельзя — см. «Чего не успеваем».'))
+    if not h['has_movements'] and h['remaining_prop'] > EPS:
+        st.error('Поставки не выполнены. Малая сумма расходов означает отсутствие отправок, а не выгодный план.')
+    st.caption('Приоритет расчёта: дефицит и сроки грузов 1-й категории → грузы 2-й категории → довоз '
+               'просроченных обязательств → минимальные расходы. Исполненные перевозки не меняются.')
     cond = D.conditions(s)
     if len(cond):
         st.markdown('##### Что случилось')
@@ -306,17 +320,30 @@ def plan_overview(s, c, prefix, title=None):
     _maps(s, c, prefix)
     st.markdown('##### Что поменяли по каждой заявке')
     changes = D.order_changes(s, c)
-    st.dataframe(changes[['Заказ', 'Было: путь', 'Стало: путь', 'Что сделали']], hide_index=True, width='stretch',
+    st.dataframe(changes[['Заказ', 'Было: путь', 'Стало: путь', 'Что сделали', 'Почему']], hide_index=True, width='stretch',
                  column_config={'Заказ': st.column_config.TextColumn(width=190),
                                 'Было: путь': st.column_config.TextColumn(width=330),
                                 'Стало: путь': st.column_config.TextColumn(width=330),
                                 'Что сделали': st.column_config.TextColumn(width=380)})
+    st.markdown('##### Почему выбрана корректировка')
+    cards = W.explain(s, c)
+    if cards:
+        for card in cards:
+            with st.expander(card['title'] + ' — причины, результат и альтернативы'):
+                _card(card)
+    else:
+        st.info('Изменения не нужны: исходный план даёт тот же результат с сопоставимыми расходами.')
+    if s.get('organization_id') == O.ORG_ID:
+        st.markdown('##### Снабжение энергообъектов')
+        st.dataframe(O.supply_table(s, c), hide_index=True, width='stretch')
+        st.caption('Дни запаса и нехватка — условный расчёт по введённому расходу. '
+                   'Страховой запас контролируется, его постоянное поддержание не гарантируется.')
     left, right = st.columns([3, 2])
     with left:
         st.markdown('##### Сколько груза успевает к сроку')
         st.plotly_chart(_tons_chart(s, c), width='stretch', key=f'{prefix}_tons')
     with right:
-        st.markdown('##### Полная стоимость с довозом')
+        st.markdown('##### Расходы в расчётном горизонте')
         st.plotly_chart(_cost_chart(s, c), width='stretch', key=f'{prefix}_cost')
     sf = W.shortfall(s, c)
     if sf:
@@ -403,8 +430,12 @@ def versions_section():
 
 
 # ------------------------------------------------------------------ сценарии
-@st.cache_data(show_spinner=False)
 def _run_experiment(path):
+    return _cached_experiment(path, hashlib.sha256(ROOT.joinpath(path).read_bytes()).hexdigest(), engine_fingerprint())
+
+
+@st.cache_data(show_spinner=False)
+def _cached_experiment(path, scenario_sha256, engine_sha256):
     s = load_scenario(path)
     return s, compare(s)
 
@@ -424,7 +455,8 @@ def experiments_tab():
         h = heads[name]
         with col.container(border=True):
             st.markdown(f'**{short[name]}**')
-            st.metric('Сэкономлено', W.rub(h['saved_rub']))
+            st.metric('Расходы корректировки', W.rub(h['cost_prop']))
+            st.caption('Экономия: ' + (W.rub(h['saved_rub']) if h['saved_rub'] is not None else 'несопоставимый сервис'))
             st.caption(f"Недовоз к сроку: {W.t(h['gap_plan'])} → **{W.t(h['gap_prop'])}**  \n"
                        f"Пути: {'**изменены**' if h['routes_changed'] else 'те же'} · "
                        f"{'план полный' if h['complete'] else 'всё выполнить нельзя'}")

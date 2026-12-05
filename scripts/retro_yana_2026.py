@@ -9,6 +9,9 @@ python scripts/retro_yana_2026.py  ->  reports/retro_2026/   (~2 мин, 6 пр�
 """
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from datetime import datetime, timezone
+import hashlib
+import json
 import sys
 import warnings
 
@@ -19,7 +22,7 @@ warnings.filterwarnings('ignore')
 import pandas as pd
 
 from okno import northern_retro as R
-from okno.northern_supply import load_scenario
+from okno.northern_supply import load_scenario, engine_fingerprint
 
 OUT = ROOT/'reports/retro_2026'
 SCENARIO = ROOT/'data/northern_supply/yana_2026.json'
@@ -57,10 +60,14 @@ def fmt(x):
 
 
 def main():
+    model_hash = engine_fingerprint()
+    scenario_hash = hashlib.sha256(SCENARIO.read_bytes()).hexdigest()
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(name, year) for year in YEARS for name in RULES]
     with ProcessPoolExecutor(6) as pool:
         results = list(pool.map(run, jobs))
+    if engine_fingerprint() != model_hash or hashlib.sha256(SCENARIO.read_bytes()).hexdigest() != scenario_hash:
+        raise RuntimeError('Модель или сценарий изменились во время ретро-расчёта; результаты не сохранены. Повторите запуск.')
     seasons = pd.DataFrame([r[0] for r in results])
     orders = pd.concat([r[1] for r in results]); logs = pd.concat([r[2] for r in results])
     seasons.to_csv(OUT/'seasons.csv', index=False)
@@ -102,6 +109,11 @@ def main():
             f'Выбрано: «{CHOSEN}» — больше всего сезонов с выигрышем при близком к лучшему среднем.', '',
             '## 4. По сезонам: недовоз грузов 1-й категории к сроку, т', '', md(by_year), '']
     (OUT/'summary.md').write_text('\n'.join(text), encoding='utf-8')
+    (OUT/'provenance.json').write_text(json.dumps(dict(
+        generated_at=datetime.now(timezone.utc).isoformat(), engine_sha256=model_hash,
+        scenario_sha256=scenario_hash,
+        synthetic=True, scope='2005–2026; синтетические заявки, реконструированные условия'),
+        ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print('\n'.join(text))
 
 

@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 
-from .northern_supply import EPS, day, row_kind
+from .northern_supply import EPS, day, row_kind, route_prices
 
 MODES = {'river': 'река', 'road': 'автомобиль', 'road_ferry': 'автомобиль и паром', 'air': 'авиация', 'rail': 'железная дорога'}
 COSTS = {'transport': 'перевозка', 'transfer': 'погрузка, выгрузка и перевалка', 'storage': 'хранение',
@@ -32,7 +32,10 @@ def parts_word(n):
 
 
 def t(x):
-    return f'{x:,.0f}'.replace(',', ' ') + ' т'
+    if abs(x)<1e-6:x=0.
+    digits=6 if 0<abs(x)<.01 else 3 if abs(x)<1 else 1
+    value=f'{x:,.{digits}f}'.replace(',', ' ').rstrip('0').rstrip('.') if digits else str(x)
+    return value.replace('.',',')+' т'
 
 
 def weeks(s):
@@ -91,55 +94,48 @@ def weekly(s, result, reasons=None):
     return pd.DataFrame(rows, columns=WEEK_COLUMNS)
 
 
-# Довоз того, что план не довёз в навигацию. Навалочные грузы и топливо — зимником после открытия:
-# в 2026 г. недовоз Якутии 65,7 тыс. т (1009,5 − 943,8) ушёл на зимники, довоз — более 1,4 млрд руб.
-# (paluba.media, 20.10.2026; data/external/northern_supply_volumes.csv) → не меньше 21 300 руб./т сверх плана.
-# Продовольствие и контейнеры — авиацией по тарифу авиаплеча сценария до получателя.
-WINTER_EXTRA_RUB_T = 21_300
-WINTER_BASIS = ('зимник: 1,4 млрд руб. / 65,7 тыс. т недовоза Якутии 2026 г. (paluba.media, 20.10.2026) '
-                '≈ 21 300 руб./т — нижняя оценка')
-BULK = {'coal', 'diesel', 'build', 'fuel'}
-
-
 def completion_rate(s, o):
-    """Руб./т довоза недовезённого по заказу и основание."""
-    if o['cargo'] in BULK:
-        return WINTER_EXTRA_RUB_T, WINTER_BASIS
-    air = [r for r in s['routes'] if r['mode'] == 'air' and r['destination'] == o['destination']]
-    if air:
-        r = min(air, key=lambda r: r['transport_rub_t'])
-        return r['transport_rub_t'] + r['transfer_rub_t'], f"авиация: {r['name']}, {r['transport_rub_t']:,.0f} руб./т".replace(',', '\u00a0')
-    air = [r for r in s['routes'] if r['mode'] == 'air']
-    r = max(air, key=lambda r: r['transport_rub_t']) if air else None
-    return (r['transport_rub_t'], f"авиация (ближайший тариф сценария: {r['name']})") if r else (WINTER_EXTRA_RUB_T, WINTER_BASIS)
+    """Only an explicitly supplied recovery rate can price future delivery."""
+    rate = o.get('completion_rub_t')
+    if rate is None or not o.get('completion_basis'):
+        return None, 'Стоимость будущего довоза не задана'
+    rate = float(rate)
+    if not pd.notna(rate) or rate < 0 or rate == float('inf'):
+        return None, 'Некорректная стоимость довоза'
+    return rate, str(o['completion_basis'])
 
 
 def completion(s, result):
-    """Стоимость довоза недовезённого в горизонте по каждому заказу."""
     orders = {o['id']: o for o in s['orders']}
     out = {}
     for r in result['orders']:
         rate, basis = completion_rate(s, orders[r['order_id']])
-        out[r['order_id']] = dict(t=r['remaining_t'], rub=r['remaining_t'] * rate, rate=rate, basis=basis)
+        left = r['remaining_t']
+        out[r['order_id']] = dict(t=left, rub=0. if left < 1e-4 else None if rate is None else left*rate,
+                                  rate=rate, basis=basis)
     return out
 
 
 def economics(s, cmp):
-    """Итог по сценарию: полная стоимость с довозом, экономия и соблюдение сроков."""
+    """Compare actual modeled costs; do not turn unplanned recovery into savings."""
     b, p = cmp['baseline'], cmp['proposal']
     cb, cp = completion(s, b), completion(s, p)
-    full_b = b['remaining_cost_rub'] + sum(v['rub'] for v in cb.values())
-    full_p = p['remaining_cost_rub'] + sum(v['rub'] for v in cp.values())
-    return dict(plan_rub=b['remaining_cost_rub'], plan_completion_rub=sum(v['rub'] for v in cb.values()), plan_full_rub=full_b,
-                proposal_rub=p['remaining_cost_rub'], proposal_completion_rub=sum(v['rub'] for v in cp.values()),
-                proposal_full_rub=full_p, saved_rub=full_b - full_p,
-                saved_pct=100 * (full_b - full_p) / full_b if full_b else 0.,
-                deadlines_kept=p['due_gap_t'] <= b['due_gap_t'] + 0.5,
+    def future(rows):
+        return None if any(v['rub'] is None for v in rows.values()) else sum(v['rub'] for v in rows.values())
+    fb, fp = future(cb), future(cp)
+    saved = cmp['savings_rub'] if cmp['savings_eligible'] else None
+    if saved is not None and abs(saved) <= cmp.get('cost_tolerance_rub', 1.):
+        saved = 0.
+    return dict(plan_rub=b['remaining_cost_rub'], proposal_rub=p['remaining_cost_rub'],
+                plan_completion_rub=fb, proposal_completion_rub=fp,
+                plan_full_rub=None if fb is None else b['remaining_cost_rub']+fb,
+                proposal_full_rub=None if fp is None else p['remaining_cost_rub']+fp,
+                saved_rub=saved, saved_pct=None if saved is None else 100*saved/max(b['remaining_cost_rub'],1.),
+                deadlines_kept=p['due_gap_t'] <= b['due_gap_t']+1e-4,
                 due_gap_plan_t=b['due_gap_t'], due_gap_proposal_t=p['due_gap_t'],
-                by_order={oid: dict(plan_rub=sum(m['cost_rub'] for m in b['movements'] if m['order_id'] == oid) + cb[oid]['rub'],
-                                    proposal_rub=sum(m['cost_rub'] for m in p['movements'] if m['order_id'] == oid) + cp[oid]['rub'],
-                                    plan_left_t=cb[oid]['t'], proposal_left_t=cp[oid]['t'], basis=cb[oid]['basis'])
-                          for oid in cb})
+                by_order={oid:dict(plan_rub=sum(m['cost_rub'] for m in b['movements'] if m['order_id']==oid),
+                                  proposal_rub=sum(m['cost_rub'] for m in p['movements'] if m['order_id']==oid),
+                                  plan_left_t=cb[oid]['t'],proposal_left_t=cp[oid]['t'],basis=cb[oid]['basis']) for oid in cb})
 
 
 def _late_days(o):
@@ -165,7 +161,7 @@ def summary(result):
 def compare_table(cmp, s=None):
     a, b = summary(cmp['baseline']), summary(cmp['proposal'])
     rows = [{'Показатель': k, 'Исходный план': a[k], 'Корректировка': b[k]} for k in a]
-    if s is not None:
+    if s is not None and all(economics(s, cmp)[k] is not None for k in ('plan_full_rub','proposal_full_rub')):
         e = economics(s, cmp)
         rows += [{'Показатель': 'Довоз недовезённого (зимник / авиация), ₽', 'Исходный план': round(e['plan_completion_rub']),
                   'Корректировка': round(e['proposal_completion_rub'])},
@@ -175,14 +171,20 @@ def compare_table(cmp, s=None):
 
 
 def verdict(s, cmp):
-    """Одна строка итога: сколько сэкономлено и сохранены ли сроки."""
     e = economics(s, cmp)
-    gap = (f"недовоз к сроку {t(e['due_gap_plan_t'])} → {t(e['due_gap_proposal_t'])}")
-    if abs(e['saved_rub']) < 1:
-        return f"Экономия: 0 ₽ — исходный план уже оптимален, менять нечего; {gap}."
-    word = 'Сэкономлено' if e['saved_rub'] > 0 else 'Дороже на'
-    return (f"{word} {rub(abs(e['saved_rub']))} ({abs(e['saved_pct']):.1f} % полной стоимости с довозом); {gap}"
-            + ('' if e['deadlines_kept'] else ' — СРОКИ ХУЖЕ ИСХОДНОГО ПЛАНА') + '.')
+    b, p = cmp['baseline'], cmp['proposal']
+    new = p['delivered_t']-sum(o['already_delivered_t'] for o in p['orders'])
+    if not p['movements'] and new < 1e-4 and p['remaining_t'] > 1e-4:
+        return f"Перевозок в выбранном периоде нет. Осталось {t(p['remaining_t'])}. Расходы относятся к запасам и ожиданию; это не выполнение плана и не экономия."
+    if p.get('orders_outside_horizon') and p['remaining_t'] > 1e-4:
+        return 'Горизонт не покрывает все сроки. Полное выполнение пока не оценено; увеличьте период планирования.'
+    if e['saved_rub'] is not None:
+        if e['saved_rub'] == 0:
+            return 'План выполнен. Существенной разницы расходов нет; базовый вариант сохранён.'
+        return f"План выполнен. Расчётная экономия {rub(e['saved_rub'])} при одинаковых объёмах и сроках."
+    return (f"В срок: {t(sum(o['on_time_t'] for o in b['orders']))} → {t(sum(o['on_time_t'] for o in p['orders']))}; "
+            f"осталось доставить {t(p['remaining_t'])}. Расходы {rub(b['remaining_cost_rub'])} → {rub(p['remaining_cost_rub'])}. "
+            'Выполнение вариантов различается; разница расходов не называется экономией.')
 
 
 def _legs(result, oid):
@@ -375,7 +377,7 @@ def alternatives(s, result, o, legs, caps, used):
     for rid in chosen | set(o['planned_route']):
         r = routes[rid]
         chosen_price[(r['origin'], r['destination'])] = min(
-            chosen_price.get((r['origin'], r['destination']), 1e18), r['transport_rub_t'] + r['transfer_rub_t'])
+            chosen_price.get((r['origin'], r['destination']), 1e18), sum(route_prices(r).values()))
     out = []
     dates = sorted({c['date'] for c in result['capacity']})
     for r in s['routes']:
@@ -391,7 +393,7 @@ def alternatives(s, result, o, legs, caps, used):
             continue
         rows = [caps[(r['id'], d)] for d in dates if (r['id'], d) in caps and d <= o['due_on']]
         open_rows = [c for c in rows if c['capacity_t'] > EPS]
-        price = r['transport_rub_t'] + r['transfer_rub_t']
+        price = sum(route_prices(r).values())
         if not open_rows:
             reason = pd.Series([c['reason'] for c in rows]).mode()
             out.append(f"{r['name']}: недопустимо до срока — {reason.iloc[0] if len(reason) else 'нет данных'}")

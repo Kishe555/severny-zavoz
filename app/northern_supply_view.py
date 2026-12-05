@@ -18,6 +18,7 @@ from okno import recommendations
 from okno import navigation_view as nav
 from okno import river_graph
 from okno import river_view as RV
+from okno import organizations as O
 from okno.northern_supply import MAX_HORIZON
 from app import planner_view as PV
 from okno.supply_economics import cost_audit
@@ -129,33 +130,34 @@ def graph_figure(g):
     for e in g['edges']:
         lat,lon=zip(*e['path']);color=river_graph.STATUS.get(e['status'],'#8a8f98')
         hover=f"<b>{e['name']}</b><br>Состояние: {e['status']}<br>"+'<br>'.join(e['lines'])+f"<br><i>{e['basis']}</i>"
-        fig.add_trace(go.Scattergeo(lat=lat,lon=lon,mode='lines',line=dict(width=6,color=color),hoverinfo='text',
+        fig.add_trace(go.Scatter(x=lon,y=lat,mode='lines',line=dict(width=6,color=color),hoverinfo='text',
                                     text=[hover]*len(lat),showlegend=False,name=e['name']))
         mid=len(e['path'])//2;a,b=e['path'][max(mid-1,0)],e['path'][mid]
         pos={'lena_down':'middle right','sea_yana':'top center','yana_river':'middle left','sea_indigirka':'top center',
              'indigirka_river':'middle right'}.get(e['id'],'middle right')
         la,lo=((a[0]+b[0])/2,(a[1]+b[1])/2) if e['id']!='lena_down' else (68.2,127.3)
-        fig.add_trace(go.Scattergeo(lat=[la],lon=[lo],mode='text',text=[f"<b>{e['status']}</b>"],textposition=pos,
+        fig.add_trace(go.Scatter(x=[lo],y=[la],mode='text',text=[f"<b>{e['status']}</b>"],textposition=pos,
                                     textfont=dict(size=12,color='#1f2328'),hoverinfo='skip',showlegend=False))
     n=g['nodes']
-    fig.add_trace(go.Scattergeo(lat=[x['lat'] for x in n],lon=[x['lon'] for x in n],mode='markers+text',
+    fig.add_trace(go.Scatter(x=[x['lon'] for x in n],y=[x['lat'] for x in n],mode='markers+text',
                                 marker=dict(size=10,color='#283845',line=dict(width=2,color='white')),
                                 text=[x['name'] for x in n],textfont=dict(size=12,color='#283845'),
                                 textposition=[{'tiksi':'middle left','nizhneyansk':'top right','ust_kuyga':'middle right',
                                                'chokurdakh':'middle right','belaya_gora':'middle left','yakutsk':'middle right'}.get(x['id'],'top center') for x in n],
                                 hoverinfo='text',name='пункты',showlegend=True))
     c=list(g['critical'].values())
-    fig.add_trace(go.Scattergeo(lat=[x[1] for x in c],lon=[x[2] for x in c],mode='markers',
+    fig.add_trace(go.Scatter(x=[x[2] for x in c],y=[x[1] for x in c],mode='markers',
                                 marker=dict(size=11,symbol=['diamond' if x[3]=='глубина' else 'triangle-up' for x in c],
                                             color='white',line=dict(width=2,color='#283845')),
                                 text=[x[0] for x in c],hoverinfo='text',name='критические точки (◆ глубина, ▲ лёд)',showlegend=True))
     for label,color in river_graph.LEVELS:
-        fig.add_trace(go.Scattergeo(lat=[None],lon=[None],mode='lines',line=dict(width=6,color=color),name=label,showlegend=True))
-    fig.update_geos(projection_type='conic conformal',projection_parallels=[66,72],lataxis_range=[66.3,73.6],
-                    lonaxis_range=[123,153],showland=True,landcolor='#f4f1ea',showocean=True,oceancolor='#e3edf5',
-                    showrivers=True,rivercolor='#9cc3df',riverwidth=1,showlakes=True,lakecolor='#e3edf5',
-                    showcountries=False,showcoastlines=True,coastlinecolor='#b8c4cf',resolution=50)
-    fig.update_layout(height=560,margin=dict(l=0,r=0,t=10,b=0),legend=dict(orientation='h',y=-.02,font=dict(size=11)))
+        fig.add_trace(go.Scatter(x=[None],y=[None],mode='lines',line=dict(width=6,color=color),name=label,showlegend=True))
+    # A reference diagram needs no external Plotly world topojson. Geographic
+    # maps with bundled land/rivers remain in the main route comparison.
+    fig.update_layout(height=560,margin=dict(l=0,r=0,t=10,b=0),plot_bgcolor='#f1f7fa',
+                      xaxis=dict(title='Долгота',range=[123,153],showgrid=False),
+                      yaxis=dict(title='Широта',range=[61,74],showgrid=False),
+                      legend=dict(orientation='h',y=-.18,font=dict(size=11)))
     return fig
 
 
@@ -165,7 +167,8 @@ def graph_section(scenario):
     st.subheader(f"Участки пути на {g['as_of']:%d.%m}: что пройдёт в ближайшие {river_graph.HORIZON} суток")
     st.caption('Узлы — пункты, рёбра — плечи пути судна (схема, не фарватер). Состояние ребра даёт критическая точка его типа: '
                'глубина — прогноз по расходу у перекатов (◆), лёд — пороги гидропоста и погода пункта (▲). '
-               'Бары прогнозом не покрыты — по опубликованным датам; Лена — транзит из Якутска по реестру навигации (Якутск и пост Индигирский — южнее края карты). '
+               'Бары прогнозом не покрыты — по опубликованным датам; Лена — транзит из Якутска по реестру навигации. '
+               'Это координатная схема; карты с речной подложкой находятся в сравнении планов. '
                'Наведите на ребро — почему такое состояние.')
     st.plotly_chart(graph_figure(g),width='stretch',key='river_graph')
     st.dataframe(river_graph.table(g),hide_index=True,width='stretch')
@@ -235,19 +238,22 @@ def retro_tab(scenario):
     st.plotly_chart(fig,width='stretch',key='retro_seasons')
     st.markdown('**Что это значит**')
     st.markdown(
-        f"- Ежедневная корректировка с прогнозом лучше исходного плана во всех {r['better_than_plan']} сезонах из {r['n']}: "
+        f"- Ежедневная корректировка с прогнозом лучше исходного плана в {r['better_than_plan']} сезонах из {r['n']}: "
         f"недовоз ниже на {100*r['cut_mean'][chosen]:.0f}\u00a0% в среднем, в 2026 г. — на {100*(1-y[chosen]['critical_gap_t']/plan):.0f}\u00a0%.\n"
-        f"- Прогноз поверх корректировки даёт ещё {nav.m(100*(r['cut_mean'][chosen]-r['cut_mean']['no_forecast']),1)} п. п.: "
-        f"лучше в {r['better_than_no_forecast']} сезонах, хуже в {r['worse_than_no_forecast']}; правило выбрано только на {r['first']}–{r['last']}, 2026 г. — проверка.\n"
-        f"- В 2026 г. стратегия без прогноза довезла больше: поздний лёд и подъём воды в начале октября — ей повезло. "
-        f"Зато с прогнозом из-за фактических условий не ушло {recommendations.t(y[chosen]['cut_by_actual_t'])} т "
+        f"- Разница эффекта прогноза относительно корректировки без него: {nav.m(100*(r['cut_mean'][chosen]-r['cut_mean']['no_forecast']),1)} п. п.; "
+        f"лучше в {r['better_than_no_forecast']} сезонах, хуже в {r['worse_than_no_forecast']}. "
+        f"Проверяется фиксированное правило глубина 10 % / лёд 90 %; 2026 г. рассматривается отдельно.\n"
+        f"- В 2026 г. недовоз к сроку с прогнозом — {recommendations.t(y[chosen]['critical_gap_t'])} т, "
+        f"без прогноза — {recommendations.t(y['no_forecast']['critical_gap_t'])} т. "
+        f"С прогнозом из-за фактических условий не ушло {recommendations.t(y[chosen]['cut_by_actual_t'])} т "
         f"запланированного против {recommendations.t(y['no_forecast']['cut_by_actual_t'])} т, застряло в пути "
         f"{recommendations.t(y[chosen]['stuck_midway_t'])} т против {recommendations.t(y['no_forecast']['stuck_midway_t'])} т, "
-        f"авиация не понадобилась: меньше сорванных обещаний перевозчикам и получателям.")
+        f"авиацией перевезено {recommendations.t(y[chosen]['air_t'])} т. "
+        f"Это сравнение модельных стратегий, не подтверждение эффекта у организации.")
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',**PV.EXPERIMENTS}
+FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 
@@ -315,13 +321,14 @@ def render():
         speed=st.number_input('Предел ветра, м/с',min_value=.1,value=12.,disabled=not use_weather,key='case_speed')
         gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
         st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
-        st.caption('Заказчик пилота — ПАО «ЛОРП» (речной перевозчик на Яне и Индигирке). Примеры — реальные направления грузовладельца АО «Энерготрансснаб» (перевозки для «Сахаэнерго» и «Теплоэнергосервиса»). Договорённостей о внедрении нет.')
+        st.caption('Потенциальный заказчик — АО «Энерготрансснаб», ежедневный пользователь — логист или диспетчер. '
+                   'Профиль, закупки и пример снабжения вынесены в отдельные страницы. Пилот и оплата не подтверждены.')
     st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'Реальные источники — «Справка» → «Отчёт по решению». Это не план Росатома и не доказанная экономия.')
+                   'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
     else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
@@ -333,13 +340,20 @@ def render():
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
     action=st.container()
-    main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных','Справка'])
-    with main[5]:
-        st.caption('Подробности расчёта, проверка на 2005–2026 гг., данные, отчёт и архив модели Лены.')
-        ref=st.tabs(['Расчёт и исходные данные','Ретро-проверка','Данные и обновление','Отчёт по решению','Архив: Лена (М1, М2)'])
+    main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных',
+                  'Ретроспектива','Перевозки организации','Справка'],
+                 key='planner_main_tab',on_change='rerun')
+    with main[7]:
+        st.subheader('Как читать расчёт')
+        st.write('Сначала снабжение и сроки грузов 1-й категории, затем 2-й, затем довоз остатка и расходы. '
+                 'Недовоз всегда показан отдельно; отсутствие отправок не считается экономией.')
+        st.caption('Глубина переката и официальный допуск проверяются независимо от уровня поста, '
+                   'модельного расхода и спутникового снимка. Полные таблицы и архив — по запросу ниже.')
+        ref=[st.expander('Подробный расчёт и аудит'),st.expander('Исходные данные и обновление'),
+             st.expander('Полный отчёт и источники'),st.expander('Архив: прогнозы Лены (М1, М2)')]
     # Прежние индексы вкладок: 0 Яна, 1 Индигирка, 2 расчёт, 3 недельный план, 4 сценарии, 5 ввод,
     # 6 ретро, 7 архив Лены, 8 данные, 9 отчёт.
-    tabs=[main[0],main[1],ref[0],main[2],main[3],main[4],ref[1],ref[4],ref[2],ref[3]]
+    tabs=[main[0],main[1],ref[0],main[2],main[3],main[4],None,ref[3],ref[1],ref[2]]
     with tabs[8]:
         st.subheader('Входные данные и исходные допущения')
         st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
@@ -499,9 +513,6 @@ def render():
             if st.button('Сохранить вариант для согласования',key='case_save_decision'):
                 try:identifier=save_decision(scenario,result,note);st.success('Сохранён вариант '+identifier+'. Фактическое исполнение не изменено.')
                 except (ValueError,OSError) as exc:st.error(str(exc))
-    with tabs[6]:
-        if nav.applies(scenario):retro_tab(scenario)
-        else:st.info('Ретро-проверка подготовлена для сценария «Яна и Индигирка: навигация 2026».')
     with tabs[7]:
         st.subheader('М1: уровень Лены у Якутска, пост 3045')
         st.caption('Повторно используются веса CatBoost и летняя калибровка okno/low_water.py. '
@@ -537,8 +548,9 @@ def render():
         else:st.info('Пересчитайте текущий сценарий, чтобы получить соответствующий входным данным отчёт.')
         st.subheader('Источники и происхождение')
         for source in scenario.get('sources',[]):
-            if source.get('url'):st.link_button(source['title'],source['url'])
-            else:st.caption(source['title']+' · '+source['kind'])
+            label=source.get('title') or source.get('note') or source.get('id') or 'Источник'
+            if source.get('url'):st.link_button(label,source['url'])
+            else:st.caption(label+' · '+source.get('kind','тип не указан'))
         st.caption('М1: okno/low_water.py и models/flood_m1_quantile. М2: okno/flood_m2.py. '
                    'М3: service-first из okno/economic_planner.py + okno/northern_supply.py. '
                    'Погода: okno/handling_wind.py. Измерения: okno/flood_observations.py.')
@@ -553,3 +565,11 @@ def render():
         PV.experiments_tab()
     with tabs[5]:
         PV.data_tab(scenario)
+    if main[5].open:
+        with main[5]:
+            from app.retrospective_view import render as show_retrospective
+            show_retrospective(embedded=True)
+    if main[6].open:
+        with main[6]:
+            from app.company_shipments import render as show_shipments
+            show_shipments(embedded=True)

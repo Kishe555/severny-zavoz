@@ -33,6 +33,8 @@ def is_lighter(r):
 
 
 def transport(r):
+    if r['mode'] == 'rail':
+        return 'железная дорога'
     if r['mode'] == 'air':
         return 'авиация'
     if r['mode'] in ('road', 'road_ferry'):
@@ -128,11 +130,14 @@ def order_changes(s, cmp):
     rows = []
     b = {x['order_id']: x for x in cmp['baseline']['orders']}
     p = {x['order_id']: x for x in cmp['proposal']['orders']}
+    cards = {c['order_id']: c for c in W.explain(s, cmp)}
     for o in s['orders']:
+        card = cards.get(o['id'])
+        reason = '; '.join(card['lines'].get('Участок, период и ограничение', [])) if card else 'Исходный план сохранён: улучшение не требуется.'
         rows.append({'Заказ': label(s, o), 'Тонн': o['quantity_t'], 'Кат.': o['priority'], 'Срок': f"{day(o['due_on']):%d.%m}",
                      'Было: путь': chain(s, cmp['baseline'], o['id']), 'Стало: путь': chain(s, cmp['proposal'], o['id']),
                      'В срок: было, т': round(b[o['id']]['on_time_t']), 'В срок: стало, т': round(p[o['id']]['on_time_t']),
-                     'Что сделали': action(s, cmp, o)})
+                     'Что сделали': action(s, cmp, o), 'Почему': reason})
     return pd.DataFrame(rows)
 
 
@@ -193,6 +198,9 @@ def headline(s, cmp):
                 gap_plan=b['due_gap_t'], gap_prop=p['due_gap_t'],
                 on_time_plan=sum(o['on_time_t'] for o in b['orders']), on_time_prop=sum(o['on_time_t'] for o in p['orders']),
                 deficit_plan=b['shortage_ton_days'], deficit_prop=p['shortage_ton_days'],
+                cost_plan=b['remaining_cost_rub'], cost_prop=p['remaining_cost_rub'],
+                remaining_prop=p['remaining_t'], delivered_prop=p['delivered_t'],
+                has_movements=bool(p['movements']),
                 complete=p['status'] == 'optimal', routes_changed=routes_changed(cmp))
 
 
@@ -212,7 +220,7 @@ def report_md(s, cmp, title=None):
     h = headline(s, cmp)
     L = [f"# {title or s.get('title', 'Сценарий')}: полный разбор", '',
          f"Дата решения {day(s['as_of']):%d.%m.%Y}, горизонт {s['horizon_days']} сут. "
-         + ('Данные синтетические (кроме авиатарифа и направлений закупок).' if s.get('synthetic') else ''), '',
+         + ('Заявки и расчётные параметры синтетические; проверяйте происхождение каждой ставки в источниках сценария.' if s.get('synthetic') else ''), '',
          f"**Итог:** {W.verdict(s, cmp)}", '',
          '## Что изменилось в условиях', '', s.get('conditions_changed', ''), '', _md_table(conditions(s)), '',
          '## Что поменяли по каждой заявке', '', _md_table(order_changes(s, cmp)), '',

@@ -1,0 +1,14 @@
+{
+  "eligible": true,
+  "baseline_air_t": 34.9999995,
+  "proposal_air_t": 0,
+  "delivered_t": 84.9999995,
+  "due_gap_t": 4.999999996257998e-07,
+  "baseline_cost_rub": 3157835.9569275,
+  "proposal_cost_rub": 425405.9956975,
+  "savings_rub": 2732429.96123,
+  "synthetic": true,
+  "as_of": "2023-08-15",
+  "engine_sha256": "1500133e80d6a80f282c622b052af92f1b4552a5bc6c1615ad40a35b79779ff0",
+  "calculation_hash": "4a3e9b9b2b0fe5dfda377a4fab56c9adb7bee6eef26ff9d22892809607568957"
+}

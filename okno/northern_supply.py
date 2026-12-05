@@ -51,6 +51,12 @@ def finite(value, name, *, positive=False):
     return float(value)
 
 
+def route_prices(route):
+    """The base rate may already include handling; never charge it twice."""
+    return dict(transport=route['transport_rub_t'],
+                transfer=0. if route.get('handling_included', False) else route['transfer_rub_t'])
+
+
 def validate(scenario):
     s = deepcopy(scenario)
     if s.get('schema_version') != 1 or not isinstance(s.get('synthetic'), bool):
@@ -85,6 +91,8 @@ def validate(scenario):
             raise ValueError('Длительность плеча — целое число 1–14 суток')
         for k in ('capacity_t_day', 'transport_rub_t', 'transfer_rub_t'):
             finite(r[k], k)
+        if 'handling_included' in r and type(r['handling_included']) is not bool:
+            raise ValueError(f"{r['id']}: «Обработка включена в тариф» — true/false")
         if ('trip_capacity_t' in r) != ('trip_fixed_rub' in r):
             raise ValueError(f"{r['id']}: для целых рейсов нужны и вместимость рейса, и фиксированная стоимость рейса")
         if 'trip_capacity_t' in r:
@@ -129,6 +137,22 @@ def validate(scenario):
         inv_keys.append((r['node'], r['cargo']))
     if len(inv_keys) != len(set(inv_keys)):
         raise ValueError('Повторная строка запасов получателя')
+    facility_nodes={}
+    for r in s['inventory']:
+        fid=r.get('facility_id')
+        if fid is not None and not isinstance(fid,str):
+            raise ValueError('facility_id: нужна строка')
+        if fid:
+            if fid in facility_nodes and facility_nodes[fid]!=r['node']:
+                raise ValueError('Один энергообъект не может принадлежать разным узлам')
+            facility_nodes[fid]=r['node']
+        if r.get('facility_kind') and r['facility_kind'] not in ('diesel_station','boiler','warehouse','other'):
+            raise ValueError('Тип объекта: diesel_station, boiler, warehouse или other')
+    for part in ('orders','routes','inventory'):
+        for r in s[part]:
+            for key in ('facility_id','facility_name','facility_kind','receiver_organization','contract_ref','contractor'):
+                if key in r and not isinstance(r[key],str):
+                    raise ValueError(f'{key}: нужна строка')
     if not {(o['destination'], o['cargo']) for o in orders.values()} <= set(inv_keys):
         raise ValueError('Для каждого получателя и груза нужны запасы и потребление')
     if len(s['calendar']) > 2000:
@@ -238,6 +262,9 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
             cap = route['capacity_t_day']; reasons = []; evidence = []; published=[]
             first = rows.get((route['id'], d))
             delay = int(first.get('delay_days', 0)) if first else 0
+            hard_first = official.get((route['id'], d))
+            if hard_first is not None:
+                delay = max(delay, int(hard_first.get('delay_days', 0)))
             duration = route['duration_days'] + delay
             if delay:
                 reasons.append(f'Движение дольше на {delay} сут: {first["source"]}')
@@ -249,6 +276,13 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                     cap = 0.; evidence.append(hard['source']); published.append(hard['published_on'])
                     reasons.append('Закрытие участка: официальное, прогноз его не отменяет' if row_kind(hard) == 'official' else 'Закрытие участка по условиям сценария')
                     continue
+                if hard is not None:
+                    evidence.append(hard['source']); published.append(hard['published_on'])
+                    if not hard['confirmed']:
+                        cap = 0.; reasons.append('Нет подтверждённого допуска: прогноз его не заменяет'); continue
+                    cap = min(cap, hard['capacity_t'])
+                    if hard['capacity_t'] < route['capacity_t_day']:
+                        reasons.append('Обязательное ограничение мощности: прогноз его не увеличивает')
                 if r is None or not r['confirmed']:
                     cap = 0.; reasons.append('Нет известного подтверждения на весь период плеча'); continue
                 evidence.append(r['source']);published.append(r['published_on'])
@@ -257,6 +291,8 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                 cap = min(cap, r['capacity_t'])
                 if route['mode'] == 'river':
                     depth = r.get('depth_m')
+                    if hard is not None and hard.get('depth_m') is not None:
+                        depth = min(depth, hard['depth_m']) if depth is not None else hard['depth_m']
                     if depth is None:
                         cap = 0.; reasons.append('Нет глубины лимитирующего участка'); continue
                     factor = np.clip((depth-route['under_keel_m']-route['empty_draft_m']) /
@@ -353,7 +389,7 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
                 else:
                     changed = start != d
                 revision = o['change_rub_t'] if changed else 0.
-                components=dict(transport=r['transport_rub_t'],transfer=r['transfer_rub_t'],revision=revision)
+                components=dict(**route_prices(r),revision=revision)
                 idx=lp.var(sum(components.values()),cap[(rid,d)])
                 x[(o['id'],rid,t)]=idx; parts[idx]=components; xdur[idx]=dur[(rid,d)]
     groups={1:[],2:[]}; deadline_groups={1:[],2:[]}
@@ -425,11 +461,25 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
         aggregate=lp.var()
         lp.equality({aggregate:1,**{i:-1 for i in indices}},0)
         stages.append((name,aggregate))
+    # Missing an already expired deadline cannot be repaired, but the cargo must
+    # still be delivered when possible. Keep all existing service priorities,
+    # then minimize the remaining due cargo before optimizing money.
+    for priority in (1, 2):
+        eligible=[o for o in s['orders'] if o['priority']==priority and day(o['due_on'])<=dates[-1]]
+        if eligible:
+            aggregate=lp.var()
+            lp.equality({aggregate:1, **{inv[(o['id'],o['destination'],h-1)]:1 for o in eligible}},
+                        sum(o['quantity_t']-state['delivered'][o['id']] for o in eligible))
+            stages.append((f'remaining_due_priority_{priority}_t',aggregate))
     upper=np.array(lp.upper,dtype=float); objective=np.array(lp.cost,dtype=float)
     service={}
     for name,idx in stages:
         result,shortfall=solve_service_first(lp.solve,objective,upper,idx)
-        upper[idx]=shortfall+1e-7*max(1.,shortfall)
+        # A large unavoidable gap in one order must not let cost optimisation
+        # leave small deliverable lots behind in another. Tonnes use an absolute
+        # tolerance; cumulative t*days retain their relative scaling.
+        tolerance=EPS/2 if name.endswith('_t') else 1e-7*max(1.,shortfall)
+        upper[idx]=shortfall+tolerance
         service[name]=shortfall
     result=lp.solve(objective,upper)
     if not result.success: raise RuntimeError(f'М3: {result.message}')
@@ -486,7 +536,10 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
     return dict(policy='baseline_reactive' if baseline else 'optimized',synthetic=s['synthetic'],as_of=s['as_of'],
                 horizon_days=h,costs=costs,remaining_cost_rub=total,sunk_cost_rub=state['sunk_cost_rub'],
                 total_cost_rub=total+state['sunk_cost_rub'],service=service,
-                status='optimal' if sum(service.values())<EPS else 'optimal_with_unavoidable_shortfall',
+                status=('optimal_with_unavoidable_shortfall' if sum(service.values())>=EPS else
+                        'partial_horizon' if deferred>=max(1e-5,sum(o['quantity_t'] for o in s['orders'])*1e-8) else 'optimal'),
+                horizon_end=dates[-1].isoformat(),
+                orders_outside_horizon=[o['id'] for o in s['orders'] if day(o['due_on'])>dates[-1]],
                 movements=sorted(movements,key=lambda r:(r['departure'],r['order_id'],r['route_id'])),
                 locked_movements=state['locked'],orders=summaries,trips=trip_rows,
                 formulation='MILP: целые рейсы с фиксированной стоимостью' if trips else 'LP: делимые тонны, без фиксированной стоимости рейса',inventory=inventory,capacity=audit,
@@ -501,6 +554,16 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
     baseline=optimize(scenario,baseline=True,**kwargs); proposal=optimize(scenario,**kwargs)
     same_service=all(abs(baseline['service'][key]-proposal['service'][key])<1e-5 for key in proposal['service'])
     same_service &= abs(baseline['delivered_t']-proposal['delivered_t'])<1e-5
+    cost_tolerance=max(1.,1e-6*max(baseline['remaining_cost_rub'],proposal['remaining_cost_rub']))
+    unchanged=bool(same_service and all(abs(a['delivered_t']-b['delivered_t'])<1e-5
+                     and abs(a['on_time_t']-b['on_time_t'])<1e-5
+                     for a,b in zip(baseline['orders'],proposal['orders']))
+                   and abs(baseline['remaining_cost_rub']-proposal['remaining_cost_rub'])<=cost_tolerance)
+    if unchanged:
+        # Equally effective solutions with immaterial money differences are not
+        # recommendations to reshuffle an agreed loading schedule.
+        proposal=deepcopy(baseline)
+        proposal['policy']='optimized'
     service_complete=(all(v<EPS for v in baseline['service'].values())
                       and all(v<EPS for v in proposal['service'].values())
                       and baseline['remaining_t']<EPS and proposal['remaining_t']<EPS)
@@ -527,6 +590,7 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
                     provenance=condition_provenance or {})
     calculation_hash=hashlib.sha256(json.dumps(dict(scenario=scenario,conditions=conditions),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return dict(baseline=baseline,proposal=proposal,same_service=bool(same_service),
+                kept_original_plan=unchanged,cost_tolerance_rub=cost_tolerance,
                 savings_eligible=savings_eligible,
                 conditions=conditions,calculation_hash=calculation_hash,
                 cost_difference_rub=difference,savings_rub=difference if savings_eligible else None,

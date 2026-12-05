@@ -5,11 +5,12 @@
 красным пунктиром — плановые пути, по которым груз не прошёл.
 """
 import json
+from html import escape
 
 from app.lena_case_map import ASSETS
 from okno import plan_digest as D
 
-COLORS = {'суда': '#1f3864', 'лихтеры': '#1f8a7a', 'авиация': '#d9822b', 'зимник': '#8a5a2b', 'автомобиль': '#8a5a2b'}
+COLORS = {'суда': '#1f3864', 'лихтеры': '#1f8a7a', 'авиация': '#d9822b', 'зимник': '#8a5a2b', 'автомобиль': '#8a5a2b', 'железная дорога':'#7b5999'}
 
 
 def _edges(scenario, result, kind, other=None):
@@ -30,15 +31,15 @@ def _edges(scenario, result, kind, other=None):
         tr = D.transport(r)
         # «новое» — плечо, которого не было ни в исполнимой части плана, ни в плановых маршрутах заявок
         status = 'new' if kind == 'proposal' and other and rid not in used_other and rid not in planned else 'used'
-        text = ', '.join(f"{cargo[o]} {D.W.t(q)}" for o, q in per.items())
+        text = ', '.join(f"{escape(cargo[o])} {D.W.t(q)}" for o, q in per.items())
         out.append(dict(id=rid, a=r['origin'], b=r['destination'], color=COLORS.get(tr, '#555'), status=status,
-                        label=('★ новое: ' if status == 'new' else '') + f"{tr}", tip=f"<b>{r['name']}</b><br>{tr}: {text}",
+                        label=('★ новое: ' if status == 'new' else '') + f"{tr}", tip=f"<b>{escape(r['name'])}</b><br>{tr}: {text}",
                         air=r['mode'] == 'air'))
     if kind == 'proposal' and other:
         for rid in used_other - set(by):
             r = routes[rid]
             out.append(dict(id=rid, a=r['origin'], b=r['destination'], color='#9aa3ad', status='dropped',
-                            label='отменено', tip=f"<b>{r['name']}</b><br>было в исходном плане, корректировка отказалась",
+                            label='отменено', tip=f"<b>{escape(r['name'])}</b><br>было в исходном плане, корректировка отказалась",
                             air=r['mode'] == 'air'))
     if kind == 'baseline':
         blocked = set()
@@ -48,7 +49,7 @@ def _edges(scenario, result, kind, other=None):
         for rid in blocked - set(by):
             r = routes[rid]
             out.append(dict(id=rid, a=r['origin'], b=r['destination'], color='#c0392b', status='blocked',
-                            label='✖ не прошёл', tip=f"<b>{r['name']}</b><br>по плану, но закрыт или не успевает",
+                            label='✖ не прошёл', tip=f"<b>{escape(r['name'])}</b><br>по плану, но закрыт или не успевает",
                             air=r['mode'] == 'air'))
     return out, names
 
@@ -71,6 +72,7 @@ def html(scenario, result, kind='proposal', other=None, height=430):
     .leaflet-control-attribution{font-size:9px}</style></head><body><div id="map"></div>
     <div class="legend">''' + legend + '''<span>· схема связей, не фарватер</span></div><script>''' + js + '''</script><script>
     const data=''' + payload + ''';const nodes=Object.fromEntries(data.nodes.map(n=>[n.id,n]));
+    const text=s=>{const el=document.createElement('span');el.textContent=s;return el;};
     const map=L.map('map',{scrollWheelZoom:false,zoomSnap:.25});
     L.geoJSON(''' + land + ''',{style:{fillColor:'#f4f1ea',fillOpacity:1,color:'#c9c2b4',weight:1},interactive:false}).addTo(map);
     L.geoJSON(''' + rivers + ''',{style:{color:'#9cc3df',weight:1.5},interactive:false}).addTo(map);
@@ -96,6 +98,6 @@ def html(scenario, result, kind='proposal', other=None, height=430):
     });}
     for(const n of data.nodes){if(!used.has(n.id))continue;
       L.circleMarker([n.lat,n.lon],{radius:6,color:'#fff',weight:2,fillColor:'#1f3864',fillOpacity:1}).addTo(map)
-       .bindTooltip(n.name,{permanent:true,direction:n.id==='tiksi'||n.id==='batagay'?'left':'right',offset:n.id==='tiksi'||n.id==='batagay'?[-6,0]:[6,0],className:'lab'});}
+       .bindTooltip(text(n.name),{permanent:true,direction:n.id==='tiksi'||n.id==='batagay'?'left':'right',offset:n.id==='tiksi'||n.id==='batagay'?[-6,0]:[6,0],className:'lab'});}
     map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('Natural Earth · Leaflet');
     </script></body></html>'''
