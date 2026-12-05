@@ -5,8 +5,9 @@ import os
 from pathlib import Path
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Body, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Body, HTTPException, Request
+from fastapi.responses import JSONResponse, FileResponse
+from starlette.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from okno.map_weather import WeatherService
 from okno.navigation import NavigationService
@@ -78,7 +79,7 @@ def create_app(weather=None, navigation=None):
             weather.stop()
             navigation.stop()
 
-    app = FastAPI(title="Северный завоз · Карта бассейнов", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="Северный завоз · План и условия доставки", version="0.3.0", lifespan=lifespan)
     app.state.weather = weather
     app.state.navigation = navigation
 
@@ -124,6 +125,42 @@ def create_app(weather=None, navigation=None):
     def refresh_navigation():
         return {"started": navigation.request_refresh(force=True),
                 "notice": "Обновляются наблюдения гидропоста. Извещения и календарь — из сохранённого проверенного реестра."}
+
+    @app.get('/plan')
+    def planning_page():
+        return FileResponse(ROOT / 'web/plan.html')
+
+    @app.get('/api/planning/scenarios')
+    def planning_cases():
+        from okno.supply_economics import DEMO_CASES
+        return {'cases': [dict(id=key, title=value['title'], description=value['description'])
+                          for key, value in DEMO_CASES.items()]}
+
+    @app.get('/api/planning/scenarios/{key}')
+    def planning_case(key: str):
+        from okno.supply_economics import load_demo_case
+        try:
+            return load_demo_case(key)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @app.post('/api/planning/compare')
+    async def planning_compare(request: Request):
+        # Bound the uploaded JSON before parsing; computation uses the original Python M3.
+        raw = bytearray()
+        async for chunk in request.stream():
+            raw.extend(chunk)
+            if len(raw) > 2_000_000:
+                raise HTTPException(status_code=413, detail='Сценарий JSON ограничен 2 МБ')
+        try:
+            payload = json.loads(raw)
+            from okno.supply_workbench import calculate
+            result = await run_in_threadpool(calculate, payload)
+            return JSONResponse(result, headers={'Cache-Control': 'no-store'})
+        except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+            raise HTTPException(status_code=400, detail='Проверьте входные данные: ' + str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
     return app

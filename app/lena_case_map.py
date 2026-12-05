@@ -26,7 +26,7 @@ def html(scenario,baseline,proposal):
       }
     }
     for(const n of data.nodes){L.circleMarker([n.lat,n.lon],{radius:6,color:'#fff',weight:2,fillColor:'#174d67',fillOpacity:1}).addTo(map).bindTooltip(esc(n.name),{permanent:true,direction:n.id==='yakutsk'?'left':n.id==='zhatay'?'top':n.id==='nizhny_bestyakh'?'bottom':'right',offset:n.id==='nizhny_bestyakh'?[22,14]:n.id==='zhatay'?[0,-13]:[0,0],className:'label'});}
-    L.control.layers(null,{'Исходный + реактивный довоз':base,'Корректировка М3':proposal},{collapsed:false}).addTo(map);
+    L.control.layers(null,{'Без раннего переноса + довоз':base,'Корректировка М3':proposal},{collapsed:false}).addTo(map);
     map.fitBounds(data.nodes.map(n=>[n.lat,n.lon]),{padding:[65,40],maxZoom:8});
     map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Leaflet');
     </script></body></html>'''

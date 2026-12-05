@@ -13,6 +13,7 @@ import streamlit.components.v1 as components
 from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint
 from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
+from okno.supply_economics import load_demo_case, DEMO_CASES, planned_budget, cost_audit
 from app.lena_case_map import html as map_html
 
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
@@ -67,6 +68,8 @@ def render():
         st.caption('Нижний Бестях · Якутск · Жатай · Сангар')
         seed=st.session_state.get('case_upload_seed',0)
         use_demo=st.checkbox('Демонстрационный сценарий',True,key='case_use_demo')
+        demo_kind=st.selectbox('Пример',list(DEMO_CASES),format_func=lambda key:DEMO_CASES[key]['title'],
+                               key='case_demo_kind') if use_demo else None
         file=None
         if not use_demo:file=st.file_uploader('Сценарий JSON',type=['json'],key=f'case_scenario_{seed}')
         try:
@@ -75,7 +78,7 @@ def render():
             if file is not None:
                 if file.size>2_000_000:raise ValueError('JSON ограничен 2 МБ')
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
-            else:scenario=load_scenario()
+            else:scenario=load_demo_case(demo_kind)
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Сценарий: {exc}');st.stop()
         scenario['as_of']=str(st.date_input('Дата решения',pd.Timestamp(scenario['as_of']).date(),key='case_as_of'))
         scenario['horizon_days']=st.slider('Горизонт, суток',1,21,int(scenario['horizon_days']),key='case_horizon')
@@ -100,6 +103,8 @@ def render():
     st.markdown('<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · ПИЛОТ НА ЛЕНЕ</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
+    st.caption('Это дополнительный экран М3. Основной сайт теперь объединяет разделы «План и корректировка» и «Карта и условия» под одним адресом.')
+    if use_demo:st.info(DEMO_CASES[demo_kind]['description'])
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
                    'М1 использует реальный архив Лены. Это не план Росатома и не доказанная экономия.')
@@ -172,6 +177,9 @@ def render():
         c.metric('Исполненных / начатых плеч',len([r for r in scenario['execution'] if r['reported_on']<=scenario['as_of']]))
         st.subheader('Исходные обязательства')
         st.dataframe(table(scenario['orders'],nodes,routes),hide_index=True)
+        budget=planned_budget(scenario)
+        st.caption(f"Смета оставшейся перевозки и перегрузки по исходным плечам: {budget['remaining_transport_handling_rub']:,.0f} ₽. "
+                   'Без хранения, простоя и проверки расписания; не используется для расчёта экономии.')
         if policy_error:st.error(policy_error)
         run=st.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
         if run or (result is None and not policy_error):
@@ -190,25 +198,30 @@ def render():
             columns[1].metric('М3: доставлено в срок',f"{sum(r['on_time_t'] for r in b['orders']):.1f} т")
             columns[2].metric('М3: дефицит',f"{b['shortage_ton_days']:.1f} т·сут")
             columns[3].metric('М3: авиация',f"{b['air_t']:.1f} т")
+            st.dataframe(pd.DataFrame([
+                {'Вариант':'Без раннего перепланирования + довоз','Оставшиеся расходы, ₽':round(a['remaining_cost_rub'],2),'Авиация, т':round(a['air_t'],3)},
+                {'Вариант':'Корректировка М3','Оставшиеся расходы, ₽':round(b['remaining_cost_rub'],2),'Авиация, т':round(b['air_t'],3)}]),hide_index=True)
             if result['savings_eligible']:
                 st.success(f"При сопоставимом сервисе расчётная разница: {result['savings_rub']:,.0f} ₽. {result['notice']}.")
             else:st.info('Сервис отличается или обязательства ещё не выполнены полностью. Разница затрат не называется экономией: сравните недопоставку и дефицит.')
-            st.caption('Базовый вариант сохраняет исходные даты старта и заданные резервные плечи, затем минимизирует '
+            st.caption('Вариант без раннего перепланирования начинает отправки не раньше исходных дат и использует заданные резервные плечи, затем минимизирует '
                        'неизбежную недопоставку и расходы. М3 может переносить неисполненные отправки и выбирать совместимые плечи. '
                        'Оба варианта используют одинаковые тарифы, допуски и общие мощности.')
-            st.subheader('Исходный план и корректировка на карте')
+            st.subheader('Вариант без раннего перепланирования и М3 на карте')
             components.html(map_html(scenario,a,b),height=405,scrolling=False)
-            st.caption('Синий пунктир — исходный план с реактивным довозом; зелёный — М3. '
+            st.caption('Синий пунктир — без раннего перепланирования с доступным довозом; зелёный — М3. '
                        'Точки — населённые пункты. Подтверждённой геометрии фарватеров нет.')
             left,right=st.columns(2)
             with left:
                 st.subheader('Полные оставшиеся расходы')
                 figure=go.Figure()
                 for color,(key,label) in zip(COLORS,COST_LABELS.items()):
-                    figure.add_bar(name=label,x=['Исходный + довоз','Корректировка'],y=[a['costs'][key],b['costs'][key]],marker_color=color)
+                    figure.add_bar(name=label,x=['Без раннего переноса','Корректировка'],y=[a['costs'][key],b['costs'][key]],marker_color=color)
                 figure.update_layout(barmode='stack',height=330,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Рубли',legend=dict(orientation='h'))
                 st.plotly_chart(figure,width='stretch')
                 st.caption(f"Уже понесённые расходы: {b['sunk_cost_rub']:,.0f} ₽ в обоих вариантах; они не исчезают при пересчёте.")
+                air=[r for r in cost_audit(scenario,result)['baseline'] if r['mode']=='air']
+                if air:st.caption('Цена резерва: '+'; '.join(f"{r['quantity_t']:.1f} т × {r['transport_rub_t']:,.0f} ₽/т = {r['transport_rub']:,.0f} ₽ только перевозка" for r in air)+'. Тарифы примера синтетические.')
             with right:
                 st.subheader('Запас и накопленный дефицит')
                 choices=[(r['node'],r['cargo']) for r in scenario['inventory']]

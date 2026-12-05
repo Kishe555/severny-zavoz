@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/weather.css">
   <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/plan.css">
   <script defer src="/vendor/leaflet/leaflet.js"></script>
   <script defer src="/weather.js"></script>
   <script defer src="/navigation.js"></script>
@@ -23,6 +24,7 @@
       <div class="rail-label">СЗ</div>
       <div class="rail-divider"></div>
       <button class="rail-item active" id="nav-map" aria-label="Карта маршрутов" title="Карта маршрутов"><span data-icon="map"></span></button>
+      <a class="rail-item" href="/plan" aria-label="План и корректировка" title="План и корректировка">М3</a>
       <button class="rail-item" id="nav-sources" aria-label="Открыть источники" title="Источники"><span data-icon="book"></span></button>
       <span class="rail-spacer"></span>
       <span class="rail-tag">ПРОТОТИП</span>
@@ -30,7 +32,7 @@
     <div class="workspace">
       <header class="topbar">
         <div class="product-name">СЕВЕРНЫЙ ЗАВОЗ <span>/</span> <span class="product-sub">Планирование поставок</span></div>
-        <div class="top-meta"><span class="region-pill">Якутия и бассейн Лены</span><span class="archive-pill">Сеть и погода</span></div>
+        <nav class="project-nav" aria-label="Рабочие экраны"><a href="/plan">План и корректировка</a><a href="/" aria-current="page">Карта и условия</a></nav>
       </header>
       <main>
         <section class="page-heading">
@@ -38,7 +40,7 @@
           <button class="button export-button" id="export" disabled><span data-icon="download"></span> Скачать GeoJSON</button>
         </section>
         <section class="overview" aria-label="Состав карты">
-          <div class="overview-intro"><span class="small-icon" data-icon="layers"></span><div><strong>Основа первого модуля</strong><span>Региональная сеть для кейса «Росатом Арктики»</span></div></div>
+          <div class="overview-intro"><span class="small-icon" data-icon="layers"></span><div><strong>Обзор условий доставки</strong><span><a href="/plan">Загрузить план и открыть расчёт М3 →</a></span></div></div>
           <div class="stat"><strong id="point-count">—</strong><span>точек на карте</span></div>
           <div class="stat"><strong id="route-count">—</strong><span>транспортных связей</span></div>
           <div class="stat"><strong id="mode-count">—</strong><span>видов доставки</span></div>
