@@ -11,17 +11,16 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
-from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint,MAX_HORIZON,day
+from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint
 from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
 from okno import recommendations
 from okno import navigation_view as nav
 from okno import river_graph
 from okno import river_view as RV
-from app import planner_view as PV
-from app import planner_compact as C
-from okno import planner_presentation as P
 from okno import organizations as O
+from okno.northern_supply import MAX_HORIZON
+from app import planner_view as PV
 from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 
@@ -107,7 +106,7 @@ def navigation_section(scenario):
     st.subheader('Что видит модель на дату решения: глубина перекатов и лёд')
     st.caption('Тот же выпуск модели навигации, что попал в календарь и в расчёт М3. Глубина — индекс по прогнозу расхода '
                'GloFAS, привязанный к ограничению осадки 2018 г.: по абсолютной величине он примерно вдвое выше лимитирующих '
-               'глубин из бюллетеней АЛБ, по динамике совпадает (сверка — на вкладке «Ретро-проверка»). Пороги судов — в той же шкале. '
+               'глубин из бюллетеней АЛБ, по динамике совпадает (сверка — «Справка» → «Ретро-проверка»). Пороги судов — в той же шкале. '
                'Лёд — сумма градусо-дней мороза по ERA5 и датам гидропоста.')
     show_later=st.toggle('Показать, что было на самом деле (ретро; на дату решения неизвестно)',False,key='nav_show_later')
     for column,p in zip(st.columns(len(panels)),panels):
@@ -131,33 +130,34 @@ def graph_figure(g):
     for e in g['edges']:
         lat,lon=zip(*e['path']);color=river_graph.STATUS.get(e['status'],'#8a8f98')
         hover=f"<b>{e['name']}</b><br>Состояние: {e['status']}<br>"+'<br>'.join(e['lines'])+f"<br><i>{e['basis']}</i>"
-        fig.add_trace(go.Scattergeo(lat=lat,lon=lon,mode='lines',line=dict(width=6,color=color),hoverinfo='text',
+        fig.add_trace(go.Scatter(x=lon,y=lat,mode='lines',line=dict(width=6,color=color),hoverinfo='text',
                                     text=[hover]*len(lat),showlegend=False,name=e['name']))
         mid=len(e['path'])//2;a,b=e['path'][max(mid-1,0)],e['path'][mid]
         pos={'lena_down':'middle right','sea_yana':'top center','yana_river':'middle left','sea_indigirka':'top center',
              'indigirka_river':'middle right'}.get(e['id'],'middle right')
         la,lo=((a[0]+b[0])/2,(a[1]+b[1])/2) if e['id']!='lena_down' else (68.2,127.3)
-        fig.add_trace(go.Scattergeo(lat=[la],lon=[lo],mode='text',text=[f"<b>{e['status']}</b>"],textposition=pos,
+        fig.add_trace(go.Scatter(x=[lo],y=[la],mode='text',text=[f"<b>{e['status']}</b>"],textposition=pos,
                                     textfont=dict(size=12,color='#1f2328'),hoverinfo='skip',showlegend=False))
     n=g['nodes']
-    fig.add_trace(go.Scattergeo(lat=[x['lat'] for x in n],lon=[x['lon'] for x in n],mode='markers+text',
+    fig.add_trace(go.Scatter(x=[x['lon'] for x in n],y=[x['lat'] for x in n],mode='markers+text',
                                 marker=dict(size=10,color='#283845',line=dict(width=2,color='white')),
                                 text=[x['name'] for x in n],textfont=dict(size=12,color='#283845'),
                                 textposition=[{'tiksi':'middle left','nizhneyansk':'top right','ust_kuyga':'middle right',
                                                'chokurdakh':'middle right','belaya_gora':'middle left','yakutsk':'middle right'}.get(x['id'],'top center') for x in n],
                                 hoverinfo='text',name='пункты',showlegend=True))
     c=list(g['critical'].values())
-    fig.add_trace(go.Scattergeo(lat=[x[1] for x in c],lon=[x[2] for x in c],mode='markers',
+    fig.add_trace(go.Scatter(x=[x[2] for x in c],y=[x[1] for x in c],mode='markers',
                                 marker=dict(size=11,symbol=['diamond' if x[3]=='глубина' else 'triangle-up' for x in c],
                                             color='white',line=dict(width=2,color='#283845')),
                                 text=[x[0] for x in c],hoverinfo='text',name='критические точки (◆ глубина, ▲ лёд)',showlegend=True))
     for label,color in river_graph.LEVELS:
-        fig.add_trace(go.Scattergeo(lat=[None],lon=[None],mode='lines',line=dict(width=6,color=color),name=label,showlegend=True))
-    fig.update_geos(projection_type='conic conformal',projection_parallels=[66,72],lataxis_range=[66.3,73.6],
-                    lonaxis_range=[123,153],showland=True,landcolor='#f4f1ea',showocean=True,oceancolor='#e3edf5',
-                    showrivers=True,rivercolor='#9cc3df',riverwidth=1,showlakes=True,lakecolor='#e3edf5',
-                    showcountries=False,showcoastlines=True,coastlinecolor='#b8c4cf',resolution=50)
-    fig.update_layout(height=560,margin=dict(l=0,r=0,t=10,b=0),legend=dict(orientation='h',y=-.02,font=dict(size=11)))
+        fig.add_trace(go.Scatter(x=[None],y=[None],mode='lines',line=dict(width=6,color=color),name=label,showlegend=True))
+    # A reference diagram needs no external Plotly world topojson. Geographic
+    # maps with bundled land/rivers remain in the main route comparison.
+    fig.update_layout(height=560,margin=dict(l=0,r=0,t=10,b=0),plot_bgcolor='#f1f7fa',
+                      xaxis=dict(title='Долгота',range=[123,153],showgrid=False),
+                      yaxis=dict(title='Широта',range=[61,74],showgrid=False),
+                      legend=dict(orientation='h',y=-.18,font=dict(size=11)))
     return fig
 
 
@@ -167,7 +167,8 @@ def graph_section(scenario):
     st.subheader(f"Участки пути на {g['as_of']:%d.%m}: что пройдёт в ближайшие {river_graph.HORIZON} суток")
     st.caption('Узлы — пункты, рёбра — плечи пути судна (схема, не фарватер). Состояние ребра даёт критическая точка его типа: '
                'глубина — прогноз по расходу у перекатов (◆), лёд — пороги гидропоста и погода пункта (▲). '
-               'Бары прогнозом не покрыты — по опубликованным датам; Лена — транзит из Якутска по реестру навигации (Якутск и пост Индигирский — южнее края карты). '
+               'Бары прогнозом не покрыты — по опубликованным датам; Лена — транзит из Якутска по реестру навигации. '
+               'Это координатная схема; карты с речной подложкой находятся в сравнении планов. '
                'Наведите на ребро — почему такое состояние.')
     st.plotly_chart(graph_figure(g),width='stretch',key='river_graph')
     st.dataframe(river_graph.table(g),hide_index=True,width='stretch')
@@ -237,19 +238,22 @@ def retro_tab(scenario):
     st.plotly_chart(fig,width='stretch',key='retro_seasons')
     st.markdown('**Что это значит**')
     st.markdown(
-        f"- Ежедневная корректировка с прогнозом лучше исходного плана во всех {r['better_than_plan']} сезонах из {r['n']}: "
+        f"- Ежедневная корректировка с прогнозом лучше исходного плана в {r['better_than_plan']} сезонах из {r['n']}: "
         f"недовоз ниже на {100*r['cut_mean'][chosen]:.0f}\u00a0% в среднем, в 2026 г. — на {100*(1-y[chosen]['critical_gap_t']/plan):.0f}\u00a0%.\n"
-        f"- Прогноз поверх корректировки даёт ещё {nav.m(100*(r['cut_mean'][chosen]-r['cut_mean']['no_forecast']),1)} п. п.: "
-        f"лучше в {r['better_than_no_forecast']} сезонах, хуже в {r['worse_than_no_forecast']}; правило выбрано только на {r['first']}–{r['last']}, 2026 г. — проверка.\n"
-        f"- В 2026 г. стратегия без прогноза довезла больше: поздний лёд и подъём воды в начале октября — ей повезло. "
-        f"Зато с прогнозом из-за фактических условий не ушло {recommendations.t(y[chosen]['cut_by_actual_t'])} т "
+        f"- Разница эффекта прогноза относительно корректировки без него: {nav.m(100*(r['cut_mean'][chosen]-r['cut_mean']['no_forecast']),1)} п. п.; "
+        f"лучше в {r['better_than_no_forecast']} сезонах, хуже в {r['worse_than_no_forecast']}. "
+        f"Проверяется фиксированное правило глубина 10 % / лёд 90 %; 2026 г. рассматривается отдельно.\n"
+        f"- В 2026 г. недовоз к сроку с прогнозом — {recommendations.t(y[chosen]['critical_gap_t'])} т, "
+        f"без прогноза — {recommendations.t(y['no_forecast']['critical_gap_t'])} т. "
+        f"С прогнозом из-за фактических условий не ушло {recommendations.t(y[chosen]['cut_by_actual_t'])} т "
         f"запланированного против {recommendations.t(y['no_forecast']['cut_by_actual_t'])} т, застряло в пути "
         f"{recommendations.t(y[chosen]['stuck_midway_t'])} т против {recommendations.t(y['no_forecast']['stuck_midway_t'])} т, "
-        f"авиация не понадобилась: меньше сорванных обещаний перевозчикам и получателям.")
+        f"авиацией перевезено {recommendations.t(y[chosen]['air_t'])} т. "
+        f"Это сравнение модельных стратегий, не подтверждение эффекта у организации.")
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={**PV.EXPERIMENTS,O.DEMO_NAME:O.DEMO_PATH,'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 
@@ -262,13 +266,9 @@ def _reset_dates():
     st.session_state['case_horizon']=int(chosen['horizon_days'])
 
 
-def _cover_horizon(value):
-    st.session_state['case_horizon']=value
-
-
 def render():
     st.set_page_config(page_title='Северный завоз · корректировка плана',page_icon='🌊',layout='wide')
-    st.markdown('''<style>.block-container{padding-top:3.5rem}h1{font-size:2rem}div[data-testid="stMetric"]{background:#f1f7fa;border:1px solid #e1eaf0;border-radius:10px;padding:14px}div[data-testid="stMetricLabel"]{font-size:14px}.case-eyebrow{letter-spacing:2px;color:#427b8c;font-size:13px;font-weight:600}</style>''',unsafe_allow_html=True)
+    st.markdown('''<style>.block-container{padding-top:2rem}h1{font-size:2rem}div[data-testid="stMetric"]{background:#f1f7fa;border:1px solid #e1eaf0;border-radius:10px;padding:14px}div[data-testid="stMetricLabel"]{font-size:14px}.case-eyebrow{letter-spacing:2px;color:#427b8c;font-size:13px;font-weight:600}</style>''',unsafe_allow_html=True)
     with st.sidebar:
         st.subheader('Северный завоз')
         seed=st.session_state.get('case_upload_seed',0)
@@ -287,18 +287,11 @@ def render():
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
             else:scenario=load_scenario(BUNDLED[bundled])
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Сценарий: {exc}');st.stop()
-        token=hashlib.sha256(file.getvalue()).hexdigest() if file is not None else bundled
-        if st.session_state.get('case_source_token')!=token:
-            st.session_state['case_as_of']=pd.Timestamp(scenario['as_of']).date()
-            st.session_state['case_horizon']=int(scenario['horizon_days'])
-            st.session_state['case_source_token']=token
+        st.caption(' · '.join(n['name'] for n in scenario['nodes']))
         st.session_state.setdefault('case_as_of',pd.Timestamp(scenario['as_of']).date())
         st.session_state.setdefault('case_horizon',int(scenario['horizon_days']))
         scenario['as_of']=str(st.date_input('Дата решения',key='case_as_of'))
         scenario['horizon_days']=st.slider('Горизонт, суток',1,MAX_HORIZON,key='case_horizon')
-        needed=max(1,(max((day(o['due_on']) for o in scenario['orders']),default=day(scenario['as_of']))-day(scenario['as_of'])).days)
-        if scenario['horizon_days']<needed<=MAX_HORIZON:
-            st.button('План до срока последней поставки',on_click=_cover_horizon,args=(needed,),key='case_cover_deadlines')
         st.caption('Расчёт по дням, результат — и по неделям. Прогноз модели — 21 сут, дальше — сезонный сценарий.')
         uploads={}
         with st.expander('План и факт: импорт CSV'):
@@ -319,22 +312,23 @@ def render():
         if use_model and has_rifts:
             try:scenario=RV.apply_model_forecast(scenario)
             except (ValueError,KeyError,OSError) as exc:st.error(f'Прогноз: {exc}')
-        with st.expander('Дополнительные ограничения'):
-            use_policy=st.checkbox('Политика предосторожности М1',False,key='case_policy')
-            threshold=st.number_input('Порог уровня поста, см',value=-30.,disabled=not use_policy,key='case_threshold')
-            basis=st.text_input('Основание порога',value='',disabled=not use_policy,key='case_threshold_basis')
-            st.caption('Порог — уровень поста, не глубина. Нужны независимые допуски и глубины каждого участка.')
-            use_weather=st.checkbox('Ограничивать обработку по погоде',False,key='case_weather')
-            speed=st.number_input('Предел ветра, м/с',min_value=.1,value=12.,disabled=not use_weather,key='case_speed')
-            gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
-            st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
-            st.caption('Потенциальный заказчик ПО — АО «Энерготрансснаб» (заказывает перевозки по Лене, Яне и Индигирке для «Сахаэнерго» и «Теплоэнергосервиса»). Договорённостей о внедрении нет.')
+        st.divider()
+        use_policy=st.checkbox('Политика предосторожности М1',False,key='case_policy')
+        threshold=st.number_input('Порог уровня поста, см',value=-30.,disabled=not use_policy,key='case_threshold')
+        basis=st.text_input('Основание порога',value='',disabled=not use_policy,key='case_threshold_basis')
+        st.caption('Порог — уровень поста, не глубина. Нужны независимые допуски и глубины каждого участка.')
+        use_weather=st.checkbox('Ограничивать обработку по погоде',False,key='case_weather')
+        speed=st.number_input('Предел ветра, м/с',min_value=.1,value=12.,disabled=not use_weather,key='case_speed')
+        gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
+        st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
+        st.caption('Потенциальный заказчик — АО «Энерготрансснаб», ежедневный пользователь — логист или диспетчер. '
+                   'Профиль, закупки и пример снабжения вынесены в отдельные страницы. Пилот и оплата не подтверждены.')
     st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'Источники и все допущения — в полном файле отчёта внизу.')
+                   'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
     else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
@@ -345,54 +339,237 @@ def render():
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
-    envelopes={}
-    if use_weather:
+    action=st.container()
+    main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных',
+                  'Ретроспектива','Перевозки организации','Справка'],
+                 key='planner_main_tab',on_change='rerun')
+    with main[7]:
+        st.subheader('Как читать расчёт')
+        st.write('Сначала снабжение и сроки грузов 1-й категории, затем 2-й, затем довоз остатка и расходы. '
+                 'Недовоз всегда показан отдельно; отсутствие отправок не считается экономией.')
+        st.caption('Глубина переката и официальный допуск проверяются независимо от уровня поста, '
+                   'модельного расхода и спутникового снимка. Полные таблицы и архив — по запросу ниже.')
+        ref=[st.expander('Подробный расчёт и аудит'),st.expander('Исходные данные и обновление'),
+             st.expander('Полный отчёт и источники'),st.expander('Архив: прогнозы Лены (М1, М2)')]
+    # Прежние индексы вкладок: 0 Яна, 1 Индигирка, 2 расчёт, 3 недельный план, 4 сценарии, 5 ввод,
+    # 6 ретро, 7 архив Лены, 8 данные, 9 отчёт.
+    tabs=[main[0],main[1],ref[0],main[2],main[3],main[4],None,ref[3],ref[1],ref[2]]
+    with tabs[8]:
+        st.subheader('Входные данные и исходные допущения')
+        st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
+                           'lena-scenario.json','application/json',key='case_download_scenario')
+        for kind,label in [('orders','План поставок'),('inventory','Запасы и потребление'),('execution','Зафиксированное исполнение'),('calendar','Календарь условий')]:
+            with st.expander(label,expanded=kind=='orders'):
+                st.dataframe(table(scenario[kind],nodes,routes),hide_index=True)
+                st.download_button(f'Скачать CSV: {label}',csv_bytes(scenario[kind],TABLE_FIELDS[kind]),f'lena-{kind}.csv','text/csv',key='case_template_'+kind)
+        with st.expander('Транспорт, тарифы и мощности терминалов'):
+            st.dataframe(pd.DataFrame(scenario['routes']),hide_index=True)
+            st.dataframe(pd.DataFrame(scenario['nodes']),hide_index=True)
+            st.caption('Стоимость ожидания — заданная ставка на тонну в сутки, не расчёт фрахта конкретного судна. '
+                       'Мощности — выделенный лимит, а не неограниченный доступ к флоту.')
+        st.subheader('Обновление открытых источников')
+        st.caption('Загружаются свежие измерения поста Якутск и погода для четырёх обзорных точек. '
+                   'Они сохраняются отдельно и не подменяют данные исторического решения или веса М1.')
+        if st.button('Обновить гидроданные и погоду',key='case_refresh'):
+            with st.spinner('Запрашиваем открытые источники…'):
+                try:status=conditions.refresh();st.session_state['case_refresh_result']=status
+                except (ValueError,OSError,RuntimeError) as exc:st.error(str(exc))
+        status=st.session_state.get('case_refresh_result')
+        if status:st.dataframe(pd.DataFrame(status['sources']),hide_index=True)
+        live=conditions.live_status()
+        if live['latest']:
+            row=live['latest'];st.caption(f"Последнее известное свежее хранилищу измерение: {row['value_cm']:g} см, "
+                                         f"{row['observed_at']}; впервые доступно {row['available_at']}. Это не текущий выпуск М1.")
+        st.subheader('Почасовые выпуски погоды для обработки')
+        envelopes={}
         for n in scenario['nodes']:
-            saved=conditions.weather_envelope(n['id'],scenario['as_of'])
-            if saved:envelopes[n['id']]=saved
-        try:
-            weather=conditions.operation_capacities(scenario,dict(speed_limit=speed,gust_limit=gust,duration_h=2,batch_t=5,
-                     start_hour=8,end_hour=20,max_operation_hours=12),envelopes)
-        except (ValueError,KeyError,TypeError) as exc:policy_error=f'Погода: {exc}'
+            item=st.file_uploader(f"Погодный JSON: {n['name']}",type=['json'],key='case_wind_'+n['id'])
+            if item:
+                try:envelopes[n['id']]=json.loads(item.getvalue())
+                except ValueError:st.error(f"Не удалось прочитать погоду: {n['name']}")
+            else:
+                saved=conditions.weather_envelope(n['id'],scenario['as_of'])
+                if saved:envelopes[n['id']]=saved
+        st.caption('Свежие погодные выпуски из карты доступны и здесь. Для архивного сценария '
+                   '2023 года текущая погода не применяется; её время и координаты проверяются отдельно.')
+        if use_weather:
+            try:
+                weather=conditions.operation_capacities(scenario,dict(speed_limit=speed,gust_limit=gust,duration_h=2,batch_t=5,
+                         start_hour=8,end_hour=20,max_operation_hours=12),envelopes)
+                st.caption('Мощность: партии 5 т по 2 часа, смена 08–20, бюджет 12 часов. Это допущения пилота. '
+                           'Неизвестный или просроченный выпуск запрещает отправку, а не даёт бесконечную мощность.')
+            except (ValueError,KeyError,TypeError) as exc:policy_error=f'Погода: {exc}'
     provenance=dict(engine_sha256=engine_fingerprint(),threshold_basis=basis if use_policy else None,
                     weather_limits=dict(speed_limit=speed,gust_limit=gust,duration_h=2,batch_t=5) if use_weather else None,
-                    weather_sources={k:dict(sha256=v.get('sha256'),fetched_at=v.get('fetched_at')) for k,v in envelopes.items()},
+                    weather_sources={k:dict(sha256=v.get('sha256'),fetched_at=v.get('fetched_at')) for k,v in envelopes.items()} if use_weather else {},
                     model=meta if use_policy else None)
     context=hashlib.sha256(json.dumps(dict(scenario=scenario,policy=policy,weather=sorted((str(k),v) for k,v in (weather or {}).items()),
                                        use_weather=use_weather,provenance=provenance),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     result=st.session_state.get('case_result')
-    if policy_error:st.error(policy_error)
-    run=st.button('Рассчитать план',type='primary',disabled=bool(policy_error),key='case_run')
-    if run or (result is None and not policy_error):
-        try:
-            with st.spinner('Сначала поставки и запасы, затем минимальные расходы…'):
-                result=calculate(scenario,policy,weather if use_weather else None,provenance)
-            st.session_state['case_result']=result;st.session_state['case_result_context']=context
-            PV.remember_version(scenario,result,'прогноз модели' if use_model else 'условия сценария')
-        except (ValueError,RuntimeError,KeyError) as exc:
-            st.error(str(exc));result=None
-    current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
-    if result and not current:st.info('Входные данные изменились. Пересчитайте план; прежний результат скрыт.')
-    active=result if current else None
-    section=st.radio('Раздел',['План','Условия рек','Примеры','Ввод данных'],horizontal=True,key='planner_section',label_visibility='collapsed')
-    if section=='План':
-        if active:
-            C.result_view(scenario,active,prefix='case')
+    with tabs[2]:
+        a,b,c=st.columns(3)
+        a.metric('Заявок',len(scenario['orders']));b.metric('Общий объём, т',f"{sum(o['quantity_t'] for o in scenario['orders']):g}")
+        c.metric('Исполненных / начатых плеч',len([r for r in scenario['execution'] if r['reported_on']<=scenario['as_of']]))
+        st.subheader('Исходные обязательства')
+        st.dataframe(table(scenario['orders'],nodes,routes),hide_index=True)
+        if policy_error:action.error(policy_error)
+        run=action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
+        if run or (result is None and not policy_error):
+            try:
+                with action, st.spinner('М3: сначала критические поставки, затем полные расходы…'):
+                    result=calculate(scenario,policy,weather if use_weather else None,provenance)
+                st.session_state['case_result']=result;st.session_state['case_result_context']=context
+                PV.remember_version(scenario,result,'прогноз модели в условиях' if use_model else 'условия сценария')
+            except (ValueError,RuntimeError,KeyError) as exc:
+                action.error(str(exc));result=None
+        current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
+        if result and not current:action.info('Входные данные изменились. Пересчитайте корректировку; прежний результат скрыт.')
+        if current:
+            a,b=result['baseline'],result['proposal']
+            columns=st.columns(4)
+            columns[0].metric('М3: оставшиеся расходы',f"{b['remaining_cost_rub']:,.0f} ₽".replace(","," " ))
+            columns[1].metric('М3: доставлено в срок',f"{sum(r['on_time_t'] for r in b['orders']):.1f} т")
+            columns[2].metric('М3: дефицит',f"{b['shortage_ton_days']:.1f} т·сут")
+            columns[3].metric('М3: авиация',f"{b['air_t']:.1f} т")
+            if result['savings_eligible']:
+                st.success(f"При сопоставимом сервисе расчётная разница: {result['savings_rub']:,.0f} ₽. {result['notice']}.")
+            else:st.info('Сервис отличается или обязательства ещё не выполнены полностью. Разница затрат не называется экономией: сравните недопоставку и дефицит.')
+            st.caption('Базовый вариант сохраняет исходные даты старта и заданные резервные плечи, затем минимизирует '
+                       'неизбежную недопоставку и расходы. М3 может переносить неисполненные отправки и выбирать совместимые плечи. '
+                       'Оба варианта используют одинаковые тарифы, допуски и общие мощности.')
+            navigation_section(scenario)
+            graph_section(scenario)
+            st.subheader('Исходный план и корректировка на карте')
+            components.html(map_html(scenario,a,b),height=405,scrolling=False)
+            st.caption('Синий пунктир — исходный план с реактивным довозом; зелёный — М3. '
+                       'Точки — населённые пункты. Подтверждённой геометрии фарватеров нет.')
+            left,right=st.columns(2)
+            with left:
+                st.subheader('Полные оставшиеся расходы')
+                figure=go.Figure()
+                for color,(key,label) in zip(COLORS,COST_LABELS.items()):
+                    figure.add_bar(name=label,x=['Исходный + довоз','Корректировка'],y=[a['costs'][key],b['costs'][key]],marker_color=color)
+                figure.update_layout(barmode='stack',height=330,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Рубли',legend=dict(orientation='h'))
+                st.plotly_chart(figure,width='stretch')
+                st.caption(f"Уже понесённые расходы: {b['sunk_cost_rub']:,.0f} ₽ в обоих вариантах; они не исчезают при пересчёте.")
+                audit=cost_audit(scenario,result)
+                for variant,label in (('baseline','исходный план'),('proposal','М3')):
+                    air=[r for r in audit[variant] if r['mode']=='air' and r['quantity_t']>recommendations.EPS]
+                    if air:st.caption(f'Цена резерва, {label}: '+'; '.join(
+                        f"{routes[r['route_id']]['name']}: {recommendations.t(r['quantity_t'])} т × {recommendations.t(r['transport_rub_t'])} ₽/т = {recommendations.mln(r['transport_rub'])} млн ₽"
+                        for r in air)+' (только перевозка).')
+            with right:
+                st.subheader('Запас и накопленный дефицит')
+                choices=[(r['node'],r['cargo']) for r in scenario['inventory']]
+                selected=st.selectbox('Получатель / груз',choices,format_func=lambda x:nodes[x[0]]['name']+' / '+CARGO_LABELS.get(x[1],x[1]),key='case_stock_selection')
+                figure=go.Figure()
+                for name,p,color in [('Исходный',a,'#6789b0'),('М3',b,'#168b7a')]:
+                    rows=[r for r in p['inventory'] if (r['node'],r['cargo'])==selected]
+                    figure.add_scatter(name=f'{name}: запас',x=[r['date'] for r in rows],y=[r['stock_t'] for r in rows],line=dict(color=color))
+                    figure.add_scatter(name=f'{name}: дефицит',x=[r['date'] for r in rows],y=[r['backlog_t'] for r in rows],line=dict(color=color,dash='dot'))
+                reserve=next(r['safety_stock_t'] for r in scenario['inventory'] if (r['node'],r['cargo'])==selected)
+                figure.add_hline(y=reserve,line_dash='dash',line_color='#d39a43',annotation_text='Страховой запас')
+                figure.update_layout(height=280,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Тонны',xaxis_tickformat='%d.%m',legend=dict(orientation='h'))
+                st.plotly_chart(figure,width='stretch')
+                st.caption('Страховой запас — предупреждающий ориентир. Жёсткая цель М3 — избежать дефицита потребления и выполнить сроки критических заявок.')
+            st.subheader('Риск и результат по каждой заявке')
+            combined=[]
+            for before,after in zip(a['orders'],b['orders']):
+                combined.append({'Заявка':after['order_id'],'Получатель':nodes[after['destination']]['name'],
+                                 'В срок: исходный, т':before['on_time_t'],'В срок: М3, т':after['on_time_t'],
+                                 'Не доставлено в срок: М3, т':after['due_gap_t'],'Завершение М3':after['complete_on'] or 'Не завершается в горизонте'})
+            st.dataframe(pd.DataFrame(combined).round(3),hide_index=True)
+            st.subheader('Рекомендации и почему они предложены')
+            st.caption('Каждое число в карточке взято из расчёта и календаря ограничений, известного на дату решения. '
+                       'Рекомендация не исполняется без решения логиста.')
+            for card in recommendations.explain(scenario,result):
+                with st.container(border=True):
+                    st.markdown(f"**{card['order_id']} · {card['title']}**")
+                    better=card['gap_plan_t']-card['gap_m3_t']
+                    (st.success if better>recommendations.EPS else st.warning if better<-recommendations.EPS else st.info)(card['headline'])
+                    k=st.columns(4)
+                    k[0].metric('В срок, т',recommendations.t(card['on_time_m3_t']),
+                                delta=recommendations.t(card['on_time_m3_t']-card['on_time_plan_t']) if abs(card['on_time_m3_t']-card['on_time_plan_t'])>recommendations.EPS else None)
+                    k[1].metric('Не успевает, т',recommendations.t(card['gap_m3_t']),
+                                delta=recommendations.t(card['gap_m3_t']-card['gap_plan_t']) if abs(better)>recommendations.EPS else None,delta_color='inverse')
+                    k[2].metric('Самолётом, т',recommendations.t(card['air_m3_t']),
+                                delta=recommendations.t(card['air_m3_t']-card['air_plan_t']) if abs(card['air_m3_t']-card['air_plan_t'])>recommendations.EPS else None,delta_color='inverse')
+                    k[3].metric('Перевозка, млн ₽',recommendations.mln(card['cost_m3_rub']),
+                                delta=recommendations.mln(card['cost_m3_rub']-card['cost_plan_rub']) if abs(card['cost_m3_rub']-card['cost_plan_rub'])>1e4 else None,delta_color='inverse')
+                    left,right=st.columns(2)
+                    left.markdown('**Что сделать**\n'+('\n'.join(f'- {a}' for a in card['actions']) or '- Ничего не отправлять в горизонте'))
+                    right.markdown('**Почему**\n'+'\n'.join(f'- {r}' for r in card['reasons']))
+                    if card['remainder']:st.warning(card['remainder'])
+                    st.caption('Нужно согласование логиста' if card['requires_approval'] else 'Изменений нет')
+            with st.expander('Технический журнал причин'):
+                st.dataframe(table(result['changes']),hide_index=True)
+            with st.expander('Отправки, зафиксированный факт и календарь ограничений'):
+                st.write('Новые отправки М3');st.dataframe(table(b['movements'],nodes,routes),hide_index=True)
+                st.write('Уже отправленные плечи — не перепланируются');st.dataframe(pd.DataFrame(b['locked_movements']),hide_index=True)
+                st.write('Ограничения, известные на дату решения');st.dataframe(table(b['capacity'],nodes,routes),hide_index=True)
+            for kind,rows in [('movements',b['movements']),('inventory',b['inventory']),('orders',b['orders'])]:
+                st.download_button('Скачать '+{'movements':'отправки','inventory':'запасы','orders':'результат по заявкам'}[kind],csv_bytes(rows),f'lena-{kind}-result.csv','text/csv',key='case_export_'+kind)
+            note=st.text_input('Комментарий логиста к выбранному варианту',key='case_decision_note')
             if st.button('Сохранить вариант для согласования',key='case_save_decision'):
-                path=save_decision(scenario,active,meta)
-                st.success('Вариант сохранён. Фактическое исполнение не изменено.')
-        else:st.info('Рассчитайте план для текущих параметров.')
-    elif section=='Условия рек':C.river_view(scenario,active)
-    elif section=='Примеры':C.examples_view(PV.EXPERIMENTS)
-    else:PV.data_tab(scenario)
-    st.divider()
-    st.markdown('**Полный файл с данными и расчётом**')
-    st.caption('Все исходные таблицы, оба плана, календарь ограничений, причины, источники и версии — в одном архиве. '
-               'Откройте report.html для чтения; CSV и JSON подходят для дальнейшей обработки.')
-    if active:
-        details=dict(explanations=PV.W.explain(scenario,active),versions=st.session_state.get('plan_versions',[]),
-                     model=meta,forecast=frame.to_dict('records') if frame is not None else None,
-                     live_source_status_not_used_for_historical_decisions=conditions.live_status(),weather_sources=provenance['weather_sources'])
-        st.download_button('Скачать полный отчёт ZIP',P.full_report(scenario,active,details),
-                           'planner_full_report.zip','application/zip',key='case_full_report')
-    else:st.caption('Архив будет доступен после пересчёта текущих данных.')
+                try:identifier=save_decision(scenario,result,note);st.success('Сохранён вариант '+identifier+'. Фактическое исполнение не изменено.')
+                except (ValueError,OSError) as exc:st.error(str(exc))
+    with tabs[7]:
+        st.subheader('М1: уровень Лены у Якутска, пост 3045')
+        st.caption('Повторно используются веса CatBoost и летняя калибровка okno/low_water.py. '
+                   'Горизонт — 1–7 суток; статистический порог не является навигационным ограничением.')
+        if frame is None:st.info(forecast_error or 'Для этой даты нет подготовленного пакета М1.')
+        else:
+            fig=go.Figure();fig.add_scatter(x=frame.target_date,y=frame.upper_cm,line=dict(width=0),showlegend=False)
+            fig.add_scatter(x=frame.target_date,y=frame.lower_cm,line=dict(width=0),fill='tonexty',fillcolor='rgba(36,123,155,.15)',name='Номинальный 80%-й интервал')
+            fig.add_scatter(x=frame.target_date,y=frame.predicted_cm,name='М1',line=dict(color='#167d9d'))
+            fig.add_scatter(x=frame.target_date,y=frame.persistence_cm,name='Сохранение уровня',line=dict(color='#8a9cac',dash='dot'))
+            fig.update_layout(height=350,xaxis_tickformat='%d.%m',yaxis_title='см относительно нуля поста',margin=dict(l=10,r=10,t=10,b=10))
+            st.plotly_chart(fig,width='stretch');st.dataframe(frame,hide_index=True)
+            st.caption(f"Обучение до {meta['train_until']}; калибровка {meta['calibration_year']}; последний вход: {meta['latest_input_cm']:g} см.")
+            st.caption(f"Вероятности в таблице относятся к уровню ≤ {meta['threshold_cm']:.1f} см — статистическому порогу q20. Это не вероятность срыва поставки.")
+            st.info('Уровень поста не преобразуется в глубину. По умолчанию М1 — предупреждающий контекст; '
+                    'при явном включении порога действует только консервативная политика оператора поверх независимых допусков.')
+        st.subheader('М2: спутниковое наблюдение, известное на дату решения')
+        try:
+            observed=conditions.satellite(scenario['as_of'])
+            if observed is None:st.info('Для выбранной даты нет сохранённого доступного результата М2. Более поздние снимки не подставляются.')
+            else:
+                path,snapshot=observed
+                st.write(f"Съёмка: {snapshot['acquired_at']}; генерация продукта: {snapshot['product_generated_at']}; обработка М2: {snapshot['processed_at']}.")
+                st.json({k:v for k,v in snapshot.items() if k in ('algorithm','statistics','stats','acquired_at','product_generated_at')})
+                previews=[path.parent/name for name in snapshot.get('files',{}) if name.endswith('.png')]
+                if previews:st.image(str(previews[0]),caption='Сохранённый результат М2. Вода на снимке не подтверждает глубину и проход судна.')
+        except (ValueError,OSError,KeyError) as exc:st.warning('М2: '+str(exc))
+    with tabs[9]:
+        if current:
+            report=decision_report(scenario,result,meta)
+            st.download_button('Скачать отчёт по решению',report,'lena-decision-report.md','text/markdown',key='case_report_download')
+            st.markdown(report)
+        else:st.info('Пересчитайте текущий сценарий, чтобы получить соответствующий входным данным отчёт.')
+        st.subheader('Источники и происхождение')
+        for source in scenario.get('sources',[]):
+            label=source.get('title') or source.get('note') or source.get('id') or 'Источник'
+            if source.get('url'):st.link_button(label,source['url'])
+            else:st.caption(label+' · '+source.get('kind','тип не указан'))
+        st.caption('М1: okno/low_water.py и models/flood_m1_quantile. М2: okno/flood_m2.py. '
+                   'М3: service-first из okno/economic_planner.py + okno/northern_supply.py. '
+                   'Погода: okno/handling_wind.py. Измерения: okno/flood_observations.py.')
+    live=result if (result and current) else None
+    for i,river in ((0,'Яна'),(1,'Индигирка')):
+        with tabs[i]:
+            PV.river_tab(scenario,live,river)
+    with tabs[3]:
+        PV.weekly_tab(scenario,live)
+        PV.versions_section()
+    with tabs[4]:
+        PV.experiments_tab()
+    with tabs[5]:
+        PV.data_tab(scenario)
+    if main[5].open:
+        with main[5]:
+            from app.retrospective_view import render as show_retrospective
+            show_retrospective(embedded=True)
+    if main[6].open:
+        with main[6]:
+            from app.company_shipments import render as show_shipments
+            show_shipments(embedded=True)

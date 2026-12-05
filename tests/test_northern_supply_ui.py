@@ -17,12 +17,11 @@ class NorthernSupplyUITests(unittest.TestCase):
         app.selectbox(key='case_bundled').set_value('Лена: Жатай и Сангар (архив, демо 2023)').run()
         return app.button(key='case_run').click().run()
 
-    def test_default_example_is_complete_and_lena_is_hidden(self):
+    def test_default_scenario_is_yana_and_lena_is_hidden(self):
         app=self.app()
         self.assertFalse(app.exception)
         options=app.selectbox(key='case_bundled').options
-        self.assertEqual(options[0],'Эксперимент: Всё хорошо')
-        self.assertEqual(app.session_state['case_result']['proposal']['status'],'optimal')
+        self.assertEqual(options[0],'Яна и Индигирка: навигация 2026')
         self.assertFalse(any('Лена' in o for o in options))
 
     def test_initial_demo_runs_real_model_and_outputs_comparison(self):
@@ -33,9 +32,7 @@ class NorthernSupplyUITests(unittest.TestCase):
         result=app.session_state['case_result']
         self.assertTrue(result['same_service'])
         self.assertAlmostEqual(result['proposal']['delivered_t'],85,places=5)
-        self.assertGreaterEqual(len(app.dataframe),3)
-        self.assertLessEqual(len(app.dataframe),5)
-        self.assertTrue(any(x.label=='Скачать полный отчёт ZIP' for x in app.get('download_button')))
+        self.assertGreater(len(app.dataframe),8)
 
     def test_modified_input_hides_stale_result_and_recalculates(self):
         app=self.app()

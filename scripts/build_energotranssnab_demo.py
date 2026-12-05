@@ -43,7 +43,8 @@ def build():
                            'и повторно не применяется. Фиксированный рейс — отдельное допущение; это не тариф заказчика.')
     for row in s['calendar']:
         row['kind']='synthetic';row['source']='СИНТЕТИЧЕСКИЕ условия примера: '+row['source']
-    s['sources'].append(dict(id='ORG',url='https://zakupki.kontur.ru/IS71326003',
+    s['sources'].append(dict(id='ORG',title='АО «Энерготрансснаб»: запрос нефтепродуктов Усть-Куйга → Батагай',
+                            kind='procurement',published_on='2026-08-26',url='https://zakupki.kontur.ru/IS71326003',
                             note='Подтверждён только предмет запроса. Результат и внутренние параметры — синтетические.'))
     return validate(s)
 

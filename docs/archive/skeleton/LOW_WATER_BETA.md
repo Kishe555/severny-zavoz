@@ -22,7 +22,7 @@
 
 Код: `okno/low_water.py`, представление: `app/low_water_view.py`.
 Проверка: `python scripts/check_low_water.py`.
-[Полный отчёт, сравнение с базовыми методами и по сезонам](../reports/low_water_beta.md).
+[Полный отчёт, сравнение с базовыми методами и по сезонам](../../reports/low_water_beta.md).
 
 ## Польза для оператора
 

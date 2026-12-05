@@ -26,8 +26,10 @@ def md(df):
 
 def main():
     from okno import planner_presentation as P
+    from okno import plan_digest as D
     import pandas as pd
     OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/'examples').mkdir(exist_ok=True)
     sections=[];rows=[]
     for key,title in CASES.items():
         s=load_scenario(ROOT/f'data/northern_supply/experiments/{key}.json')
@@ -37,6 +39,7 @@ def main():
                      md(P.orders_table(s,c)), '', md(P.costs_table(c)), '',
                      '### Изменения', '', md(P.actions_table(s,c)), '']
         W.weekly(s,p).to_csv(OUT/f'{key}_weekly.csv',index=False,sep=';',encoding='utf-8-sig')
+        (OUT/'examples'/f'{key}.md').write_text(D.report_md(s,c,title),encoding='utf-8')
         print(key, 'cost',round(p['remaining_cost_rub']), 'delivered',round(p['delivered_t'],1),
               'on_time',round(sum(o['on_time_t'] for o in p['orders']),1),'remaining',round(p['remaining_t'],1),flush=True)
     text=['# Три сценария: выполнение поставок и расходы', '',

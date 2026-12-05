@@ -262,6 +262,9 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
             cap = route['capacity_t_day']; reasons = []; evidence = []; published=[]
             first = rows.get((route['id'], d))
             delay = int(first.get('delay_days', 0)) if first else 0
+            hard_first = official.get((route['id'], d))
+            if hard_first is not None:
+                delay = max(delay, int(hard_first.get('delay_days', 0)))
             duration = route['duration_days'] + delay
             if delay:
                 reasons.append(f'Движение дольше на {delay} сут: {first["source"]}')
@@ -273,6 +276,13 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                     cap = 0.; evidence.append(hard['source']); published.append(hard['published_on'])
                     reasons.append('Закрытие участка: официальное, прогноз его не отменяет' if row_kind(hard) == 'official' else 'Закрытие участка по условиям сценария')
                     continue
+                if hard is not None:
+                    evidence.append(hard['source']); published.append(hard['published_on'])
+                    if not hard['confirmed']:
+                        cap = 0.; reasons.append('Нет подтверждённого допуска: прогноз его не заменяет'); continue
+                    cap = min(cap, hard['capacity_t'])
+                    if hard['capacity_t'] < route['capacity_t_day']:
+                        reasons.append('Обязательное ограничение мощности: прогноз его не увеличивает')
                 if r is None or not r['confirmed']:
                     cap = 0.; reasons.append('Нет известного подтверждения на весь период плеча'); continue
                 evidence.append(r['source']);published.append(r['published_on'])
@@ -281,6 +291,8 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                 cap = min(cap, r['capacity_t'])
                 if route['mode'] == 'river':
                     depth = r.get('depth_m')
+                    if hard is not None and hard.get('depth_m') is not None:
+                        depth = min(depth, hard['depth_m']) if depth is not None else hard['depth_m']
                     if depth is None:
                         cap = 0.; reasons.append('Нет глубины лимитирующего участка'); continue
                     factor = np.clip((depth-route['under_keel_m']-route['empty_draft_m']) /

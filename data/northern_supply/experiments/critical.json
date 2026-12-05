@@ -7,7 +7,7 @@
  "as_of": "2026-08-31",
  "horizon_days": 42,
  "plan_split_by_capacity": true,
- "description": "Перекаты Яны и верхняя Яна закрыты надолго; лихтеры идут с неполной загрузкой; зимник ещё не открыт; авиация мала и не берёт топливо. Заказы, тарифы, запасы и сеть одинаковы во всех трёх сценариях. Исходный план — по сведениям на 27.08.2026; условия обновлены 31.08.2026. Все объёмы, запасы, мощности и тарифы, кроме авиатарифа, — синтетические.",
+ "description": "Ранний лёд и маловодье: бар Индигирки закрыт с 08.09, перекаты Яны (с 03.09) и Индигирки (с 04.09) закрыты для судов, верхняя Яна — с 08.09; лихтеры на Яне идут с неполной загрузкой; зимник ещё не открыт; авиация мала и не берёт топливо. Заказы, тарифы, запасы и сеть одинаковы во всех трёх сценариях. Исходный план — по сведениям на 27.08.2026; условия обновлены 31.08.2026. Все объёмы, запасы, мощности и тарифы, кроме авиатарифа, — синтетические.",
  "nodes": [
   {
    "id": "yakutsk",
@@ -8587,90 +8587,6 @@
   },
   {
    "route_id": "yana_upper",
-   "date": "2026-09-01",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-02",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-03",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-04",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-05",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-06",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
-   "date": "2026-09-07",
-   "published_on": "2026-08-31",
-   "kind": "official",
-   "confirmed": true,
-   "closed": true,
-   "capacity_t": 0,
-   "depth_m": null,
-   "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
-  },
-  {
-   "route_id": "yana_upper",
    "date": "2026-09-08",
    "published_on": "2026-08-31",
    "kind": "official",
@@ -8679,7 +8595,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8691,7 +8607,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8703,7 +8619,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8715,7 +8631,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8727,7 +8643,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8739,7 +8655,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8751,7 +8667,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8763,7 +8679,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8775,7 +8691,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8787,7 +8703,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8799,7 +8715,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8811,7 +8727,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8823,7 +8739,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8835,7 +8751,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8847,7 +8763,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8859,7 +8775,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8871,7 +8787,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8883,7 +8799,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8895,7 +8811,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8907,7 +8823,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8919,7 +8835,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8931,7 +8847,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8943,7 +8859,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8955,7 +8871,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8967,7 +8883,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8979,7 +8895,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -8991,7 +8907,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9003,7 +8919,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9015,7 +8931,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9027,7 +8943,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9039,7 +8955,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9051,7 +8967,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9063,7 +8979,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9075,7 +8991,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9087,7 +9003,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9099,7 +9015,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9111,7 +9027,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9123,7 +9039,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9135,7 +9051,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9147,7 +9063,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9159,7 +9075,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9171,7 +9087,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_upper",
@@ -9183,7 +9099,7 @@
    "capacity_t": 0,
    "depth_m": null,
    "delay_days": 0,
-   "source": "АЛБ, извещение 31.08: верхняя Яна закрыта для судов — маловодье (сценарий)"
+   "source": "АЛБ, извещение 31.08: верхняя Яна закрывается для судов с 08.09 — маловодье (сценарий)"
   },
   {
    "route_id": "yana_river",
@@ -10336,6 +10252,1086 @@
    "depth_m": 1.2,
    "delay_days": 0,
    "source": "Прогноз навигации, выпуск 31.08: 1,2 м на перекатах — лихтеры с неполной загрузкой (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-08",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-09",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-10",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-11",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-12",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-13",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-14",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-15",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-16",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-17",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-18",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-19",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-20",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-21",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-22",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-23",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-24",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-25",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-26",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-27",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-28",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-29",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-09-30",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-01",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-02",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-03",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-04",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-05",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-06",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-07",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-08",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-09",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-10",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-11",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-12",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-13",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-14",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-15",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-16",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-17",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-18",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-19",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "sea_indigirka",
+   "date": "2026-10-20",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "Штормовое предупреждение и прогноз льда 31.08: бар Индигирки закрыт с 08.09 (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-04",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-05",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-06",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-07",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-08",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-09",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-10",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-11",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-12",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-13",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-14",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-15",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-16",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-17",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-18",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-19",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-20",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-21",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-22",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-23",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-24",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-25",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-26",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-27",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-28",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-29",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-09-30",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-01",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-02",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-03",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-04",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-05",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-06",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-07",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-08",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-09",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-10",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-11",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-12",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-13",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-14",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-15",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-16",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-17",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-18",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-19",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
+  },
+  {
+   "route_id": "indigirka_river",
+   "date": "2026-10-20",
+   "published_on": "2026-08-31",
+   "kind": "official",
+   "confirmed": true,
+   "closed": true,
+   "capacity_t": 0,
+   "depth_m": null,
+   "delay_days": 0,
+   "source": "АЛБ, извещение 31.08: перекаты Чокурдах — Белая Гора закрыты для судов с осадкой 2,9 м (сценарий)"
   }
  ],
  "sources": [
@@ -10418,5 +11414,5 @@
    "kind": "price"
   }
  ],
- "conditions_changed": "Перекаты Яны и верхняя Яна закрыты надолго; лихтеры идут с неполной загрузкой; зимник ещё не открыт; авиация мала и не берёт топливо."
+ "conditions_changed": "Ранний лёд и маловодье: бар Индигирки закрыт с 08.09, перекаты Яны (с 03.09) и Индигирки (с 04.09) закрыты для судов, верхняя Яна — с 08.09; лихтеры на Яне идут с неполной загрузкой; зимник ещё не открыт; авиация мала и не берёт топливо."
 }

@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from okno import organizations as O
-from app.planner_compact import choose_example
+from app.scenario_selection import choose_example
 
 
 def render(planner_page=None):

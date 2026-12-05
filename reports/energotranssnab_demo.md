@@ -44,4 +44,11 @@
 
 На верхней Яне пакетная ставка 8 125 руб./т синтетическая. Введённые отдельно 1 625 руб./т обработки уже входят в пакет и повторно не начисляются. Фиксированная стоимость рейса задаётся отдельно. Начальная цена всего реального лота в эту ставку не превращалась.
 
+## Схемы исходных и предложенных плеч
+
+![ETS-DT-BATAGAY](organization_routes/ETS-DT-BATAGAY.svg)
+![ETS-COAL-KUYGA](organization_routes/ETS-COAL-KUYGA.svg)
+![ETS-TMC-CHOK](organization_routes/ETS-TMC-CHOK.svg)
+![IND-DT-BG](organization_routes/IND-DT-BG.svg)
+
 Источники и рабочий процесс: [профиль организации](../docs/CUSTOMER_ENERGOTRANSSNAB.md). Полный сценарий: [energotranssnab_demo.json](../data/northern_supply/energotranssnab_demo.json).

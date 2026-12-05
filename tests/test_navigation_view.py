@@ -54,8 +54,10 @@ def test_lena_demo_has_no_navigation_panel():
 def test_retro_summary():
     r = V.retro()
     assert r['n'] == 21 and r['better_than_plan'] == 21
-    assert r['cut_mean'][V.CHOSEN] == pytest.approx(.357, abs=.002)
-    assert r['y2026']['plan']['critical_gap_t'] == pytest.approx(10525, abs=1)
+    # Refreshed reports use the delivery-first M3, including overdue cargo.
+    assert r['cut_mean'][V.CHOSEN] == pytest.approx(.379, abs=.002)
+    assert r['y2026']['plan']['critical_gap_t'] == pytest.approx(10614, abs=1)
+    assert r['y2026'][V.CHOSEN]['air_t'] == pytest.approx(187.7143, abs=.1)
 
 
 def test_bulletins_are_causal_and_sourced():

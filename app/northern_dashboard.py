@@ -1,4 +1,4 @@
-"""Единое окно: планирование, карта и организация-заказчик.
+"""Единое окно: планирование, карта и организация.
 
 .venv/bin/streamlit run app/northern_dashboard.py
 Карта (map_server.py, FastAPI) запускается автоматически на порту MAP_PORT (по умолчанию 3017),
@@ -17,7 +17,6 @@ sys.path.insert(0, str(ROOT))
 import streamlit as st  # noqa: E402
 
 from app.northern_supply_view import render  # noqa: E402
-from app.organization_view import render as render_organization  # noqa: E402
 
 MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
 
@@ -46,6 +45,11 @@ def planner_page():
     render()
 
 
+def organization_page():
+    from app.organization_view import render as show
+    show(planner_entry)
+
+
 def map_page():
     st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
     st.markdown('<style>.block-container{padding-top:3.2rem;padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
@@ -60,13 +64,10 @@ def map_page():
                f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
 
 
-def organization_page():
-    render_organization(planner)
-
-
-planner=st.Page(planner_page,title='Планирование и корректировка',icon=':material/local_shipping:',url_path='plan',default=True)
-page = st.navigation([planner,
-                      st.Page(map_page,title='Карта путей доставки',icon=':material/map:',url_path='map'),
-                      st.Page(organization_page,title='Организация',icon=':material/business:',url_path='organization')],
+planner_entry = st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
+                        url_path='plan', default=True)
+page = st.navigation([planner_entry,
+                      st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map'),
+                      st.Page(organization_page, title='Организация', icon=':material/apartment:', url_path='organization')],
                      position='top')
 page.run()

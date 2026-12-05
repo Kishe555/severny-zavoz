@@ -68,7 +68,10 @@ class ScenarioTests(unittest.TestCase):
         self.assertLess(p['due_gap_t'], c['baseline']['due_gap_t'])
         self.assertTrue(any(m['route_id'] == 'yana_lighter' for m in p['movements']))
         sf = W.shortfall(s, c)
-        self.assertTrue(sf['deficit'] and sf['depletion'] and sf['blockers'] and sf['resources'])
+        self.assertTrue(sf['deficit'] and sf['blockers'] and sf['resources'])
+        # In ui-redesign's early-dispatch scenario the remaining stock can cover
+        # consumption despite a contractual shortfall. Do not invent depletion.
+        self.assertEqual(bool(sf['depletion']), any(r['backlog_t'] > 0.5 for r in p['inventory']))
         self.assertIsNone(c['savings_rub'], 'неполный план не называется экономией')
 
 
