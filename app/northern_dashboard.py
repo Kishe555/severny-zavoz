@@ -54,7 +54,10 @@ def organization_page():
 def map_page():
     st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
     ui.inject()
-    st.markdown('<style>.block-container{padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
+    # На карте боковая панель не нужна: прячем и её, и стрелку «»» слева сверху (только на этой странице).
+    st.markdown('<style>.block-container{padding-bottom:0;max-width:100%}'
+                '[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"],'
+                'section[data-testid="stSidebar"]{display:none !important}</style>', unsafe_allow_html=True)
     try:
         with st.spinner('Запускаем карту…'):
             map_server()
