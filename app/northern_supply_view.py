@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
-from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint
+from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint,day
 from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
 from okno import recommendations
@@ -19,6 +19,8 @@ from okno import navigation_view as nav
 from okno import river_graph
 from okno import river_view as RV
 from okno import organizations as O
+from okno import plan_comparison as PC
+from okno import planner_weekly as W
 from okno.northern_supply import MAX_HORIZON
 from app import planner_view as PV
 from okno.supply_economics import cost_audit
@@ -207,6 +209,9 @@ def bulletin_section(scenario):
 def retro_tab(scenario):
     r=nav.retro();chosen=nav.CHOSEN;keys=list(nav.POLICIES)
     st.subheader('Ретро-проверка: как было и как было бы')
+    st.info('Разбираем исторический эксперимент Яны и Индигирки, а не текущую поставку компании. '
+            'Паспорт ниже относится к сезону 2026 года; для 2005–2025 годов тот же набор учебных заявок сдвигается по датам.')
+    PV.plan_passport(scenario)
     st.caption('Логист каждый день с 20.09 перепланирует остаток по тому, что известно в этот день; отправки исполняются против '
                'фактических условий (глубина — реконструкция по GloFAS, закрытие Яны в 2026 г. — шуга 05.10 по LORP). '
                'Заявки синтетические — тот же набор сценария для каждого года. Посадки на мель не моделируются. '
@@ -326,6 +331,14 @@ def render():
     st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
+    passport=PC.identity(scenario)
+    with st.container(border=True):
+        st.markdown('**Выбранный план: '+passport['title']+'**')
+        st.caption(f"Решение на {day(scenario['as_of']):%d.%m.%Y} · период {passport['start']:%d.%m.%Y}–"
+                   f"{passport['end']:%d.%m.%Y} · заявок {len(passport['order_ids'])} · {W.t(passport['quantity_t'])}")
+        st.write(passport['basis'])
+        st.caption('Этот выбор слева относится к вкладкам «Яна», «Индигирка» и «Недельный план и объяснения». '
+                   'Во вкладках «Сценарии», «Ретроспектива» и «Перевозки организации» есть отдельные подписанные примеры.')
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
                    'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')

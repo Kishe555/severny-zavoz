@@ -134,7 +134,7 @@ def order_changes(s, cmp):
     for o in s['orders']:
         card = cards.get(o['id'])
         reason = '; '.join(card['lines'].get('Участок, период и ограничение', [])) if card else 'Исходный план сохранён: улучшение не требуется.'
-        rows.append({'Заказ': label(s, o), 'Тонн': o['quantity_t'], 'Кат.': o['priority'], 'Срок': f"{day(o['due_on']):%d.%m}",
+        rows.append({'ID заявки':o['id'], 'Заказ': label(s, o), 'Тонн': o['quantity_t'], 'Кат.': o['priority'], 'Срок': f"{day(o['due_on']):%d.%m}",
                      'Было: путь': chain(s, cmp['baseline'], o['id']), 'Стало: путь': chain(s, cmp['proposal'], o['id']),
                      'В срок: было, т': round(b[o['id']]['on_time_t']), 'В срок: стало, т': round(p[o['id']]['on_time_t']),
                      'Что сделали': action(s, cmp, o), 'Почему': reason})

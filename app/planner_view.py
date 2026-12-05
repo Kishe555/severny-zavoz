@@ -16,6 +16,7 @@ import hashlib
 from app import plan_map as PM
 from okno import plan_digest as D
 from okno import organizations as O
+from okno import plan_comparison as PC
 
 EXPERIMENTS = {'Эксперимент: Всё хорошо': ROOT / 'data/northern_supply/experiments/good.json',
                'Эксперимент: Возникли ограничения': ROOT / 'data/northern_supply/experiments/restricted.json',
@@ -27,6 +28,12 @@ INK = '#283845'
 def river_tab(scenario, result, river):
     as_of = day(scenario['as_of'])
     st.subheader(f'{river}: условия на {as_of:%d.%m.%Y} и прогноз')
+    relevant = RV.river_orders(scenario, river)
+    st.info(f"Выбран план «{scenario.get('title', 'План оператора')}». Здесь показаны условия {river} и "
+            f"{len(relevant)} заявок с получателем на этой реке: {', '.join(o['id'] for o in relevant) or 'нет'}. "
+            'Это разрез общего расчёта. Все заявки двух рек вместе — во вкладке «Недельный план и объяснения».')
+    st.caption('Прогноз на графике описывает реку. Корректировщик использует календарь условий выбранного плана, '
+               'показанный ниже. Подстановка нового прогноза включается слева отдельной настройкой.')
     st.caption('Сначала — подтверждённый на дату решения статус (опубликованные ограничения и наблюдения), затем прогноз. '
                'Расход GloFAS — модельный, не замер. Глубина перекатов — индекс по допущению «расход → глубина»; '
                'уровень поста не равен глубине судового хода.')
@@ -141,42 +148,7 @@ def _calendar_chart(cond):
 
 # ------------------------------------------------------------------ заказ: маршрут, недели, объяснение
 def order_view(scenario, result, oid):
-    o = next(x for x in scenario['orders'] if x['id'] == oid)
-    names = {n['id']: n['name'] for n in scenario['nodes']}
-    routes = {r['id']: r for r in scenario['routes']}
-    caps = {(c['route_id'], c['date']): c for c in result['proposal']['capacity']}
-    st.markdown(f"**{o.get('cargo_name', o['cargo'])}** · {names[o['origin']]} → {names[o['destination']]} · "
-                f"{o['quantity_t']:g} т · готов {day(o['release_on']):%d.%m}, срок {day(o['due_on']):%d.%m} · "
-                f"{o['priority']}-я категория")
-    if o.get('cargo_constraints'):
-        st.caption('Ограничения груза: ' + o['cargo_constraints'])
-    if o.get('basis'):
-        st.caption('Основание: ' + o['basis'])
-    for label, variant in (('Исходный маршрут', 'baseline'), ('Предложенный маршрут', 'proposal')):
-        legs = [m for m in result[variant]['movements'] if m['order_id'] == oid]
-        rows = []
-        for m in sorted(legs, key=lambda m: m['departure']):
-            r = routes[m['route_id']]
-            c = caps.get((m['route_id'], m['departure']))
-            rows.append({'Отправление': f"{day(m['departure']):%d.%m}", 'Прибытие': f"{day(m['arrival']):%d.%m}",
-                         'Начало': names[r['origin']], 'Конец': names[r['destination']], 'Участок': r['name'],
-                         'Транспорт': W.MODES.get(r['mode'], r['mode']),
-                         'Перевалка': names[r['origin']] if r['origin'] != o['origin'] else '—',
-                         'Тонн': round(m['quantity_t'], 1),
-                         'Ограничения в этот день': c['reason'] if c else ''})
-        st.markdown(f'*{label}*')
-        if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
-        else:
-            st.caption('Отправок в горизонте нет.')
-    weekly = W.weekly(scenario, result['proposal'], _reasons(scenario, result))
-    st.markdown('*Недельный график по заказу (корректировка)*')
-    st.dataframe(weekly[weekly['Заказ'] == oid], hide_index=True, width='stretch')
-    card = next((e for e in W.explain(scenario, result) if e['order_id'] == oid), None)
-    if card:
-        _card(card)
-    else:
-        st.success('Исходный план по заказу выполним: менять нечего.')
+    plan_overview(scenario, result, prefix=f'order_{oid}', order_id=oid)
 
 
 def _card(card):
@@ -205,18 +177,43 @@ def _delta_t(new, old):
     return None if abs(d) < 0.5 else f"{'+' if d > 0 else '-'}{W.t(abs(d))}"
 
 
-def _kpis(h):
+def plan_passport(s, order_id=None):
+    p = PC.identity(s, order_id)
+    st.markdown('##### 1. Что рассматриваем')
+    st.write(f"**{p['title']}** — {p['scope']}")
+    st.caption(f"План: {p['id']} · решение {day(p['as_of']):%d.%m.%Y} · "
+               f"период {p['start']:%d.%m.%Y}–{p['end']:%d.%m.%Y} · "
+               f"заявок {len(p['order_ids'])} · {W.t(p['quantity_t'])}")
+    st.write(p['basis'])
+    if s.get('description'):
+        st.caption(s['description'])
+    st.dataframe(PC.order_table(s,order_id), hide_index=True, width='stretch')
+    if order_id is not None:
+        st.caption('Показана одна заявка из общего решения. Она рассчитывалась вместе с остальными заявками '
+                   'с учётом общих мощностей и приоритетов; отдельная оптимизация здесь не запускается.')
+    st.caption('«Исходный план» в сравнении — как исполнялись бы исходные маршруты в этих же условиях '
+               'с разрешённым резервным довозом. «Корректировка» — предложение М3. Это варианты одного набора обязательств.')
+
+
+def _kpis(h, single=False):
     k = st.columns(4)
-    k[0].metric('Расходы в горизонте', W.rub(h['cost_prop']))
-    k[0].caption('Только хранение и ожидание: новых перевозок нет.' if not h['has_movements'] else
+    k[0].metric('Расходы на перемещения заявки' if single else 'Расходы в горизонте', W.rub(h['cost_prop']))
+    k[0].caption('Перевозка, обработка и изменение перемещений. Общие расходы здесь не распределяются.' if single else
+                 'Только хранение и ожидание: новых перевозок нет.' if not h['has_movements'] else
                  'Все учтённые расходы; недовезённый остаток показан отдельно.')
     k[1].metric('Доставлено вовремя', W.t(h['on_time_prop']), _delta_t(h['on_time_prop'], h['on_time_plan']))
     k[2].metric('Недовоз к сроку', W.t(h['gap_prop']), _delta_t(h['gap_prop'], h['gap_plan']), delta_color='inverse')
-    k[3].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
-                None if abs(h['deficit_prop'] - h['deficit_plan']) < 0.5 else
-                f"{h['deficit_prop'] - h['deficit_plan']:+,.0f} т·сут".replace(',', ' '), delta_color='inverse')
+    if single:
+        k[3].metric('Осталось по заявке', W.t(h['remaining_prop']))
+    else:
+        k[3].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
+                    None if abs(h['deficit_prop'] - h['deficit_plan']) < 0.5 else
+                    f"{h['deficit_prop'] - h['deficit_plan']:+,.0f} т·сут".replace(',', ' '), delta_color='inverse')
     st.caption(f"Доставлено всего: {W.t(h['delivered_prop'])}. Осталось доставить: {W.t(h['remaining_prop'])}.")
-    if h['saved_rub'] is not None:
+    if single:
+        st.caption('Полная стоимость и экономия оцениваются для всего плана: общие расходы склада, простоя и '
+                   'фиксированных рейсов нельзя достоверно приписать одной заявке без правила распределения.')
+    elif h['saved_rub'] is not None:
         st.info(f"Экономия при сопоставимом полном выполнении: {W.rub(h['saved_rub'])} ({h['saved_pct']:.1f} %).")
     else:
         st.caption('Экономия не заявляется: сроки или полнота выполнения вариантов различаются. '
@@ -302,95 +299,146 @@ def _timeline(s, c):
     return fig
 
 
-def plan_overview(s, c, prefix, title=None):
+def plan_overview(s, c, prefix, title=None, order_id=None):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
-    h = D.headline(s, c)
-    _kpis(h)
-    (st.success if h['complete'] else st.warning)(W.verdict(s, c) + ('' if h['complete'] else
-                                                                            ' Выполнить всё в горизонте нельзя — см. «Чего не успеваем».'))
+    plan_passport(s, order_id)
+    view_s, view_c = PC.map_scope(s,c,order_id)
+    h = D.headline(s,c) if order_id is None else PC.order_metrics(s,c,order_id)
+    st.markdown('##### 2. Итог корректировки')
+    _kpis(h, single=order_id is not None)
+    message = W.verdict(s,c) if order_id is None else (
+        f"Заявка {order_id}: доставлено {W.t(h['delivered_prop'])}, вовремя {W.t(h['on_time_prop'])}, "
+        f"не доставлено к сроку {W.t(h['gap_prop'])}, осталось {W.t(h['remaining_prop'])}.")
+    (st.success if h['complete'] else st.warning)(message)
+    if order_id is not None and h['remaining_prop']>1e-4 and day(PC.orders(s,order_id)[0]['due_on'])>PC.identity(s)['end']:
+        st.info('Срок этой заявки находится после выбранного периода. Увеличьте горизонт, чтобы оценить её '
+                'полное выполнение; остаток на конец короткого периода сам по себе не доказывает срыв срока.')
     if not h['has_movements'] and h['remaining_prop'] > EPS:
         st.error('Поставки не выполнены. Малая сумма расходов означает отсутствие отправок, а не выгодный план.')
     st.caption('Приоритет расчёта: дефицит и сроки грузов 1-й категории → грузы 2-й категории → довоз '
                'просроченных обязательств → минимальные расходы. Исполненные перевозки не меняются.')
+    weekly_section(s,c,prefix,order_id=order_id)
     cond = D.conditions(s)
+    if order_id is not None and len(cond):
+        o=PC.orders(s,order_id)[0]
+        ids=set(o['planned_route'])|set(D.used_routes(c['proposal'],order_id))|set(D.used_routes(c['baseline'],order_id))
+        names={r['name'] for r in s['routes'] if r['id'] in ids}
+        cond=cond[cond['Участок'].isin(names)]
     if len(cond):
         st.markdown('##### Что случилось')
         st.dataframe(cond, hide_index=True, width='stretch')
-    st.markdown('##### Карта поставок')
-    _maps(s, c, prefix)
+    st.markdown('##### 4. Как изменились путь и загрузка')
+    _maps(view_s, view_c, prefix)
     st.markdown('##### Что поменяли по каждой заявке')
     changes = D.order_changes(s, c)
-    st.dataframe(changes[['Заказ', 'Было: путь', 'Стало: путь', 'Что сделали', 'Почему']], hide_index=True, width='stretch',
+    if order_id is not None:
+        changes=changes[changes['ID заявки']==order_id]
+    st.dataframe(changes[['ID заявки','Заказ', 'Было: путь', 'Стало: путь', 'Что сделали', 'Почему']], hide_index=True, width='stretch',
                  column_config={'Заказ': st.column_config.TextColumn(width=190),
                                 'Было: путь': st.column_config.TextColumn(width=330),
                                 'Стало: путь': st.column_config.TextColumn(width=330),
                                 'Что сделали': st.column_config.TextColumn(width=380)})
-    st.markdown('##### Почему выбрана корректировка')
     cards = W.explain(s, c)
+    if order_id is not None:
+        cards=[card for card in cards if card['order_id']==order_id]
+    if order_id is None and s.get('organization_id') == O.ORG_ID:
+        st.markdown('##### Снабжение энергообъектов')
+        st.dataframe(O.supply_table(s, c), hide_index=True, width='stretch')
+        st.caption('Дни запаса и нехватка — условный расчёт по введённому расходу. '
+                   'Страховой запас контролируется, его постоянное поддержание не гарантируется.')
+    st.markdown('##### 5. Эффект: сроки, объём и расходы')
+    left, right = st.columns([3, 2])
+    with left:
+        st.markdown('##### Сколько груза успевает к сроку')
+        st.plotly_chart(_tons_chart(view_s, c), width='stretch', key=f'{prefix}_tons')
+    with right:
+        if order_id is None:
+            st.markdown('##### Расходы в расчётном горизонте')
+            st.plotly_chart(_cost_chart(s, c), width='stretch', key=f'{prefix}_cost')
+        else:
+            st.markdown('**Расходы на перемещения этой заявки**')
+            st.dataframe(pd.DataFrame([{'Вариант':'Исходный план','Расходы, ₽':round(h['cost_plan'])},
+                                       {'Вариант':'Корректировка','Расходы, ₽':round(h['cost_prop'])}]),
+                         hide_index=True,width='stretch')
+            st.caption('Полные общие расходы смотрите в режиме «Весь план». Изменение стоимости перемещений '
+                       'одной заявки не является расчётом её полной экономии.')
+    st.markdown('##### 6. Почему выбраны эти изменения')
     if cards:
         for card in cards:
             with st.expander(card['title'] + ' — причины, результат и альтернативы'):
                 _card(card)
     else:
         st.info('Изменения не нужны: исходный план даёт тот же результат с сопоставимыми расходами.')
-    if s.get('organization_id') == O.ORG_ID:
-        st.markdown('##### Снабжение энергообъектов')
-        st.dataframe(O.supply_table(s, c), hide_index=True, width='stretch')
-        st.caption('Дни запаса и нехватка — условный расчёт по введённому расходу. '
-                   'Страховой запас контролируется, его постоянное поддержание не гарантируется.')
-    left, right = st.columns([3, 2])
-    with left:
-        st.markdown('##### Сколько груза успевает к сроку')
-        st.plotly_chart(_tons_chart(s, c), width='stretch', key=f'{prefix}_tons')
-    with right:
-        st.markdown('##### Расходы в расчётном горизонте')
-        st.plotly_chart(_cost_chart(s, c), width='stretch', key=f'{prefix}_cost')
-    sf = W.shortfall(s, c)
+    sf = W.shortfall(s, c) if order_id is None else None
     if sf:
         st.markdown('##### Чего не успеваем')
         a, b = st.columns(2)
         a.markdown('**Не хватит**\n' + '\n'.join(f'- {x}' for x in sf['deficit'] + sf['depletion']))
         b.markdown('**Что помогло бы**\n' + '\n'.join(f'- {x}' for x in sf['resources'] or ['дополнительных путей в сети нет']))
-    fig = _timeline(s, c)
+    fig = _timeline(view_s, c)
     if fig is not None:
         st.markdown('##### График перевозок: когда и чем идёт груз')
         st.caption('Полоса — плечо пути от первой отправки до последнего прибытия; красная черта — срок заявки, пунктир — дата решения.')
         st.plotly_chart(fig, width='stretch', key=f'{prefix}_timeline')
-    st.download_button('Полный разбор примера (Markdown): объяснения, альтернативы, недельные таблицы',
-                       D.report_md(s, c, title), f"{s.get('id', 'plan')}_razbor.md", 'text/markdown', key=f'{prefix}_md')
+    if order_id is None:
+        st.download_button('Полный разбор примера (Markdown): объяснения, альтернативы, недельные таблицы',
+                           D.report_md(s, c, title), f"{s.get('id', 'plan')}_razbor.md", 'text/markdown', key=f'{prefix}_md')
 
 
 def weekly_tab(scenario, result, prefix='main'):
     if not result:
+        plan_passport(scenario)
         st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
         return
-    st.subheader('Исходный план и корректировка')
-    plan_overview(scenario, result, prefix)
-    weekly_section(scenario, result, prefix)
+    st.subheader('План: '+scenario.get('title','План оператора'))
+    ids=[o['id'] for o in scenario['orders']]
+    names={n['id']:n['name'] for n in scenario['nodes']}
+    labels={o['id']:f"Заявка {o['id']}: {o.get('cargo_name',o['cargo'])} → {names[o['destination']]}" for o in scenario['orders']}
+    key=f'{prefix}_order_scope'
+    if st.session_state.get(key) not in [None,*ids]:
+        st.session_state.pop(key,None)
+    oid=st.selectbox('Что разбираем', [None,*ids],key=key,
+                     format_func=lambda value:'Весь план: все заявки выбранного сценария' if value is None else labels[value])
+    plan_overview(scenario,result,prefix,order_id=oid)
 
 
-def weekly_section(scenario, result, prefix):
-    st.markdown('##### Недельный план')
-    which = st.radio('План', ['Корректировка', 'Исходный план'], horizontal=True, key=f'{prefix}_weekly_variant',
-                     label_visibility='collapsed')
+def weekly_section(scenario, result, prefix, order_id=None):
+    st.markdown('##### 3. Недельный график: было → стало')
+    metric=st.radio('Что сравнить по неделям',['Прибытие получателю','Отправки от поставщика'],horizontal=True,
+                     key=f'{prefix}_weekly_metric')
+    st.dataframe(PC.weekly_comparison(scenario,result,'arrived' if metric=='Прибытие получателю' else 'sent',order_id),
+                 hide_index=True,width='stretch')
+    st.caption('В каждой клетке: тонны исходного плана → тонны корректировки. Прибытие считается только у '
+               'конечного получателя, отправка — только от исходного поставщика; перегрузки не удваивают объём. '
+               'Неделя — 7 дней после даты решения; последняя неделя может быть короче.')
+    with st.expander('Подробные плечи: какой вариант выгрузить'):
+        which = st.radio('Вариант', ['Корректировка', 'Исходный план'], horizontal=True, key=f'{prefix}_weekly_variant')
     res = result['proposal'] if which == 'Корректировка' else result['baseline']
-    st.dataframe(D.weekly_grid(scenario, res), hide_index=True, width='stretch')
-    st.caption('В клетке — сколько тонн уходит из пункта отправления за неделю: 🚢 река, ✈️ авиация, 🚚 зимник.')
     weekly = W.weekly(scenario, res, _reasons(scenario, result) if which == 'Корректировка' else {})
     diff = W.plan_diff(result['baseline'], result['proposal'])
     cards = W.explain(scenario, result)
+    if order_id is not None:
+        weekly=weekly[weekly['Заказ']==order_id]
+        if len(diff):diff=diff[diff['Заказ']==order_id]
+        cards=[card for card in cards if card['order_id']==order_id]
     with st.expander('Подробно: недельная таблица по плечам, изменения по партиям, объяснение каждого изменения'):
         st.dataframe(weekly, hide_index=True, width='stretch')
-        if result['proposal'].get('trips'):
+        if order_id is None and result['proposal'].get('trips'):
             st.markdown('*Целые рейсы (MILP)*')
             st.dataframe(pd.DataFrame(result['proposal']['trips']), hide_index=True)
         st.markdown('*Изменения по партиям*')
         st.dataframe(diff, hide_index=True, width='stretch') if len(diff) else st.caption('Корректировка совпадает с исходным планом.')
         for card in cards:
             _card(card)
-    sf = W.shortfall(scenario, result)
-    export = dict(as_of=scenario['as_of'], scenario=scenario.get('title'), status=result['proposal']['status'],
-                  summary=W.compare_table(result).to_dict('records'), weekly=weekly.to_dict('records'),
+    sf = W.shortfall(scenario, result) if order_id is None else None
+    status=(result['proposal']['status'] if order_id is None else
+            'order_complete' if PC.order_metrics(scenario,result,order_id)['complete'] else 'order_incomplete')
+    export = dict(as_of=scenario['as_of'], scenario=scenario.get('title'), status=status,
+                  scenario_status=result['proposal']['status'],
+                  scope=order_id or 'whole_plan',
+                  summary=(W.compare_table(result).to_dict('records') if order_id is None else
+                           {variant:next(o for o in result[variant]['orders'] if o['order_id']==order_id)
+                            for variant in ('baseline','proposal')}), weekly=weekly.to_dict('records'),
                   changes=diff.to_dict('records'), explanations=cards, shortfall=sf,
                   input_hash=result['proposal']['input_hash'], calculation_hash=result['calculation_hash'])
     a, b = st.columns(2)
@@ -442,6 +490,8 @@ def _cached_experiment(path, scenario_sha256, engine_sha256):
 
 def experiments_tab():
     st.subheader('Три примера: одни и те же заявки, разные условия')
+    st.info('Здесь разбираются три готовых учебных плана. Они имеют собственные названия и параметры '
+            'и не заменяют выбранный слева сценарий. Во всех трёх используется один шаблон разбора.')
     st.caption('Пять заявок на Яне и Индигирке; исходный план составлен 27.08.2026, новые условия пришли 31.08.2026. '
                'Объёмы, запасы, мощности и тарифы (кроме авиатарифа) — синтетические. Сборка — scripts/build_experiments.py.')
     runs = {}
@@ -473,7 +523,6 @@ def experiments_tab():
         s, c = runs[name]
         with tab:
             plan_overview(s, c, prefix=f'exp{i}', title=name)
-            weekly_section(s, c, prefix=f'exp{i}')
             with st.expander('Исходные данные примера'):
                 frames = PIO.frames(s)
                 for sheet in ('Поставки', 'Получатели', 'Плечи'):

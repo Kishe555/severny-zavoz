@@ -35,6 +35,8 @@ def render(planner_page=None, embedded=False):
         st.download_button('Скачать сведения о закупках', json.dumps(p['procurements'], ensure_ascii=False, indent=2),
                            'energotranssnab_procurements.json', 'application/json', key='ets_procurements')
     with examples:
+        st.info('Разбираем отдельный учебный план снабжения «Энерготрансснаба». Он не зависит от выбора слева, '
+                'пока вы не нажмёте «Открыть этот пример в планировщике».')
         s, c = PV._run_experiment(str(O.DEMO_PATH))
         st.warning('СИНТЕТИЧЕСКИЙ ПРИМЕР: 4 модельных получателя, 9 940 т. '
                    'Массы, сроки, тарифы, объекты, расход и ограничения заданы для проверки модели. '
@@ -55,7 +57,6 @@ def render(planner_page=None, embedded=False):
         svg = route_diagram_svg(s, c, oid)
         st.image(svg, width='stretch')
         st.download_button('Скачать схему (SVG)', svg, f'{oid}_routes.svg', 'image/svg+xml', key='ets_route_svg')
-        PV.weekly_section(s, c, 'ets_shipments')
         with st.expander('Договоры и состав тарифов'):
             st.dataframe(O.tariff_table(s), hide_index=True, width='stretch')
             st.caption('Признак включённой обработки исключает её повторное начисление. '
