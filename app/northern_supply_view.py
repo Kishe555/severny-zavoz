@@ -16,6 +16,7 @@ from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_
 from okno import northern_conditions as conditions
 from okno import recommendations
 from okno import navigation_view as nav
+from okno import river_graph
 from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 
@@ -120,6 +121,53 @@ def navigation_section(scenario):
                 elif v['actual']:st.caption(f"Прогноз не видел мелководья; по факту ниже {lim} м с {v['actual']:%d.%m}.")
 
 
+def graph_figure(g):
+    fig=go.Figure()
+    for e in g['edges']:
+        lat,lon=zip(*e['path']);color=river_graph.STATUS.get(e['status'],'#8a8f98')
+        hover=f"<b>{e['name']}</b><br>Состояние: {e['status']}<br>"+'<br>'.join(e['lines'])+f"<br><i>{e['basis']}</i>"
+        fig.add_trace(go.Scattergeo(lat=lat,lon=lon,mode='lines',line=dict(width=6,color=color),hoverinfo='text',
+                                    text=[hover]*len(lat),showlegend=False,name=e['name']))
+        mid=len(e['path'])//2;a,b=e['path'][max(mid-1,0)],e['path'][mid]
+        pos={'lena_down':'middle right','sea_yana':'top center','yana_river':'middle left','sea_indigirka':'top center',
+             'indigirka_river':'middle right'}.get(e['id'],'middle right')
+        la,lo=((a[0]+b[0])/2,(a[1]+b[1])/2) if e['id']!='lena_down' else (68.2,127.3)
+        fig.add_trace(go.Scattergeo(lat=[la],lon=[lo],mode='text',text=[f"<b>{e['status']}</b>"],textposition=pos,
+                                    textfont=dict(size=12,color='#1f2328'),hoverinfo='skip',showlegend=False))
+    n=g['nodes']
+    fig.add_trace(go.Scattergeo(lat=[x['lat'] for x in n],lon=[x['lon'] for x in n],mode='markers+text',
+                                marker=dict(size=10,color='#283845',line=dict(width=2,color='white')),
+                                text=[x['name'] for x in n],textfont=dict(size=12,color='#283845'),
+                                textposition=[{'tiksi':'middle left','nizhneyansk':'top right','ust_kuyga':'middle right',
+                                               'chokurdakh':'middle right','belaya_gora':'middle left','yakutsk':'middle right'}.get(x['id'],'top center') for x in n],
+                                hoverinfo='text',name='пункты',showlegend=True))
+    c=list(g['critical'].values())
+    fig.add_trace(go.Scattergeo(lat=[x[1] for x in c],lon=[x[2] for x in c],mode='markers',
+                                marker=dict(size=11,symbol=['diamond' if x[3]=='глубина' else 'triangle-up' for x in c],
+                                            color='white',line=dict(width=2,color='#283845')),
+                                text=[x[0] for x in c],hoverinfo='text',name='критические точки (◆ глубина, ▲ лёд)',showlegend=True))
+    for label,color in river_graph.LEVELS:
+        fig.add_trace(go.Scattergeo(lat=[None],lon=[None],mode='lines',line=dict(width=6,color=color),name=label,showlegend=True))
+    fig.update_geos(projection_type='conic conformal',projection_parallels=[66,72],lataxis_range=[66.3,73.6],
+                    lonaxis_range=[123,153],showland=True,landcolor='#f4f1ea',showocean=True,oceancolor='#e3edf5',
+                    showrivers=True,rivercolor='#9cc3df',riverwidth=1,showlakes=True,lakecolor='#e3edf5',
+                    showcountries=False,showcoastlines=True,coastlinecolor='#b8c4cf',resolution=50)
+    fig.update_layout(height=560,margin=dict(l=0,r=0,t=10,b=0),legend=dict(orientation='h',y=-.02,font=dict(size=11)))
+    return fig
+
+
+def graph_section(scenario):
+    g=river_graph.graph(scenario)
+    if not g:return
+    st.subheader(f"Участки пути на {g['as_of']:%d.%m}: что пройдёт в ближайшие {river_graph.HORIZON} суток")
+    st.caption('Узлы — пункты, рёбра — плечи пути судна (схема, не фарватер). Состояние ребра даёт критическая точка его типа: '
+               'глубина — прогноз по расходу у перекатов (◆), лёд — пороги гидропоста и погода пункта (▲). '
+               'Бары прогнозом не покрыты — по опубликованным датам; Лена — транзит из Якутска по реестру навигации (Якутск и пост Индигирский — южнее края карты). '
+               'Наведите на ребро — почему такое состояние.')
+    st.plotly_chart(graph_figure(g),width='stretch',key='river_graph')
+    st.dataframe(river_graph.table(g),hide_index=True,width='stretch')
+
+
 def bulletin_section(scenario):
     lim=nav.thresholds(scenario,'Яна')['loaded'];issue=date(2026,9,20)
     c=nav.bulletin_check(issue,lim);b=nav.bulletins()
@@ -195,8 +243,10 @@ def retro_tab(scenario):
         f"авиация не понадобилась: меньше сорванных обещаний перевозчикам и получателям.")
 
 
-BUNDLED={'Лена: Жатай и Сангар (демо 2023)':ROOT/'data/northern_supply/lena_demo.json',
-         'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+# Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
+FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
+BUNDLED={**FOCUS,**ARCHIVE}
 
 
 def _reset_dates():
@@ -214,7 +264,10 @@ def render():
         st.subheader('Северный завоз')
         seed=st.session_state.get('case_upload_seed',0)
         use_demo=st.checkbox('Готовый сценарий',True,key='case_use_demo')
-        bundled=st.selectbox('Сценарий',list(BUNDLED),key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
+        show_archive=st.checkbox('Показать архивный сценарий Лены',False,key='case_show_archive')
+        options=list(BUNDLED) if show_archive else list(FOCUS)
+        if st.session_state.get('case_bundled') not in options:st.session_state.pop('case_bundled',None)
+        bundled=st.selectbox('Сценарий',options,key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
         file=None
         if not use_demo:file=st.file_uploader('Сценарий JSON',type=['json'],key=f'case_scenario_{seed}')
         try:
@@ -264,7 +317,7 @@ def render():
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
-    tabs=st.tabs(['План и корректировка','Ретро-проверка','М1 и наблюдения М2','Данные и обновление','Отчёт'])
+    tabs=st.tabs(['План и корректировка','Ретро-проверка','Архив: Лена (М1, М2)','Данные и обновление','Отчёт'])
     with tabs[3]:
         st.subheader('Входные данные и исходные допущения')
         st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
@@ -348,6 +401,7 @@ def render():
                        'неизбежную недопоставку и расходы. М3 может переносить неисполненные отправки и выбирать совместимые плечи. '
                        'Оба варианта используют одинаковые тарифы, допуски и общие мощности.')
             navigation_section(scenario)
+            graph_section(scenario)
             st.subheader('Исходный план и корректировка на карте')
             components.html(map_html(scenario,a,b),height=405,scrolling=False)
             st.caption('Синий пунктир — исходный план с реактивным довозом; зелёный — М3. '

@@ -10,8 +10,20 @@ class NorthernSupplyUITests(unittest.TestCase):
     def app(self):
         return AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app/northern_dashboard.py'),default_timeout=90).run()
 
-    def test_initial_demo_runs_real_model_and_outputs_comparison(self):
+    def lena(self):
+        # Сценарий Лены скрыт в архив: включаем показ архива и выбираем его явно.
         app=self.app()
+        app.checkbox(key='case_show_archive').check().run()
+        app.selectbox(key='case_bundled').set_value('Лена: Жатай и Сангар (архив, демо 2023)').run()
+        return app.button(key='case_run').click().run()
+
+    def test_default_scenario_is_yana_and_lena_is_hidden(self):
+        app=self.app()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key='case_bundled').options,['Яна и Индигирка: навигация 2026'])
+
+    def test_initial_demo_runs_real_model_and_outputs_comparison(self):
+        app=self.lena()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         self.assertIn('синтетические',app.warning[0].value.lower())
@@ -31,7 +43,7 @@ class NorthernSupplyUITests(unittest.TestCase):
         self.assertIsNone(app.session_state['case_result']['savings_rub'])
 
     def test_caution_requires_basis_and_never_uses_level_as_depth(self):
-        app=self.app()
+        app=self.lena()
         app.checkbox(key='case_policy').check().run()
         self.assertFalse(app.exception)
         self.assertTrue(app.button(key='case_run').disabled)
