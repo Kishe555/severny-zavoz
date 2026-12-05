@@ -20,7 +20,9 @@ class NorthernSupplyUITests(unittest.TestCase):
     def test_default_scenario_is_yana_and_lena_is_hidden(self):
         app=self.app()
         self.assertFalse(app.exception)
-        self.assertEqual(app.selectbox(key='case_bundled').options,['Яна и Индигирка: навигация 2026'])
+        options=app.selectbox(key='case_bundled').options
+        self.assertEqual(options[0],'Яна и Индигирка: навигация 2026')
+        self.assertFalse(any('Лена' in o for o in options))
 
     def test_initial_demo_runs_real_model_and_outputs_comparison(self):
         app=self.lena()

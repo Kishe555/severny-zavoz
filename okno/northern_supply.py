@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import linprog
+from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 from scipy.sparse import coo_matrix
 
 from .economic_planner import solve_service_first
@@ -23,6 +23,15 @@ from .economic_planner import solve_service_first
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / 'data/northern_supply/lena_demo.json'
 EPS = 1e-6
+MAX_HORIZON = 70  # суток; результат выдаётся и по неделям (okno/planner_weekly.py)
+CALENDAR_KINDS = ('official', 'forecast', 'observed', 'synthetic')
+
+
+def row_kind(r):
+    """Вид строки календаря. Строки модели навигации — прогноз; без явного вида прочие — опубликованные условия."""
+    if r.get('kind'):
+        return r['kind']
+    return 'forecast' if str(r.get('source', '')).startswith('Модель') else 'official'
 
 
 def engine_fingerprint():
@@ -51,10 +60,10 @@ def validate(scenario):
     if day(s['as_of']) < day(s['base_date']):
         raise ValueError('Решение предшествует начальному состоянию')
     h = s['horizon_days']
-    if isinstance(h, bool) or not isinstance(h, int) or not 1 <= h <= 21:
-        raise ValueError('Горизонт должен быть целым числом от 1 до 21 суток')
-    if not 1 <= len(s['orders']) <= 20 or not 1 <= len(s['nodes']) <= 20 or not 1 <= len(s['routes']) <= 30:
-        raise ValueError('Размер пилота: 1–20 заявок, 1–20 узлов, 1–30 связей')
+    if isinstance(h, bool) or not isinstance(h, int) or not 1 <= h <= MAX_HORIZON:
+        raise ValueError(f'Горизонт должен быть целым числом от 1 до {MAX_HORIZON} суток')
+    if not 1 <= len(s['orders']) <= 30 or not 1 <= len(s['nodes']) <= 30 or not 1 <= len(s['routes']) <= 40:
+        raise ValueError('Размер пилота: 1–30 заявок, 1–30 узлов, 1–40 связей')
     for name in ('nodes', 'routes', 'orders', 'execution'):
         values = [r['id'] for r in s.get(name, [])]
         if len(values) != len(set(values)):
@@ -76,6 +85,11 @@ def validate(scenario):
             raise ValueError('Длительность плеча — целое число 1–14 суток')
         for k in ('capacity_t_day', 'transport_rub_t', 'transfer_rub_t'):
             finite(r[k], k)
+        if ('trip_capacity_t' in r) != ('trip_fixed_rub' in r):
+            raise ValueError(f"{r['id']}: для целых рейсов нужны и вместимость рейса, и фиксированная стоимость рейса")
+        if 'trip_capacity_t' in r:
+            finite(r['trip_capacity_t'], 'Вместимость рейса, т', positive=True)
+            finite(r['trip_fixed_rub'], 'Фиксированная стоимость рейса, руб./рейс')
         if r['mode'] == 'river':
             for k in ('empty_draft_m', 'loaded_draft_m', 'under_keel_m'):
                 finite(r[k], k)
@@ -101,6 +115,9 @@ def validate(scenario):
             cursor = routes[rid]['destination']
         if not o['planned_route'] or cursor != o['destination']:
             raise ValueError('Исходный маршрут не заканчивается у получателя')
+        modes = o.get('allowed_modes')
+        if modes and any(routes[rid]['mode'] not in modes for rid in o['planned_route']):
+            raise ValueError(f"{o['id']}: исходный маршрут использует недопустимый для груза вид транспорта")
         if not set(o.get('emergency_routes', [])) <= routes.keys():
             raise ValueError('Неизвестный резервный участок')
     inv_keys = []
@@ -127,6 +144,11 @@ def validate(scenario):
         finite(r['capacity_t'], 'Суточная мощность')
         if r.get('depth_m') is not None:
             finite(r['depth_m'], 'Глубина')
+        if r.get('kind') is not None and r['kind'] not in CALENDAR_KINDS:
+            raise ValueError(f"Вид строки календаря: {', '.join(CALENDAR_KINDS)}")
+        delay = r.get('delay_days', 0)
+        if type(delay) is not int or not 0 <= delay <= 14:
+            raise ValueError('Задержка движения — целое число 0–14 суток')
         if r['confirmed'] and not str(r['source']).strip():
             raise ValueError('Для подтверждения нужно основание')
     for r in s.get('execution', []):
@@ -203,21 +225,35 @@ def prepare_state(s):
 def capacities(s, *, level_policy=None, weather_capacity=None):
     """Independent dated depths/permits; optional M1 is a caution policy only."""
     as_of = day(s['as_of']); dates = [as_of+timedelta(days=i+1) for i in range(s['horizon_days'])]
-    rows = {}
+    rows = {}; official = {}
     for r in sorted(s['calendar'], key=lambda r: r['published_on']):
         if day(r['published_on']) <= as_of:
-            rows[(r['route_id'], day(r['date']))] = r
+            key = (r['route_id'], day(r['date']))
+            rows[key] = r
+            if row_kind(r) != 'forecast':
+                official[key] = r
     result = {}; audit = []
     for route in s['routes']:
         for d in dates:
             cap = route['capacity_t_day']; reasons = []; evidence = []; published=[]
-            for offset in range(route['duration_days']):
+            first = rows.get((route['id'], d))
+            delay = int(first.get('delay_days', 0)) if first else 0
+            duration = route['duration_days'] + delay
+            if delay:
+                reasons.append(f'Движение дольше на {delay} сут: {first["source"]}')
+            for offset in range(duration):
                 current = d+timedelta(days=offset); r = rows.get((route['id'], current))
+                hard = official.get((route['id'], current))
+                if hard is not None and hard['closed']:
+                    # Официальное закрытие не отменяется прогнозом улучшения, опубликованным позже.
+                    cap = 0.; evidence.append(hard['source']); published.append(hard['published_on'])
+                    reasons.append('Закрытие участка: официальное, прогноз его не отменяет' if row_kind(hard) == 'official' else 'Закрытие участка по условиям сценария')
+                    continue
                 if r is None or not r['confirmed']:
                     cap = 0.; reasons.append('Нет известного подтверждения на весь период плеча'); continue
                 evidence.append(r['source']);published.append(r['published_on'])
                 if r['closed']:
-                    cap = 0.; reasons.append('Закрытие / ограничение участка'); continue
+                    cap = 0.; reasons.append('Закрытие по прогнозу' if row_kind(r) == 'forecast' else 'Закрытие / ограничение участка'); continue
                 cap = min(cap, r['capacity_t'])
                 if route['mode'] == 'river':
                     depth = r.get('depth_m')
@@ -232,7 +268,7 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                         prediction = level_policy['lower_cm'].get(current.isoformat())
                         if prediction is None or prediction <= level_policy['threshold_cm']:
                             cap = 0.; reasons.append('Политика предосторожности М1 / нет прогноза')
-            arrival = d+timedelta(days=route['duration_days'])
+            arrival = d+timedelta(days=duration)
             if arrival > dates[-1]:
                 cap = 0.; reasons.append('Прибытие за горизонтом')
             if weather_capacity is not None:
@@ -246,16 +282,16 @@ def capacities(s, *, level_policy=None, weather_capacity=None):
                         reasons.append('Мощность грузовых операций по погоде')
             result[(route['id'], d)] = max(0., cap)
             audit.append(dict(route_id=route['id'], date=d.isoformat(), arrival=arrival.isoformat(),
-                              capacity_t=max(0., cap), reason='; '.join(dict.fromkeys(reasons)) or 'Введённые условия соблюдены',
+                              duration_days=duration, capacity_t=max(0., cap), full_capacity_t=route['capacity_t_day'], reason='; '.join(dict.fromkeys(reasons)) or 'Введённые условия соблюдены',
                               source='; '.join(dict.fromkeys(evidence)),known_on=max(published,default=None)))
     return result, audit
 
 
 class _LP:
     def __init__(self):
-        self.cost=[]; self.upper=[]; self.eq=[]; self.rhs=[]; self.ub=[]; self.limits=[]
-    def var(self, cost=0., upper=np.inf):
-        i=len(self.cost); self.cost.append(cost); self.upper.append(upper); return i
+        self.cost=[]; self.upper=[]; self.eq=[]; self.rhs=[]; self.ub=[]; self.limits=[]; self.integer=[]
+    def var(self, cost=0., upper=np.inf, integer=False):
+        i=len(self.cost); self.cost.append(cost); self.upper.append(upper); self.integer.append(integer); return i
     def equality(self, row, rhs):
         self.eq.append(row); self.rhs.append(rhs)
     def inequality(self, row, bound):
@@ -267,6 +303,13 @@ class _LP:
                 if value: rr.append(i); cc.append(j); vv.append(value)
         return coo_matrix((vv,(rr,cc)),shape=(len(rows),len(self.cost))).tocsr()
     def solve(self, objective, upper):
+        if any(self.integer):
+            # Целые рейсы с фиксированной стоимостью: та же постановка, MILP (HiGHS).
+            cons=[LinearConstraint(self.matrix(self.eq),np.array(self.rhs),np.array(self.rhs))]
+            if self.ub: cons.append(LinearConstraint(self.matrix(self.ub),-np.inf,np.array(self.limits)))
+            return milp(objective,constraints=cons,integrality=np.array(self.integer,dtype=int),
+                        bounds=Bounds(np.zeros(len(self.cost)),np.asarray(upper,dtype=float)),
+                        options=dict(time_limit=60,mip_rel_gap=1e-6))
         return linprog(objective,A_eq=self.matrix(self.eq),b_eq=np.array(self.rhs),
                        A_ub=self.matrix(self.ub) if self.ub else None,
                        b_ub=np.array(self.limits) if self.ub else None,
@@ -278,29 +321,41 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
     dates=[as_of+timedelta(days=i+1) for i in range(h)]
     nodes={n['id']:n for n in s['nodes']}; routes={r['id']:r for r in s['routes']}
     cap,audit=capacities(s,level_policy=level_policy,weather_capacity=weather_capacity)
-    lp=_LP(); x={}; inv={}; back={}; gap={}; parts={}; planned={}
+    dur={(a['route_id'],day(a['date'])):a['duration_days'] for a in audit}
+    lp=_LP(); x={}; inv={}; back={}; gap={}; parts={}; planned={}; xdur={}; planned_window={}
     for o in s['orders']:
         depart=day(o['planned_departure'])
+        window=0
         for rid in o['planned_route']:
             planned[(o['id'],rid)]=depart; depart+=timedelta(days=routes[rid]['duration_days'])
+            # Окно исполнения плана по мощности: дни отправки этого плеча и всех предыдущих плюс сутки запаса.
+            window+=math.ceil(o['quantity_t']/max(routes[rid]['capacity_t_day'],EPS)-EPS)+1
+            planned_window[(o['id'],rid)]=window
         for nid,n in nodes.items():
             for t in range(h):
                 inv[(o['id'],nid,t)]=lp.var(n['holding_rub_t_day']+n['idle_rub_t_day'])
         for rid,r in routes.items():
             if o['cargo'] not in r['allowed_cargo'] or r['origin']==o['destination'] or r['destination']==o['origin']:
                 continue
+            if o.get('allowed_modes') and r['mode'] not in o['allowed_modes']:
+                continue
             if baseline and rid not in set(o['planned_route']+o.get('emergency_routes',[])):
                 continue
             for t,d in enumerate(dates):
-                if t+r['duration_days']>=h or cap[(rid,d)]<=EPS:
+                if t+dur[(rid,d)]>=h or cap[(rid,d)]<=EPS:
                     continue
                 if baseline and r['origin']==o['origin'] and d < day(o['planned_departure']):
                     continue
-                changed = planned.get((o['id'],rid)) != d
+                start = planned.get((o['id'],rid))
+                if start is not None and s.get('plan_split_by_capacity'):
+                    # Партия идёт несколько дней подряд по суточной мощности плеча — это исполнение плана, а не его изменение.
+                    changed = not (start <= d < start+timedelta(days=planned_window[(o['id'],rid)]))
+                else:
+                    changed = start != d
                 revision = o['change_rub_t'] if changed else 0.
                 components=dict(transport=r['transport_rub_t'],transfer=r['transfer_rub_t'],revision=revision)
                 idx=lp.var(sum(components.values()),cap[(rid,d)])
-                x[(o['id'],rid,t)]=idx; parts[idx]=components
+                x[(o['id'],rid,t)]=idx; parts[idx]=components; xdur[idx]=dur[(rid,d)]
     groups={1:[],2:[]}; deadline_groups={1:[],2:[]}
     for entry in s['inventory']:
         n,c=entry['node'],entry['cargo']; cfg=nodes[n]
@@ -326,13 +381,19 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
                     if other!=oid: continue
                     r=routes[rid]
                     if r['origin']==nid and k==t: row[idx]=row.get(idx,0)+1
-                    if r['destination']==nid and k+r['duration_days']==t: row[idx]=row.get(idx,0)-1
+                    if r['destination']==nid and k+xdur[idx]==t: row[idx]=row.get(idx,0)-1
                 rhs=state['injections'][(oid,nid,d)]+(state['freight'][(oid,nid)] if t==0 else 0)
                 lp.equality(row,rhs)
+    trips={}
     for rid in routes:
         for t,d in enumerate(dates):
             row={idx:1 for (oid,r,k),idx in x.items() if r==rid and k==t}
             if row: lp.inequality(row,cap[(rid,d)])
+            if row and 'trip_capacity_t' in routes[rid]:
+                size=routes[rid]['trip_capacity_t']
+                n=lp.var(routes[rid]['trip_fixed_rub'],math.ceil(cap[(rid,d)]/size-EPS),integer=True)
+                trips[(rid,t)]=n
+                lp.inequality({**row,n:-size},0)
     for nid,n in nodes.items():
         for t,d in enumerate(dates):
             storage={inv[(o['id'],nid,t)]:1 for o in s['orders']}; constant=0.
@@ -350,7 +411,7 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
             for (oid,rid,k),idx in x.items():
                 r=routes[rid]
                 if r['origin']==nid and k==t: handling[idx]+=1
-                if r['destination']==nid and k+r['duration_days']==t: handling[idx]+=1
+                if r['destination']==nid and k+xdur[idx]==t: handling[idx]+=1
             fixed=sum(q for (oid,node,when),q in state['injections'].items() if node==nid and when==d)
             if handling or fixed:
                 if fixed>n['handling_capacity_t_day']+EPS:
@@ -372,16 +433,23 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
         service[name]=shortfall
     result=lp.solve(objective,upper)
     if not result.success: raise RuntimeError(f'М3: {result.message}')
-    values=np.maximum(result.x,0); movements=[]; costs=dict(transport=0.,transfer=0.,storage=0.,idle=0.,revision=0.)
+    values=np.maximum(result.x,0); movements=[]; costs=dict(transport=0.,transfer=0.,storage=0.,idle=0.,revision=0.,trip_fixed=0.)
+    trip_rows=[]
+    for (rid,t),n in trips.items():
+        count=int(round(values[n]))
+        if count:
+            costs['trip_fixed']+=count*routes[rid]['trip_fixed_rub']
+            trip_rows.append(dict(route_id=rid,departure=dates[t].isoformat(),trips=count,
+                                  fixed_rub=count*routes[rid]['trip_fixed_rub'],trip_capacity_t=routes[rid]['trip_capacity_t']))
     for (oid,rid,t),idx in x.items():
         q=float(values[idx])
         if q<=EPS: continue
         r=routes[rid]
         for name,price in parts[idx].items(): costs[name]+=q*price
         movements.append(dict(order_id=oid,route_id=rid,origin=r['origin'],destination=r['destination'],mode=r['mode'],
-                              departure=dates[t].isoformat(),arrival=(dates[t]+timedelta(days=r['duration_days'])).isoformat(),
+                              departure=dates[t].isoformat(),arrival=(dates[t]+timedelta(days=xdur[idx])).isoformat(),
                               quantity_t=q,cost_rub=q*sum(parts[idx].values()),locked=False,
-                              changed=planned.get((oid,rid))!=dates[t]))
+                              changed=parts[idx]['revision']>0 or (oid,rid) not in planned))
     inventory=[]
     for nid,n in nodes.items():
         for t,d in enumerate(dates):
@@ -420,7 +488,8 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
                 total_cost_rub=total+state['sunk_cost_rub'],service=service,
                 status='optimal' if sum(service.values())<EPS else 'optimal_with_unavoidable_shortfall',
                 movements=sorted(movements,key=lambda r:(r['departure'],r['order_id'],r['route_id'])),
-                locked_movements=state['locked'],orders=summaries,inventory=inventory,capacity=audit,
+                locked_movements=state['locked'],orders=summaries,trips=trip_rows,
+                formulation='MILP: целые рейсы с фиксированной стоимостью' if trips else 'LP: делимые тонны, без фиксированной стоимости рейса',inventory=inventory,capacity=audit,
                 delivered_t=sum(r['delivered_t'] for r in summaries),due_gap_t=sum(r['due_gap_t'] for r in summaries),
                 shortage_ton_days=sum(r['backlog_t'] for r in inventory),
                 air_t=sum(r['quantity_t'] for r in movements if r['mode']=='air'),

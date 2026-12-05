@@ -285,24 +285,27 @@ def ice_forecast(point, gauge_code, event, issue, use_gfs=False, exclude=None, a
     если таких не осталось, событие считается наступившим (reached).
     """
     issue = pd.Timestamp(issue).normalize()
-    year = issue.year if issue.month >= 9 else issue.year - 1
+    # Июль–август — до начала сезона (1 сентября): мороз ещё не набирался. Раньше такие выпуски
+    # ошибочно попадали в прошлый сезон и показывали «лёд уже начался».
+    year = issue.year if issue.month >= 7 else issue.year - 1
     before = analog_before or year
     s0 = season_start(year); end = s0 + pd.Timedelta(days=150); issue_day = (issue - s0).days
+    pre_season = issue < s0
     thresholds = ice_thresholds(gauge_code, event, before, exclude=exclude)
     T = temperature(point)
-    observed = T[s0:issue]
-    if len(observed) != issue_day + 1:
+    observed = T[s0:issue] if not pre_season else T.iloc[:0]
+    if not pre_season and len(observed) != issue_day + 1:
         raise ValueError(f'Нет фактической погоды до {issue.date()}')
     forecast = pd.Series(dtype=float)
-    if use_gfs:
+    if use_gfs and not pre_season:
         bias = gfs_bias(point, year)
         if bias is not None:  # без прошлых сезонов для поправки прогнозом GFS не пользуемся
             g = gfs(point)
             g = g[g.issue_date == issue].set_index('valid_date').temperature_2m_mean.sort_index()
             forecast = g[g.index > issue] - bias
-    so_far = _fdd(observed)[-1]
+    so_far = _fdd(observed)[-1] if len(observed) else 0.
     alive = thresholds[thresholds > so_far]
-    start_analog = issue + pd.Timedelta(days=len(forecast) + 1)
+    start_analog = s0 if pre_season else issue + pd.Timedelta(days=len(forecast) + 1)
     analogs = [y for y in sorted(set(T.index.year)) if y < before and y != exclude
                and season_start(y) >= T.index.min()]
     hits = []

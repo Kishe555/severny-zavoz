@@ -17,6 +17,9 @@ from okno import northern_conditions as conditions
 from okno import recommendations
 from okno import navigation_view as nav
 from okno import river_graph
+from okno import river_view as RV
+from okno.northern_supply import MAX_HORIZON
+from app import planner_view as PV
 from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 
@@ -244,7 +247,7 @@ def retro_tab(scenario):
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json'}
+FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',**PV.EXPERIMENTS}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 
@@ -282,7 +285,8 @@ def render():
         st.session_state.setdefault('case_as_of',pd.Timestamp(scenario['as_of']).date())
         st.session_state.setdefault('case_horizon',int(scenario['horizon_days']))
         scenario['as_of']=str(st.date_input('Дата решения',key='case_as_of'))
-        scenario['horizon_days']=st.slider('Горизонт, суток',1,21,key='case_horizon')
+        scenario['horizon_days']=st.slider('Горизонт, суток',1,MAX_HORIZON,key='case_horizon')
+        st.caption('Расчёт по дням, результат — и по неделям. Прогноз модели — 21 сут, дальше — сезонный сценарий.')
         uploads={}
         with st.expander('План и факт: импорт CSV'):
             st.caption('Заменяет выбранную таблицу сценария. Кодировка UTF-8; порядок столбцов — по шаблону.')
@@ -291,6 +295,17 @@ def render():
                 if obj:uploads[kind]=obj.getvalue()
         try:scenario=merge_tables(scenario,uploads)
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Импорт: {exc}');st.stop()
+        override=st.session_state.get('planner_override')
+        if override and override['base']==scenario.get('id'):
+            keep=scenario['as_of'],scenario['horizon_days'];scenario=dict(override['scenario']);scenario['as_of'],scenario['horizon_days']=keep
+            st.info('Используются данные со вкладки «Ввод данных».')
+        has_rifts=any(r['id'] in sum(RV.RIFTS.values(),()) for r in scenario['routes'])
+        use_model=st.checkbox('Подставить прогноз модели в условия перекатов',False,key='case_model_forecast',disabled=not has_rifts,
+                              help='Глубина перекатов Яны и Индигирки на дату решения: 1–21 сут — нижняя граница прогноза, '
+                                   'дальше — сезонный сценарий; закрытие — с 90 % даты льда. Официальные закрытия остаются в силе.')
+        if use_model and has_rifts:
+            try:scenario=RV.apply_model_forecast(scenario)
+            except (ValueError,KeyError,OSError) as exc:st.error(f'Прогноз: {exc}')
         st.divider()
         use_policy=st.checkbox('Политика предосторожности М1',False,key='case_policy')
         threshold=st.number_input('Порог уровня поста, см',value=-30.,disabled=not use_policy,key='case_threshold')
@@ -300,7 +315,7 @@ def render():
         speed=st.number_input('Предел ветра, м/с',min_value=.1,value=12.,disabled=not use_weather,key='case_speed')
         gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
         st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
-        st.caption('Потенциальный заказчик пилота — ПАО «ЛОРП» (речной перевозчик на Яне и Индигирке). Партнёрство и финансирование не подтверждены.')
+        st.caption('Потенциальный заказчик ПО — АО «Энерготрансснаб» (заказывает перевозки по Лене, Яне и Индигирке для «Сахаэнерго» и «Теплоэнергосервиса»). Договорённостей о внедрении нет.')
     st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
@@ -317,8 +332,8 @@ def render():
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
-    tabs=st.tabs(['План и корректировка','Ретро-проверка','Архив: Лена (М1, М2)','Данные и обновление','Отчёт'])
-    with tabs[3]:
+    tabs=st.tabs(['Яна','Индигирка','План и корректировка','Недельный план и объяснения','Сценарии','Ввод данных','Ретро-проверка','Архив: Лена (М1, М2)','Данные и обновление','Отчёт'])
+    with tabs[8]:
         st.subheader('Входные данные и исходные допущения')
         st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
                            'lena-scenario.json','application/json',key='case_download_scenario')
@@ -370,7 +385,7 @@ def render():
     context=hashlib.sha256(json.dumps(dict(scenario=scenario,policy=policy,weather=sorted((str(k),v) for k,v in (weather or {}).items()),
                                        use_weather=use_weather,provenance=provenance),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     result=st.session_state.get('case_result')
-    with tabs[0]:
+    with tabs[2]:
         a,b,c=st.columns(3)
         a.metric('Заявок',len(scenario['orders']));b.metric('Общий объём, т',f"{sum(o['quantity_t'] for o in scenario['orders']):g}")
         c.metric('Исполненных / начатых плеч',len([r for r in scenario['execution'] if r['reported_on']<=scenario['as_of']]))
@@ -383,6 +398,7 @@ def render():
                 with st.spinner('М3: сначала критические поставки, затем полные расходы…'):
                     result=calculate(scenario,policy,weather if use_weather else None,provenance)
                 st.session_state['case_result']=result;st.session_state['case_result_context']=context
+                PV.remember_version(scenario,result,'прогноз модели в условиях' if use_model else 'условия сценария')
             except (ValueError,RuntimeError,KeyError) as exc:
                 st.error(str(exc));result=None
         current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
@@ -476,10 +492,10 @@ def render():
             if st.button('Сохранить вариант для согласования',key='case_save_decision'):
                 try:identifier=save_decision(scenario,result,note);st.success('Сохранён вариант '+identifier+'. Фактическое исполнение не изменено.')
                 except (ValueError,OSError) as exc:st.error(str(exc))
-    with tabs[1]:
+    with tabs[6]:
         if nav.applies(scenario):retro_tab(scenario)
         else:st.info('Ретро-проверка подготовлена для сценария «Яна и Индигирка: навигация 2026».')
-    with tabs[2]:
+    with tabs[7]:
         st.subheader('М1: уровень Лены у Якутска, пост 3045')
         st.caption('Повторно используются веса CatBoost и летняя калибровка okno/low_water.py. '
                    'Горизонт — 1–7 суток; статистический порог не является навигационным ограничением.')
@@ -506,7 +522,7 @@ def render():
                 previews=[path.parent/name for name in snapshot.get('files',{}) if name.endswith('.png')]
                 if previews:st.image(str(previews[0]),caption='Сохранённый результат М2. Вода на снимке не подтверждает глубину и проход судна.')
         except (ValueError,OSError,KeyError) as exc:st.warning('М2: '+str(exc))
-    with tabs[4]:
+    with tabs[9]:
         if current:
             report=decision_report(scenario,result,meta)
             st.download_button('Скачать отчёт по решению',report,'lena-decision-report.md','text/markdown',key='case_report_download')
@@ -519,3 +535,14 @@ def render():
         st.caption('М1: okno/low_water.py и models/flood_m1_quantile. М2: okno/flood_m2.py. '
                    'М3: service-first из okno/economic_planner.py + okno/northern_supply.py. '
                    'Погода: okno/handling_wind.py. Измерения: okno/flood_observations.py.')
+    live=result if (result and current) else None
+    for i,river in ((0,'Яна'),(1,'Индигирка')):
+        with tabs[i]:
+            PV.river_tab(scenario,live,river)
+    with tabs[3]:
+        PV.weekly_tab(scenario,live)
+        PV.versions_section()
+    with tabs[4]:
+        PV.experiments_tab()
+    with tabs[5]:
+        PV.data_tab(scenario)
