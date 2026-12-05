@@ -8,13 +8,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from okno.northern_supply import load_scenario,compare,ROOT
 from okno.northern_supply_io import decision_report,csv_bytes
 from okno.northern_conditions import model_forecast,caution_policy
-from okno.supply_economics import load_demo_case
 
 
 def main():
     s=load_scenario();forecast,meta=model_forecast(s['as_of'])
     original=compare(s)
-    cases=[('Стресс-сценарий: закрытие участка и авиадовоз',original)]
+    cases=[('Демонстрационное ограничение на Лене',original)]
     no_closure=deepcopy(s)
     for row in no_closure['calendar']:row['closed']=False
     cases.append(('Без демонстрационного закрытия',compare(no_closure)))
@@ -30,8 +29,6 @@ def main():
     cases.append(('М1: политика оператора −30 см',compare(s,level_policy=caution_policy(forecast,-30),
                   condition_provenance={'threshold_basis':'СИНТЕТИЧЕСКАЯ политика для демонстрации','model':meta})))
     cases.append(('Неизвестная погода: отправки запрещены',compare(s,weather_capacity={})))
-    routine=load_demo_case();routine_result=compare(routine)
-    cases.append(('Обычное перепланирование без авиации',routine_result))
     for name,result in cases:
         for variant in ('baseline','proposal'):
             assert result[variant]['mass_balance_error_t']<1e-5,(name,'mass')
@@ -40,7 +37,6 @@ def main():
     assert cases[2][1]['savings_rub'] is None
     report=ROOT/'reports'
     (report/'lena_case_demo.md').write_text(decision_report(s,original,meta),encoding='utf-8')
-    (report/'lena_routine_demo.md').write_text(decision_report(routine,routine_result,meta),encoding='utf-8')
     (report/'lena_case_demo.json').write_text(json.dumps(original,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     forecast.to_csv(report/'lena_case_m1.csv',index=False)
     rows=[]

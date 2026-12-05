@@ -31,7 +31,7 @@ def solve_service_first(solve, objective, upper, terminal):
         if not service_result.success:
             raise RuntimeError(f'Economic service optimisation failed: {service_result.message}')
         shortfall = max(0., float(service_result.x[terminal]))
-        upper[terminal] = shortfall + 1e-7
+        upper[terminal] = shortfall + 1e-7*max(1., shortfall)  # относительный допуск для больших т·сут
         result = solve(objective, upper)
     if not result.success:
         raise RuntimeError(f'Economic cost optimisation failed: {result.message}')

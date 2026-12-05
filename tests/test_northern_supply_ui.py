@@ -40,6 +40,18 @@ class NorthernSupplyUITests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state['case_result']['conditions']['level_policy']['threshold_cm'],-30)
 
+    def test_switch_to_yana_2026_resets_date_and_recalculates(self):
+        app=self.app()
+        app.selectbox(key='case_bundled').set_value('Яна и Индигирка: навигация 2026').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(str(app.date_input(key='case_as_of').value),'2026-09-20')
+        self.assertEqual(app.slider(key='case_horizon').value,21)
+        app.button(key='case_run').click().run()
+        self.assertFalse(app.exception)
+        result=app.session_state['case_result']
+        self.assertEqual(result['proposal']['as_of'],'2026-09-20')
+        self.assertLess(result['proposal']['due_gap_t'],result['baseline']['due_gap_t'])
+
     def test_save_selected_variant_keeps_fact_unchanged(self):
         from okno import northern_supply_io as io
         with tempfile.TemporaryDirectory() as directory:

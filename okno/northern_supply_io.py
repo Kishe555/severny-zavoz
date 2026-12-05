@@ -10,7 +10,6 @@ import uuid
 
 from .flood_store import atomic_json
 from .northern_supply import ROOT, validate, engine_fingerprint
-from .supply_economics import planned_budget
 
 TABLE_FIELDS={
  'orders':['id','cargo','cargo_name','quantity_t','origin','destination','release_on','due_on','priority','planned_departure','planned_route','emergency_routes','change_rub_t'],
@@ -68,19 +67,11 @@ def csv_bytes(rows,fields=None):
 def decision_report(scenario,comparison,model_meta=None):
     a,b=comparison['baseline'],comparison['proposal']
     label='СИНТЕТИЧЕСКАЯ демонстрация — не план Росатома и не фактическая экономия' if scenario['synthetic'] else 'Расчёт по введённым данным оператора — фактический эффект не подтверждён'
-    budget=planned_budget(scenario)
-    lines=['# Северный завоз · Лена: отчёт по решению','',label,'',
+    lines=[f"# Северный завоз · {scenario.get('title') or 'сценарий'}: отчёт по решению",'',label,'',
            f"Дата решения: {scenario['as_of']}. Горизонт: {scenario['horizon_days']} суток.",
            f"SHA-256 входных данных: `{b['input_hash']}`.",'',
            f"SHA-256 расчёта с политикой и погодой: `{comparison['calculation_hash']}`.",'',
-           '## Что сравнивается','',
-           f"Справочная смета оставшейся перевозки и перегрузки по исходным плечам: {budget['remaining_transport_handling_rub']:,.2f} руб.",
-           budget['notice'],'',
-           'Без раннего перепланирования: даты начала не раньше плановых, исходные и заданные резервные плечи; '
-           'затем модель выбирает лучший доступный довоз. Это уже реакция на ограничения, а не цена первоначальной сметы.',
-           'М3 может перенести ещё не начатые отправки раньше и выбрать другие совместимые плечи. '
-           'Тарифы и известные условия одинаковы для двух вариантов.','',
-           '| Показатель | Без раннего перепланирования + довоз | Корректировка М3 |',
+           '| Показатель | Исходный план + реактивный довоз | Корректировка М3 |',
            '| --- | ---: | ---: |']
     metrics=[('Оставшиеся расходы, руб.','remaining_cost_rub'),('Уже понесённые расходы, руб.','sunk_cost_rub'),
              ('Доставлено с учётом факта, т','delivered_t'),('Не доставлено в срок, т','due_gap_t'),
@@ -93,8 +84,8 @@ def decision_report(scenario,comparison,model_meta=None):
     lines += ['','## Состав оставшихся расходов','','| Статья | Исходный | М3 |','| --- | ---: | ---: |']
     names=dict(transport='Перевозка',transfer='Перегрузка',storage='Хранение',idle='Ожидание / простой на тонну',revision='Изменение плана')
     lines += [f'| {names[k]} | {a["costs"][k]:,.2f} | {b["costs"][k]:,.2f} |' for k in names]
-    lines += ['','## Рекомендации и согласование','']
-    lines += [f"- {r['order_id']}: {r['reason']}. Требуется согласование: {'да' if r['requires_approval'] else 'нет изменений'}." for r in comparison['changes']]
+    from .recommendations import explain, markdown
+    lines += ['','## Рекомендации и почему они предложены','',markdown(explain(scenario,comparison))]
     if model_meta:
         lines += ['','## Переиспользованная М1','',f"Версия: {model_meta.get('version')}; пост 3045, Лена/Якутск.",
                   f"Обучение до {model_meta.get('train_until')}; калибровка {model_meta.get('calibration_year')}.",

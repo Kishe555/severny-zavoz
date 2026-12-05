@@ -1467,13 +1467,13 @@
   "same_service": true,
   "savings_eligible": true,
   "conditions": {
-    "engine_sha256": "f3d30266ebd16b2687bd406e77cf14c8f897bc117f30bc7fd02ac4c8a32aff20",
+    "engine_sha256": "7e7a886fed3ce80daf1fa61e6a03a4cbbbd397b4b45616d43b20d9621c3ac590",
     "level_policy": null,
     "weather_enabled": false,
     "weather_capacity": [],
     "provenance": {}
   },
-  "calculation_hash": "bf01a48267dd0762487a2851560aa44a6e2764504981035185ef21075e59fe00",
+  "calculation_hash": "c44fc80f728a14a7cdc705d48c9eb63fde3bf6f066ee73ba28b803ddfce2adae",
   "cost_difference_rub": 2732429.992246,
   "savings_rub": 2732429.992246,
   "savings_percent": 86.52855942170534,

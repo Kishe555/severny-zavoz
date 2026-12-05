@@ -1,23 +1,6 @@
 """Explain the supplied scenario's economics without changing the M3 objective."""
 from collections import defaultdict
-from .northern_supply import ROOT, load_scenario, prepare_state, validate
-
-DEMO_CASES = {
-    'routine': dict(title='Обычное перепланирование · 85 т', file='lena_routine.json',
-        description='Речные участки открыты в горизонте. Исходная схема медицинских грузов: '
-        'переправа → автомобиль → река. М3 проверяет, выгодно ли изменить ещё не начатые плечи '
-        'и распределение общих мощностей. Авиация остаётся резервом.'),
-    'stress': dict(title='Стресс-сценарий · закрытие участка и авиадовоз', file='lena_demo.json',
-        description='Прежний пример: поздняя отправка продовольствия, закрытие речного участка '
-        'с 21 августа и исходная авиация для медицинских грузов. Без раннего перепланирования '
-        'модель выбирает дорогой резерв, чтобы сохранить сроки. Это отдельное испытание устойчивости.'),
-}
-
-
-def load_demo_case(key='routine'):
-    if key not in DEMO_CASES:
-        raise ValueError('Неизвестный демонстрационный сценарий')
-    return load_scenario(ROOT / 'data/northern_supply' / DEMO_CASES[key]['file'])
+from .northern_supply import prepare_state, validate
 
 
 def planned_budget(scenario):
