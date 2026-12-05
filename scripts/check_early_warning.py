@@ -38,8 +38,8 @@ def actual_depth(rating, q, days):
     return pd.Series([float(rating.depth(q[d])) for d in days], index=days)
 
 
-def season(year):
-    rating = NF.ratings()[RIVER]
+def season(year, river=RIVER):
+    rating = NF.ratings()[river]
     q = NF.discharge(rating.point)
     years = NF.train_years(rating.point, f'{year}-09-01') if year == 2026 else NF.train_years(rating.point, None, exclude=year)
     first = pd.Timestamp(f'{year}-{WINDOW[0]}')

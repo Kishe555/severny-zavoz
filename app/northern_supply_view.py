@@ -247,7 +247,7 @@ def render():
         speed=st.number_input('Предел ветра, м/с',min_value=.1,value=12.,disabled=not use_weather,key='case_speed')
         gust=st.number_input('Предел порывов, м/с',min_value=.1,value=18.,disabled=not use_weather,key='case_gust')
         st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
-        st.caption('Потенциальный заказчик — АО «Росатом Арктика». Партнёрство и финансирование не подтверждены.')
+        st.caption('Потенциальный заказчик пилота — ПАО «ЛОРП» (речной перевозчик на Яне и Индигирке). Партнёрство и финансирование не подтверждены.')
     st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
     st.title('Поставки, запасы и корректировка плана')
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')

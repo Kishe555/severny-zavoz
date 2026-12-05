@@ -1,0 +1,5 @@
+"PointID"	"Code"	"Name"	"Lat"	"Long"	"X_Ease"	"Y_Ease"	"DArea"	"DArea_effective"	"Hydrozone"	"Source"	"Gauge_altitude"	"DistanceToOutlet"	"MinOfYear"	"MaxOfYear"	"CountOfYear"	"PercentOfCoverage"	"PercentOfCoverageByMonth"	"Notes"
+6293	3414 	Yana At Verkhoyansk	67.34	133.38	1819491	1719404	45300.00	45300.00	"Lena"	"SHI"	124.91	850.00	1936.00	2002.00	65.00	92	90	
+6302	3483 	Bytantay At Asar	68.62	134.12	1696835	1645496	40000.00	40000.00	"Lena"	"SHI"	79.74	20.00	1937.00	2002.00	63.00	97	97	
+6307	3507 	Algi At Algi (42 km up of the mouth)	64.40	142.00	1738057	2224611	17600.00	17600.00	"Lena"	"SHI"	593.83	42.00	1945.00	2002.00	55.00	100	95	
+6308	3518 	Nera At Nerskaya Truda	64.43	144.37	1642682	2291937	22300.00	22300.00	"Lena"	"SHI"	568.25	65.00	1944.00	2002.00	59.00	100	100	
