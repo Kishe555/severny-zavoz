@@ -122,4 +122,58 @@ def test_mixed_view_calculates_and_keeps_provenance_in_report():
     app=AppTest.from_string('from app.real_shipments_view import render\nrender()',default_timeout=45).run()
     app.button(key='mixed_run').click().run()
     assert not app.exception
-    assert any('Чувствительность к состоянию' in x.value for x in app.markdown)
+    assert any('3. Недельный график: было → стало' in x.value for x in app.markdown)
+    assert any('Поставка MIX-1' in x.value for x in app.markdown)
+    app.button(key='mixed_compare').click().run()
+    assert not app.exception
+    assert len(app.session_state['mixed_sensitivity']['rows'])==3
+
+
+def test_real_order_picker_keeps_the_calculation_and_scopes_maps():
+    app=AppTest.from_string('from app.real_shipments_view import render\nrender()',default_timeout=45).run()
+    assert not app.exception
+    app.selectbox(key='mixed_m3_order_scope').set_value('MIX-2').run()
+    assert not app.exception
+    assert any('Поставка MIX-2' in x.value for x in app.markdown)
+    assert not any('Поставка MIX-1' in x.value for x in app.markdown)
+    app.selectbox(key='mixed_condition').set_value('closed')
+    app.button(key='mixed_run').click().run()
+    assert not app.exception
+    assert any('Отправок нет.' in x.value for x in app.warning)
+    assert any('Первая отправка' in str(x.value) for x in app.dataframe)
+
+
+def test_retired_real_example_restores_the_demo_dates_not_just_its_name():
+    from pathlib import Path
+    from datetime import date
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app/northern_dashboard.py'),default_timeout=120)
+    app.session_state['case_bundled']='Яна: реальные объёмы 2015 + допущения'
+    app.session_state['case_as_of']=date(2015,5,25)
+    app.session_state['case_horizon']=42
+    app.run()
+    assert not app.exception
+    assert app.selectbox(key='case_bundled').value=='Яна и Индигирка: навигация 2026'
+    assert app.date_input(key='case_as_of').value.year==2026
+
+
+def test_real_tab_has_its_own_plan_and_does_not_change_the_main_scenario():
+    from pathlib import Path
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app/northern_dashboard.py'),default_timeout=120)
+    app.session_state['planner_main_tab']='Реальные поставки'
+    app.run()
+    assert not app.exception
+    assert app.selectbox(key='case_bundled').value=='Яна и Индигирка: навигация 2026'
+    assert app.selectbox(key='mixed_m3_order_scope')
+    assert not [b for b in app.button if b.key=='case_run']
+    app.selectbox(key='real_case').set_value(get_case('indigirka_2015')).run()
+    assert not app.exception
+    assert app.selectbox(key='case_bundled').value=='Яна и Индигирка: навигация 2026'
+
+
+def test_scenario_conditions_are_not_labelled_as_a_real_forecast():
+    from okno import plan_digest
+    s=R.mixed_scenario('indigirka_2015')
+    rows=plan_digest.conditions(s)
+    assert set(rows['Основание'])=={'СИНТЕТИЧЕСКОЕ'}
+    assert set(rows['Состояние'])=={'сценарные условия'}
+    assert all('_' not in plan_digest.label(s,o) for o in s['orders'])

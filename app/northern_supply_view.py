@@ -258,9 +258,7 @@ def retro_tab(scenario):
 
 
 # Фокус проекта — Яна и Индигирка. Сценарий Лены оставлен как архив и скрыт по умолчанию.
-FOCUS={'Яна: реальные объёмы 2015 + допущения':ROOT/'data/real_shipments/yana_2015_mixed_normal.json',
-       'Индигирка: реальные объёмы 2015 + допущения':ROOT/'data/real_shipments/indigirka_2015_mixed_normal.json',
-       'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
+FOCUS={'Яна и Индигирка: навигация 2026':ROOT/'data/northern_supply/yana_2026.json',O.DEMO_NAME:O.DEMO_PATH,**PV.EXPERIMENTS}
 ARCHIVE={'Лена: Жатай и Сангар (архив, демо 2023)':ROOT/'data/northern_supply/lena_demo.json'}
 BUNDLED={**FOCUS,**ARCHIVE}
 
@@ -282,7 +280,14 @@ def render():
         use_demo=st.checkbox('Готовый сценарий',True,key='case_use_demo')
         show_archive=st.checkbox('Показать архивный сценарий Лены',False,key='case_show_archive')
         options=list(BUNDLED) if show_archive else list(FOCUS)
-        if st.session_state.get('case_bundled') not in options:st.session_state.pop('case_bundled',None)
+        previous=st.session_state.get('case_bundled')
+        if previous not in options:
+            st.session_state.pop('case_bundled',None)
+            if previous is not None:
+                # A retired real-data example must not leave its 2015 dates in the restored demo.
+                restored=load_scenario(BUNDLED[options[0]])
+                st.session_state['case_as_of']=pd.Timestamp(restored['as_of']).date()
+                st.session_state['case_horizon']=int(restored['horizon_days'])
         bundled=st.selectbox('Сценарий',options,key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
         file=None
         if not use_demo:file=st.file_uploader('Сценарий JSON',type=['json'],key=f'case_scenario_{seed}')
@@ -332,8 +337,8 @@ def render():
                    'Профиль, закупки и пример снабжения вынесены в отдельные страницы. Пилот и оплата не подтверждены.')
     real_view=st.session_state.get('planner_main_tab')=='Реальные поставки'
     if real_view:
-        st.title('Реальные поставки и проверка корректировщика')
-        st.caption('Документированные факты выделены отдельно от учебных сценариев. Расчётные примеры дополняют недостающие условия явно указанными аналогами и допущениями.')
+        st.title('Реальные поставки')
+        st.caption('Документированные факты выделены отдельно от учебных сценариев. Для этой вкладки меняйте параметры в центре страницы; настройки слева относятся к прежнему учебному плану. Реальные объёмы дополнены явно указанными допущениями.')
     else:
         st.markdown(f'<div class="case-eyebrow">СЕВЕРНЫЙ ЗАВОЗ · {html.escape(scenario.get("title","сценарий оператора")).upper()}</div>',unsafe_allow_html=True)
         st.title('Поставки, запасы и корректировка плана')
@@ -354,8 +359,9 @@ def render():
         else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
-    try:frame,meta=forecast_cached(scenario['as_of'])
-    except (ValueError,OSError,KeyError,RuntimeError) as exc:forecast_error=str(exc)
+    if not real_view:
+        try:frame,meta=forecast_cached(scenario['as_of'])
+        except (ValueError,OSError,KeyError,RuntimeError) as exc:forecast_error=str(exc)
     policy=None;weather=None;policy_error=None
     if use_policy:
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
@@ -365,6 +371,11 @@ def render():
     main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных',
                   'Реальные поставки','Ретроспектива','Перевозки организации','Справка'],
                  key='planner_main_tab',on_change='rerun')
+    if main[5].open:
+        with main[5]:
+            from app.real_shipments_view import render as show_real_shipments
+            show_real_shipments()
+        return
     with main[8]:
         st.subheader('Как читать расчёт')
         st.write('Сначала снабжение и сроки грузов 1-й категории, затем 2-й, затем довоз остатка и расходы. '
@@ -587,10 +598,6 @@ def render():
         PV.experiments_tab()
     with tabs[5]:
         PV.data_tab(scenario)
-    if main[5].open:
-        with main[5]:
-            from app.real_shipments_view import render as show_real_shipments
-            show_real_shipments()
     if main[6].open:
         with main[6]:
             from app.retrospective_view import render as show_retrospective

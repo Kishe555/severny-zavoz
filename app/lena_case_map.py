@@ -26,9 +26,21 @@ def map_payload(scenario,baseline,proposal,order_id=None):
     for k in range(0,scenario['horizon_days'],7):
         a=start+timedelta(days=k);b=min(a+timedelta(days=6),end)
         weeks.append(dict(first=a.isoformat(),last=b.isoformat(),label=f'{a:%d.%m}–{b:%d.%m}'))
-    return dict(nodes=scenario['nodes'],routes=scenario['routes'],assigned=assigned,weeks=weeks,
-                baseline=[m for m in baseline['movements'] if m['order_id'] in ids and m['quantity_t']>threshold[m['order_id']]],
-                proposal=[m for m in proposal['movements'] if m['order_id'] in ids and m['quantity_t']>threshold[m['order_id']]])
+    def movements(result):
+        rows=[]
+        for m in result['movements']+result.get('locked_movements',[]):
+            if m['order_id'] in ids and m['quantity_t']>threshold[m['order_id']]:
+                rows.append(dict(m, departure=m.get('departure') or m.get('departed_on'),
+                                 arrival=m.get('arrival') or m.get('arrived_on') or m.get('expected_arrival_on')))
+        return rows
+    before,after=movements(baseline),movements(proposal)
+    used={m['route_id'] for m in assigned+before+after}
+    from okno.plan_digest import transport
+    shown_routes=[dict(r,transport_label=transport(r)) for r in scenario['routes'] if r['id'] in used]
+    shown_nodes={n for r in shown_routes for n in (r['origin'],r['destination'])}
+    return dict(nodes=[n for n in scenario['nodes'] if n['id'] in shown_nodes], routes=shown_routes,
+                assigned=assigned,weeks=weeks,baseline=before,proposal=after)
+
 
 
 def html(scenario,baseline,proposal,order_id=None):
@@ -67,7 +79,7 @@ function render(){
   const changed=Math.abs(newQ-oldQ)>.01||signature(old)!==signature(after);
   const color=newQ===0?'#ba605a':oldQ===0?'#198c6b':changed?'#ce8c25':'#397991';
   const schedule=after.slice().sort((x,y)=>x.departure.localeCompare(y.departure));
-  const tip='<b>'+esc(r.name)+'</b><br>'+esc(a.name)+' → '+esc(b.name)+'<br>Задание: '+num(intentQ)+' т<br>Базовый вариант: '+num(oldQ)+' т<br>Корректировка: <b>'+num(newQ)+' т</b><br>Изменение загрузки: '+(newQ-oldQ>=0?'+':'')+num(newQ-oldQ)+' т<br>'+schedule.slice(0,5).map(m=>esc(m.departure)+' · '+num(m.quantity_t)+' т').join('<br>')+(schedule.length>5?'<br>Полный график — в отчёте':'')+(newQ===0?'<br><b>Отправок нет в выбранном периоде.</b>':'');
+  const tip='<b>'+esc(r.name)+'</b><br>'+esc(a.name)+' → '+esc(b.name)+'<br>Транспорт: '+esc(r.transport_label)+'<br>Задание: '+num(intentQ)+' т<br>Базовый вариант: '+num(oldQ)+' т<br>Корректировка: <b>'+num(newQ)+' т</b><br>Изменение загрузки: '+(newQ-oldQ>=0?'+':'')+num(newQ-oldQ)+' т<br>'+schedule.slice(0,5).map(m=>esc(m.departure)+' · '+num(m.quantity_t)+' т').join('<br>')+(schedule.length>5?'<br>Полный график — в отчёте':'')+(newQ===0?'<br><b>Отправок нет в выбранном периоде.</b>':'');
   if(intent.length||old.length)L.polyline(points,{color:'#6685a5',weight:7,opacity:.5,dashArray:'8 7'}).bindTooltip(tip).addTo(assigned);
   if(after.length||old.length||intent.length)L.polyline(points,{color,weight:3+Math.min(4,Math.sqrt(newQ/100)),opacity:.95,dashArray:newQ===0?'4 5':null}).bindTooltip(tip).bindPopup(tip).addTo(adjusted);
  }
@@ -76,7 +88,10 @@ function render(){
 select.addEventListener('change',render);render();
 const used=new Set([...data.assigned,...data.baseline,...data.proposal].flatMap(m=>{const r=data.routes.find(r=>r.id===m.route_id);return [r.origin,r.destination];}));
 const bounds=[...used].map(id=>[nodes[id].lat,nodes[id].lon]);
-map.fitBounds(bounds.length?bounds:data.nodes.map(n=>[n.lat,n.lon]),{padding:[50,35],maxZoom:8});
+const fit=()=>{map.invalidateSize();map.fitBounds(bounds.length?bounds:data.nodes.map(n=>[n.lat,n.lon]),{padding:[50,35],maxZoom:8});};
+fit();
+let lastWidth=document.getElementById('map').clientWidth;
+new ResizeObserver(()=>{const w=document.getElementById('map').clientWidth;if(w&&w!==lastWidth){lastWidth=w;fit();}}).observe(document.getElementById('map'));
 L.control.layers(null,{'Исходное задание':assigned,'План после корректировки':adjusted},{collapsed:false}).addTo(map);
 map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('Natural Earth · Leaflet');
 </script></body></html>

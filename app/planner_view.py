@@ -286,6 +286,36 @@ def _maps(s, c, key):
         components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=430, scrolling=False)
 
 
+
+def _delivery_maps(s, c, prefix, order_id=None):
+    """One visible route card per order; maps retain intent even with no departures."""
+    from app import lena_case_map as shipment_map
+    names={n['id']:n['name'] for n in s['nodes']}
+    selected=PC.orders(s, order_id)
+    results={o['order_id']:o for o in c['proposal']['orders']}
+    st.caption('У каждой заявки своя карта. Пунктир — исходное задание, цветная линия — результат корректировки. '
+               'Неделю можно переключить прямо на карте; нажмите на участок, чтобы увидеть тонны и даты.')
+    for i,o in enumerate(selected):
+        oid=o['id'];p=results[oid]
+        label=f"{o.get('cargo_name',o['cargo'])} · {names[o['origin']]} → {names[o['destination']]} · {W.t(o['quantity_t'])}"
+        with st.expander(label, expanded=i==0):
+            st.markdown('**Поставка '+oid+' · выбранный путь и способ перевозки**')
+            st.write('**Исходный путь:** '+D.chain(s,c['baseline'],oid))
+            if D.used_routes(c['proposal'],oid):
+                st.write('**Выбранный путь:** '+D.chain(s,c['proposal'],oid))
+            else:
+                st.warning('Отправок нет. На карте показан исходный путь, но он не является выбранной выполнимой перевозкой.')
+            st.caption(f"Доставлено получателю: {W.t(p['delivered_t'])} из {W.t(o['quantity_t'])}; "
+                       f"осталось: {W.t(p['remaining_t'])}. Срок: {day(o['due_on']):%d.%m.%Y}.")
+            components.html(shipment_map.html(s,c['baseline'],c['proposal'],order_id=oid), height=490, scrolling=False)
+            if s.get('data_mode')=='evidence_based_reconstruction':
+                st.caption('Схема связи, не фарватер. Точка отправления и условия этого смешанного примера — '
+                           'допущения; карта не подтверждает фактический рейс или разрешение на проход.')
+            with st.expander('По этапам: транспорт, отправки, прибытия и объём'):
+                st.dataframe(PC.route_legs(s,c['proposal'],oid), hide_index=True, width='stretch')
+                st.caption('На карте и в этапах показаны тонны на каждом плече. Перегрузки не увеличивают доставленный объём.')
+
+
 def _tons_chart(s, c):
     labels = [D.label(s, o) for o in s['orders']]
     b = {x['order_id']: x['on_time_t'] for x in c['baseline']['orders']}
@@ -345,7 +375,7 @@ def _timeline(s, c):
     return fig
 
 
-def plan_overview(s, c, prefix, title=None, order_id=None):
+def plan_overview(s, c, prefix, title=None, order_id=None, per_delivery_maps=False):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
     plan_passport(s, order_id)
     if s.get('parameter_provenance'):
@@ -380,7 +410,10 @@ def plan_overview(s, c, prefix, title=None, order_id=None):
         st.markdown('##### Что случилось')
         st.dataframe(cond, hide_index=True, width='stretch')
     st.markdown('##### 4. Как изменились путь и загрузка')
-    _maps(view_s, view_c, prefix)
+    if per_delivery_maps:
+        _delivery_maps(s, c, prefix, order_id)
+    else:
+        _maps(view_s, view_c, prefix)
     st.markdown('##### Что поменяли по каждой заявке')
     changes = D.order_changes(s, c)
     if order_id is not None:
@@ -437,7 +470,7 @@ def plan_overview(s, c, prefix, title=None, order_id=None):
                            D.report_md(s, c, title), f"{s.get('id', 'plan')}_razbor.md", 'text/markdown', key=f'{prefix}_md')
 
 
-def weekly_tab(scenario, result, prefix='main'):
+def weekly_tab(scenario, result, prefix='main', per_delivery_maps=False):
     if not result:
         plan_passport(scenario)
         st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
@@ -451,7 +484,7 @@ def weekly_tab(scenario, result, prefix='main'):
         st.session_state.pop(key,None)
     oid=st.selectbox('Что разбираем', [None,*ids],key=key,
                      format_func=lambda value:'Весь план: все заявки выбранного сценария' if value is None else labels[value])
-    plan_overview(scenario,result,prefix,order_id=oid)
+    plan_overview(scenario,result,prefix,order_id=oid,per_delivery_maps=per_delivery_maps)
 
 
 def weekly_section(scenario, result, prefix, order_id=None):
