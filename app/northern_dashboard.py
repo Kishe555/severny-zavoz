@@ -1,6 +1,66 @@
-"""Main entry point of the Lena northern-supply case branch."""
-import sys
+"""Единое окно прототипа: две вкладки — планирование и карта путей доставки.
+
+.venv/bin/streamlit run app/northern_dashboard.py
+Карта (map_server.py, FastAPI) запускается автоматически на порту MAP_PORT (по умолчанию 3017),
+если он ещё свободен, и показывается внутри вкладки «Карта путей доставки».
+"""
+import os
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from app.northern_supply_view import render
-render()
+import socket
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import streamlit as st  # noqa: E402
+
+from app.northern_supply_view import render  # noqa: E402
+
+MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
+
+
+def _listening(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        return s.connect_ex(('127.0.0.1', port)) == 0
+
+
+@st.cache_resource(show_spinner=False)
+def map_server(port=MAP_PORT):
+    """Поднимает сервер карты один раз на процесс Streamlit; уже работающий сервер переиспользуется."""
+    if _listening(port):
+        return 'уже работал'
+    subprocess.Popen([sys.executable, str(ROOT / 'map_server.py'), '--port', str(port)], cwd=ROOT,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    for _ in range(60):
+        if _listening(port):
+            return 'запущен'
+        time.sleep(0.5)
+    raise RuntimeError(f'Сервер карты не ответил на порту {port}')
+
+
+def planner_page():
+    render()
+
+
+def map_page():
+    st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
+    st.markdown('<style>.block-container{padding-top:3.2rem;padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
+    try:
+        with st.spinner('Запускаем карту…'):
+            map_server()
+    except (RuntimeError, OSError) as exc:
+        st.error(f'Карта недоступна: {exc}. Запустите вручную: .venv/bin/python map_server.py --port {MAP_PORT}')
+        return
+    st.iframe(f'http://localhost:{MAP_PORT}/', height=880)
+    st.caption(f'Атлас путей доставки, лёд и переправы, гидропосты. Отдельное окно: http://localhost:{MAP_PORT}/ · '
+               f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
+
+
+page = st.navigation([st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
+                              url_path='plan', default=True),
+                      st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map')],
+                     position='top')
+page.run()
