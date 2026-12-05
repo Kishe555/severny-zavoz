@@ -1,6 +1,6 @@
 """Focused operator workflow reusing the existing Lena M1, M2 and M3 core."""
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import html
 import json
@@ -15,6 +15,7 @@ from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fing
 from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
 from okno import recommendations
+from okno import navigation_view as nav
 from app.lena_case_map import html as map_html
 
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
@@ -59,6 +60,106 @@ def table(rows,nodes=None,routes=None):
     numeric=frame.select_dtypes(include='number').columns
     frame[numeric]=frame[numeric].round(3)
     return frame.rename(columns=NAMES)
+
+
+def _mark(fig,x,text,color,dash='dot',y=1.0):
+    # add_vline с подписью падает на датах в plotly; подпись ставим отдельно.
+    x=str(x);fig.add_vline(x=x,line_color=color,line_dash=dash,line_width=1.5)
+    fig.add_annotation(x=x,y=y,yref='paper',text=text,showarrow=False,font=dict(size=11,color=color),xanchor='left',yanchor='top',bgcolor='rgba(255,255,255,.7)')
+
+
+def depth_figure(p,show_later):
+    f,lim,ice=p['forecast'],p['limits'],p['ice']
+    fig=go.Figure()
+    if not ice['reached']:
+        fig.add_vrect(x0=str(ice['q10']),x1=str(ice['q90']),fillcolor='rgba(110,150,215,.14)',line_width=0)
+        _mark(fig,ice['q50'],'лёд: медиана','#4f78b8','dot',.93)
+        _mark(fig,ice['q90'],'закрытие по плану (лёд 90 %)','#2d4f8a','dash',.86)
+    fig.add_scatter(x=f.date,y=f.depth_90,line=dict(width=0),showlegend=False,hoverinfo='skip')
+    fig.add_scatter(x=f.date,y=f.depth_10,line=dict(width=0),fill='tonexty',fillcolor='rgba(33,155,138,.18)',name='Прогноз 10–90 %')
+    fig.add_scatter(x=f.date,y=f.depth_50,name='Прогноз, медиана',line=dict(color='#219b8a',dash='dash'))
+    fig.add_scatter(x=f.date,y=f.depth_low,name='Нижняя граница — в плане М3',line=dict(color='#0f6b5f',width=3))
+    fig.add_scatter(x=p['known'].index,y=p['known'].values,name='До даты решения (реконструкция GloFAS)',mode='lines',line=dict(color='#283845',width=2))
+    if show_later:
+        fig.add_scatter(x=p['later'].index,y=p['later'].values,name='Что было потом (ретро)',mode='lines',line=dict(color='#c0504d',width=2,dash='dot'))
+        if p['river']=='Яна':_mark(fig,date(2026,10,5),'шуга, Яна закрыта (LORP)','#c0504d','solid',.79)
+    for value,label,color in [(lim['loaded'],f"судно в грузу: {nav.m(lim['loaded'])} м",'#c0504d'),
+                              (lim['empty'],f"порожнее: {nav.m(lim['empty'])} м",'#d39a43'),
+                              (lim['lighter'],f"лихтер в грузу: {nav.m(lim['lighter'])} м",'#7a8a99')]:
+        fig.add_hline(y=value,line_color=color,line_dash='dash',line_width=1,annotation_text=label,annotation_position='bottom left',annotation_font_color=color)
+    _mark(fig,p['as_of'],'дата решения','#283845','solid',.72)
+    if p['closure']:_mark(fig,p['closure'][0],'закрыта по факту','#c0504d','solid',.65)
+    fig.update_layout(height=340,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Глубина переката, м',xaxis_tickformat='%d.%m',
+                      legend=dict(orientation='h',y=-.18),hovermode='x unified')
+    return fig
+
+
+def navigation_section(scenario):
+    panels=[p for p in (nav.panel(scenario,river) for river in nav.RIVERS) if p]
+    if not panels:return
+    st.subheader('Что видит модель на дату решения: глубина перекатов и лёд')
+    st.caption('Тот же выпуск модели навигации, что попал в календарь и в расчёт М3. Глубина — пересчёт прогноза расхода '
+               'GloFAS по допущению «расход → глубина» (замеров в открытом доступе нет); лёд — сумма градусо-дней мороза '
+               'по ERA5 и датам гидропоста.')
+    show_later=st.toggle('Показать, что было на самом деле (ретро; на дату решения неизвестно)',False,key='nav_show_later')
+    for column,p in zip(st.columns(len(panels)),panels):
+        with column:
+            st.markdown(f"**{p['river']}: перекат у пункта {p['point']}** · выпуск {p['issue']:%d.%m}")
+            try:st.plotly_chart(depth_figure(p,show_later),width='stretch',key=f"nav_{p['river']}")
+            except Exception as exc:st.error(f'График: {exc}')
+            st.markdown('\n'.join(f'- {line}' for line in p['summary']))
+            if show_later:
+                v=nav.verdict(p);lim=nav.m(p['limits']['loaded'])
+                if v['forecast'] and v['actual']:
+                    lag=(v['actual']-v['forecast']).days
+                    when='день в день' if lag==0 else f"прогноз на {abs(lag)} сут {'раньше' if lag>0 else 'позже'}"
+                    st.caption(f"Ниже {lim} м: по прогнозу с {v['forecast']:%d.%m}, по факту с {v['actual']:%d.%m} ({when}).")
+                elif v['forecast']:st.caption(f"Прогноз: ниже {lim} м с {v['forecast']:%d.%m}; по факту глубина не опускалась ниже порога.")
+                elif v['actual']:st.caption(f"Прогноз не видел мелководья; по факту ниже {lim} м с {v['actual']:%d.%m}.")
+
+
+def retro_tab():
+    r=nav.retro();chosen=nav.CHOSEN;keys=list(nav.POLICIES)
+    st.subheader('Ретро-проверка: как было и как было бы')
+    st.caption('Логист каждый день с 20.09 перепланирует остаток по тому, что известно в этот день; отправки исполняются против '
+               'фактических условий (глубина — реконструкция по GloFAS, закрытие Яны в 2026 г. — шуга 05.10 по LORP). '
+               'Заявки синтетические — тот же набор сценария для каждого года. Посадки на мель не моделируются. '
+               'Подробно — docs/RETRO_2026.md.')
+    st.markdown('**Навигация 2026: недовоз грузов 1-й категории к сроку**')
+    y=r['y2026'];plan=y['plan']['critical_gap_t']
+    cols=st.columns(3)
+    for col,k in zip(cols,keys):
+        v=y[k]['critical_gap_t']
+        col.metric(nav.POLICIES[k],f"{recommendations.t(v)} т",delta=None if k=='plan' else f"{100*(v/plan-1):.0f} % к плану",delta_color='inverse')
+    st.dataframe(pd.DataFrame([{'Стратегия':nav.POLICIES[k],'Доставлено к 15.10, т':round(y[k]['delivered_t']),
+                                'Застряло в пути, т':round(y[k]['stuck_midway_t']),'Не ушло из-за фактических условий, т':round(y[k]['cut_by_actual_t']),
+                                'Авиация, т':round(y[k]['air_t']),'Расходы, млн ₽':round(y[k]['cost_mln_rub'],1)} for k in keys]),hide_index=True)
+    st.markdown(f"**Сезоны {r['first']}–{r['last']} (n = {r['n']}), тот же набор заявок: недовоз 1-й категории в среднем за сезон**")
+    cols=st.columns(3)
+    for col,k in zip(cols,keys):
+        col.metric(nav.POLICIES[k],f"{recommendations.t(r['mean'][k])} т",
+                   delta=None if k=='plan' else f"-{100*r['cut_mean'][k]:.0f} % к плану",delta_color='inverse')
+    seasons=r['seasons']
+    fig=go.Figure()
+    for k,color in zip(keys,['#8a9cac','#d39a43','#168b7a']):
+        rows=seasons[seasons.rule==k].sort_values('year')
+        fig.add_bar(name=nav.POLICIES[k],x=rows.year,y=rows.critical_gap_t,marker_color=color)
+    fig.update_layout(barmode='group',height=360,margin=dict(l=5,r=5,t=45,b=10),yaxis_title='Недовоз 1-й кат. к сроку, т',
+                      legend=dict(orientation='h',y=1.12,x=0),xaxis=dict(dtick=1,tickangle=-45))
+    fig.add_vrect(x0=2025.5,x1=2026.5,fillcolor='rgba(33,155,138,.08)',line_width=0)
+    fig.add_annotation(x=2026,y=1,yref='paper',text='проверка',showarrow=False,yanchor='bottom',font=dict(size=11,color='#168b7a'))
+    st.plotly_chart(fig,width='stretch',key='retro_seasons')
+    st.markdown('**Что это значит**')
+    st.markdown(
+        f"- Ежедневная корректировка с прогнозом лучше исходного плана во всех {r['better_than_plan']} сезонах из {r['n']}: "
+        f"недовоз ниже на {100*r['cut_mean'][chosen]:.0f}\u00a0% в среднем, в 2026 г. — на {100*(1-y[chosen]['critical_gap_t']/plan):.0f}\u00a0%.\n"
+        f"- Прогноз поверх корректировки даёт ещё {nav.m(100*(r['cut_mean'][chosen]-r['cut_mean']['no_forecast']),1)} п. п.: "
+        f"лучше в {r['better_than_no_forecast']} сезонах, хуже в {r['worse_than_no_forecast']}; правило выбрано только на {r['first']}–{r['last']}, 2026 г. — проверка.\n"
+        f"- В 2026 г. стратегия без прогноза довезла больше: поздний лёд и подъём воды в начале октября — ей повезло. "
+        f"Зато с прогнозом из-за фактических условий не ушло {recommendations.t(y[chosen]['cut_by_actual_t'])} т "
+        f"запланированного против {recommendations.t(y['no_forecast']['cut_by_actual_t'])} т, застряло в пути "
+        f"{recommendations.t(y[chosen]['stuck_midway_t'])} т против {recommendations.t(y['no_forecast']['stuck_midway_t'])} т, "
+        f"авиация не понадобилась: меньше сорванных обещаний перевозчикам и получателям.")
 
 
 BUNDLED={'Лена: Жатай и Сангар (демо 2023)':ROOT/'data/northern_supply/lena_demo.json',
@@ -130,8 +231,8 @@ def render():
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
-    tabs=st.tabs(['План и корректировка','М1 и наблюдения М2','Данные и обновление','Отчёт'])
-    with tabs[2]:
+    tabs=st.tabs(['План и корректировка','Ретро-проверка','М1 и наблюдения М2','Данные и обновление','Отчёт'])
+    with tabs[3]:
         st.subheader('Входные данные и исходные допущения')
         st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
                            'lena-scenario.json','application/json',key='case_download_scenario')
@@ -213,6 +314,7 @@ def render():
             st.caption('Базовый вариант сохраняет исходные даты старта и заданные резервные плечи, затем минимизирует '
                        'неизбежную недопоставку и расходы. М3 может переносить неисполненные отправки и выбирать совместимые плечи. '
                        'Оба варианта используют одинаковые тарифы, допуски и общие мощности.')
+            navigation_section(scenario)
             st.subheader('Исходный план и корректировка на карте')
             components.html(map_html(scenario,a,b),height=405,scrolling=False)
             st.caption('Синий пунктир — исходный план с реактивным довозом; зелёный — М3. '
@@ -282,6 +384,9 @@ def render():
                 try:identifier=save_decision(scenario,result,note);st.success('Сохранён вариант '+identifier+'. Фактическое исполнение не изменено.')
                 except (ValueError,OSError) as exc:st.error(str(exc))
     with tabs[1]:
+        if nav.applies(scenario):retro_tab()
+        else:st.info('Ретро-проверка подготовлена для сценария «Яна и Индигирка: навигация 2026».')
+    with tabs[2]:
         st.subheader('М1: уровень Лены у Якутска, пост 3045')
         st.caption('Повторно используются веса CatBoost и летняя калибровка okno/low_water.py. '
                    'Горизонт — 1–7 суток; статистический порог не является навигационным ограничением.')
@@ -308,7 +413,7 @@ def render():
                 previews=[path.parent/name for name in snapshot.get('files',{}) if name.endswith('.png')]
                 if previews:st.image(str(previews[0]),caption='Сохранённый результат М2. Вода на снимке не подтверждает глубину и проход судна.')
         except (ValueError,OSError,KeyError) as exc:st.warning('М2: '+str(exc))
-    with tabs[3]:
+    with tabs[4]:
         if current:
             report=decision_report(scenario,result,meta)
             st.download_button('Скачать отчёт по решению',report,'lena-decision-report.md','text/markdown',key='case_report_download')
