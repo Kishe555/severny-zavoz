@@ -368,7 +368,7 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
     service={}
     for name,idx in stages:
         result,shortfall=solve_service_first(lp.solve,objective,upper,idx)
-        upper[idx]=shortfall+1e-7
+        upper[idx]=shortfall+1e-7*max(1.,shortfall)
         service[name]=shortfall
     result=lp.solve(objective,upper)
     if not result.success: raise RuntimeError(f'М3: {result.message}')

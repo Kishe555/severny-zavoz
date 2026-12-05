@@ -9,7 +9,7 @@
 
 Перекаты Яны и Индигирки — прогноз okno/navigation_forecast.py, выпускаемый
 каждые 5 суток: глубина по нижней границе прогноза расхода GloFAS (пересчёт
-расхода в глубину — явное допущение), закрытие — с медианной даты начала
+расхода в глубину — явное допущение), закрытие — с 90 %-й даты начала
 ледовых явлений. Опубликованные факты (S09, LORP) добавляются отдельными версиями.
 
 Календарь хранится версиями по дате публикации: модель на дату решения видит
@@ -175,17 +175,18 @@ def row(rid, d, published, depth, closed, source, cap=None):
 
 def rift_rows(issue):
     """Перекаты по прогнозу, выпущенному в день issue: глубина по нижней границе (10 %)
-    прогноза расхода, закрытие — с медианной даты начала ледовых явлений."""
+    прогноза расхода, закрытие — с 90 %-й даты начала ледовых явлений (правило выбрано
+    ретро-проверкой на сезонах 2005–2025, okno/northern_retro.py)."""
     rows = []
     for river in ('Яна', 'Индигирка'):
         depth = NF.depth_forecast(river, issue)
         ice = NF.navigation_end(river, issue)
-        close = issue+timedelta(days=1) if ice['reached'] else ice['q50']
+        close = issue+timedelta(days=1) if ice['reached'] else ice['q90']
         rating = NF.ratings()[river]
         source = (f'Модель навигации, выпуск {issue:%d.%m}: глубина переката по 10 % прогноза расхода GloFAS '
                   f'(ячейка {NF.POINTS[rating.point]["name"]}); {rating.basis}. '
                   f'Начало ледовых явлений: 10/50/90 % — {ice["q10"]:%d.%m}/{ice["q50"]:%d.%m}/{ice["q90"]:%d.%m}, '
-                  f'закрытие с медианы; {NF.ICE_BASIS.format(gauge=ice["gauge"], point=NF.POINTS[ice["point"]]["name"])}')
+                  f'закрытие с 90 %, медиана — предупреждение; {NF.ICE_BASIS.format(gauge=ice["gauge"], point=NF.POINTS[ice["point"]]["name"])}')
         if issue == date(2026, 9, 20):
             source += '; качественно совпадает с S08 (прогноз снижения воды)'
         if issue == date(2026, 9, 25):
