@@ -78,3 +78,16 @@ def test_bulletin_check_matches_restriction_date():
     assert c['forecast_cross'] == date(2026, 9, 25) == c['drop_date']
     assert (c['drop_from'], c['drop_to']) == (1.35, 1.05)
     assert .8 < c['corr'] < 1 and .3 < c['ratio'] < .6
+
+
+def test_early_warning_2026_is_honest():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('ew', ROOT/'scripts/check_early_warning.py')
+    ew = importlib.util.module_from_spec(spec); spec.loader.exec_module(ew)
+    import pandas as pd
+    d = pd.DataFrame(ew.season(2026))
+    first = d[d.alarm_low].issue.min()
+    assert first == date(2026, 8, 27)
+    assert int((d.alarm_low & ~d.event).sum()) == 9               # ложные тревоги 27.08–04.09
+    row = d.set_index('issue').loc[date(2026, 9, 20)]
+    assert row.cross_low == date(2026, 9, 25) and row.cross_climate == date(2026, 10, 4)

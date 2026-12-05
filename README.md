@@ -118,6 +118,7 @@ python3 -m venv .venv
     streamlit plotly fastapi uvicorn
 .venv/bin/python -m pytest -q tests                     # тесты
 .venv/bin/python scripts/evaluate_navigation_forecast.py # качество прогнозов Яны и Индигирки
+.venv/bin/python scripts/check_early_warning.py         # заблаговременность и ложные тревоги против нормы
 .venv/bin/python scripts/retro_yana_2026.py              # «как было / как было бы», ~2 мин
 .venv/bin/python scripts/effect_estimate.py              # эффект в двух сценариях
 .venv/bin/streamlit run app/northern_dashboard.py       # экран логиста (М3)

@@ -13,7 +13,7 @@
 - `docs/LENA_NORTHERN_SUPPLY.md` — модель корректировки: сценарий логиста, форматы входных таблиц, метод.
 - `okno/northern_supply.py` — модель корректировки (М3): оптимизация оставшегося плана, сравнение «исходный план» / «корректировка», причины рекомендаций.
 - `okno/northern_conditions.py` — подключение прогноза уровня (`okno/low_water.py`), спутника и погоды.
-- `okno/navigation_forecast.py` — прогнозы Яны и Индигирки (расход GloFAS → глубина перекатов, начало ледовых явлений); `docs/NAVIGATION_FORECAST.md` — метод, допущения, качество; `scripts/build_yana_2026.py` строит из них календарь сценария `yana_2026.json`.
+- `okno/navigation_forecast.py` — прогнозы Яны и Индигирки (расход GloFAS → глубина перекатов, начало ледовых явлений); `docs/NAVIGATION_FORECAST.md` — метод, допущения, качество; `scripts/build_yana_2026.py` строит из них календарь сценария `yana_2026.json`. `scripts/check_early_warning.py` — заблаговременность и ложные тревоги прогноза мелководья против многолетней нормы (`reports/navigation_forecast/early_warning.md`).
 - `okno/northern_retro.py` — ретро-проверка «как было / как было бы» (`scripts/retro_yana_2026.py`, `docs/RETRO_2026.md`).
 - `docs/PILOT_AND_EFFECT.md` — пилот и эффект в двух сценариях; расчёт `scripts/effect_estimate.py` → `reports/effect/` (после ретро-проверки).
 - `okno/northern_supply_io.py` — импорт/экспорт CSV, отчёт о решении.
