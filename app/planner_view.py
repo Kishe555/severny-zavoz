@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import json
 
 import pandas as pd
+import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
@@ -11,7 +12,8 @@ from okno import planner_io as PIO
 from okno import planner_weekly as W
 from okno import river_view as RV
 from okno.northern_supply import EPS, ROOT, compare, day, load_scenario
-from app.lena_case_map import html as map_html
+from app import plan_map as PM
+from okno import plan_digest as D
 
 EXPERIMENTS = {'Эксперимент: Всё хорошо': ROOT / 'data/northern_supply/experiments/good.json',
                'Эксперимент: Возникли ограничения': ROOT / 'data/northern_supply/experiments/restricted.json',
@@ -191,61 +193,184 @@ def _reasons(scenario, result):
     return out
 
 
-# ------------------------------------------------------------------ недельный план целиком
+# ------------------------------------------------------------------ наглядный разбор плана
+TRANSPORT_COLORS = PM.COLORS
+PLAN_GREY, CORR_GREEN = '#9aa3ad', '#1f8a7a'
+
+
+def _delta_t(new, old):
+    d = new - old
+    return None if abs(d) < 0.5 else f"{'+' if d > 0 else '-'}{W.t(abs(d))}"
+
+
+def _kpis(h):
+    k = st.columns(4)
+    k[0].metric('Сэкономлено с учётом довоза', W.rub(h['saved_rub']),
+                f"{h['saved_pct']:.1f} %" if abs(h['saved_rub']) >= 1 else None)
+    k[1].metric('Доставлено вовремя', W.t(h['on_time_prop']), _delta_t(h['on_time_prop'], h['on_time_plan']))
+    k[2].metric('Недовоз к сроку', W.t(h['gap_prop']), _delta_t(h['gap_prop'], h['gap_plan']), delta_color='inverse')
+    k[3].metric('Дефицит у получателей', f"{h['deficit_prop']:,.0f} т·сут".replace(',', ' '),
+                None if abs(h['deficit_prop'] - h['deficit_plan']) < 0.5 else
+                f"{h['deficit_prop'] - h['deficit_plan']:+,.0f} т·сут".replace(',', ' '), delta_color='inverse')
+
+
+def _maps(s, c, key):
+    if not D.routes_changed(c):
+        st.info('**Пути не изменились** — корректировка идёт теми же плечами, что и исходный план '
+                '(меняются только даты или объёмы партий). Поэтому карта одна.')
+        components.html(PM.html(s, c['proposal'], 'baseline'), height=430, scrolling=False)
+        return
+    left, right = st.columns(2)
+    with left:
+        st.markdown('**Исходный план**  \n<span style="color:#c0392b">красный пунктир</span> — путь, по которому груз не прошёл',
+                    unsafe_allow_html=True)
+        components.html(PM.html(s, c['baseline'], 'baseline'), height=430, scrolling=False)
+    with right:
+        st.markdown('**Корректировка**  \n<span style="color:#d9822b">★ новое</span> — путь, которого не было в плане; '
+                    'серый пунктир — от чего отказались', unsafe_allow_html=True)
+        components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=430, scrolling=False)
+
+
+def _tons_chart(s, c):
+    labels = [D.label(s, o) for o in s['orders']]
+    b = {x['order_id']: x['on_time_t'] for x in c['baseline']['orders']}
+    p = {x['order_id']: x['on_time_t'] for x in c['proposal']['orders']}
+    q = [o['quantity_t'] for o in s['orders']]
+    fig = go.Figure()
+    fig.add_bar(y=labels, x=[100 * b[o['id']] / o['quantity_t'] for o in s['orders']], name='Исходный план', orientation='h',
+                marker_color=PLAN_GREY, text=[f"{W.t(b[o['id']])} из {W.t(o['quantity_t'])}" for o in s['orders']], textposition='auto')
+    fig.add_bar(y=labels, x=[100 * p[o['id']] / o['quantity_t'] for o in s['orders']], name='Корректировка', orientation='h',
+                marker_color=CORR_GREEN, text=[W.t(p[o['id']]) for o in s['orders']], textposition='auto')
+    fig.update_layout(barmode='group', height=90 + 62 * len(labels), margin=dict(l=5, r=5, t=30, b=5),
+                      xaxis=dict(range=[0, 104], dtick=25, ticksuffix=' %', title='доставлено к сроку, % заявки'),
+                      yaxis=dict(autorange='reversed'), legend=dict(orientation='h', y=1.08, x=0))
+    fig.update_traces(hovertemplate='%{y}: %{x:.0f} %%<extra>%{fullData.name}</extra>')
+    return fig
+
+
+def _cost_chart(s, c):
+    e = W.economics(s, c)
+    fig = go.Figure()
+    x = ['Исходный план', 'Корректировка']
+    fig.add_bar(x=x, y=[e['plan_rub'] / 1e6, e['proposal_rub'] / 1e6], name='Перевозка по плану', marker_color='#1f3864')
+    fig.add_bar(x=x, y=[e['plan_completion_rub'] / 1e6, e['proposal_completion_rub'] / 1e6],
+                name='Довоз недовезённого (зимник / авиация)', marker_color='#c0392b')
+    for xi, v in zip(x, (e['plan_full_rub'], e['proposal_full_rub'])):
+        fig.add_annotation(x=xi, y=v / 1e6, text=f'<b>{v / 1e6:,.1f} млн ₽</b>'.replace(',', ' ').replace('.', ','),
+                           showarrow=False, yanchor='bottom')
+    fig.update_layout(barmode='stack', height=320, margin=dict(l=5, r=5, t=30, b=5), yaxis_title='млн ₽',
+                      legend=dict(orientation='h', y=-0.12))
+    return fig
+
+
+def _timeline(s, c):
+    tl = D.timeline(s, c)
+    if not len(tl):
+        return None
+    tl['end_plot'] = pd.to_datetime(tl.end) + pd.Timedelta(hours=20)
+    order = []
+    for o in s['orders']:
+        order += [f"{D.label(s, o)} · план", f"{D.label(s, o)} · корр."]
+    rows = [r for r in order if r in set(tl.row)]
+    fig = px.timeline(tl, x_start='start', x_end='end_plot', y='row', color='main', color_discrete_map=TRANSPORT_COLORS,
+                      text='text', hover_data={'how': True, 'start': True, 'end': True, 'end_plot': False, 'row': False, 'main': False,
+                                               'text': False},
+                      labels={'how': 'Чем', 'start': 'Первая отправка', 'end': 'Прибытие к получателю', 'main': 'Главное'},
+                      category_orders={'row': rows})
+    fig.update_traces(marker_line_width=0, opacity=.92, textposition='inside', insidetextanchor='start',
+                      textfont=dict(color='white', size=11))
+    for tr in fig.data:
+        tr.marker.opacity = None
+    due = {D.label(s, o): o['due_on'] for o in s['orders']}
+    fig.add_scatter(x=[due[r.split(' · ')[0]] for r in rows], y=rows, mode='markers', name='срок заявки',
+                    marker=dict(symbol='line-ns-open', size=20, color='#c0392b', line=dict(width=3, color='#c0392b')),
+                    hoverinfo='skip')
+    fig.add_vline(x=pd.Timestamp(s['as_of']).timestamp() * 1000, line=dict(color='#283845', width=1, dash='dot'))
+    fig.update_layout(height=90 + 30 * len(rows), margin=dict(l=5, r=5, t=10, b=5), xaxis_tickformat='%d.%m',
+                      yaxis_title=None, legend=dict(orientation='h', y=-0.1, title=None), bargap=.25)
+    return fig
+
+
+def plan_overview(s, c, prefix, title=None):
+    """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
+    h = D.headline(s, c)
+    _kpis(h)
+    ok = h['saved_rub'] >= 0 and h['gap_prop'] <= h['gap_plan'] + 0.5
+    (st.success if ok and h['complete'] else st.warning)(W.verdict(s, c) + ('' if h['complete'] else
+                                                                            ' Выполнить всё в горизонте нельзя — см. «Чего не успеваем».'))
+    cond = D.conditions(s)
+    if len(cond):
+        st.markdown('##### Что случилось')
+        st.dataframe(cond, hide_index=True, width='stretch')
+    st.markdown('##### Карта поставок')
+    _maps(s, c, prefix)
+    st.markdown('##### Что поменяли по каждой заявке')
+    changes = D.order_changes(s, c)
+    st.dataframe(changes[['Заказ', 'Было: путь', 'Стало: путь', 'Что сделали']], hide_index=True, width='stretch',
+                 column_config={'Заказ': st.column_config.TextColumn(width=190),
+                                'Было: путь': st.column_config.TextColumn(width=330),
+                                'Стало: путь': st.column_config.TextColumn(width=330),
+                                'Что сделали': st.column_config.TextColumn(width=380)})
+    left, right = st.columns([3, 2])
+    with left:
+        st.markdown('##### Сколько груза успевает к сроку')
+        st.plotly_chart(_tons_chart(s, c), width='stretch', key=f'{prefix}_tons')
+    with right:
+        st.markdown('##### Полная стоимость с довозом')
+        st.plotly_chart(_cost_chart(s, c), width='stretch', key=f'{prefix}_cost')
+    sf = W.shortfall(s, c)
+    if sf:
+        st.markdown('##### Чего не успеваем')
+        a, b = st.columns(2)
+        a.markdown('**Не хватит**\n' + '\n'.join(f'- {x}' for x in sf['deficit'] + sf['depletion']))
+        b.markdown('**Что помогло бы**\n' + '\n'.join(f'- {x}' for x in sf['resources'] or ['дополнительных путей в сети нет']))
+    fig = _timeline(s, c)
+    if fig is not None:
+        st.markdown('##### График перевозок: когда и чем идёт груз')
+        st.caption('Полоса — плечо пути от первой отправки до последнего прибытия; красная черта — срок заявки, пунктир — дата решения.')
+        st.plotly_chart(fig, width='stretch', key=f'{prefix}_timeline')
+    st.download_button('Полный разбор примера (Markdown): объяснения, альтернативы, недельные таблицы',
+                       D.report_md(s, c, title), f"{s.get('id', 'plan')}_razbor.md", 'text/markdown', key=f'{prefix}_md')
+
+
 def weekly_tab(scenario, result, prefix='main'):
     if not result:
         st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
         return
-    st.subheader('Исходный и скорректированный план рядом')
-    if result['proposal']['status'] != 'optimal':
-        st.error('Статус: НЕПОЛНЫЙ ПЛАН — выполнить всё в горизонте невозможно. Сокращение доставленного объёма '
-                 'не считается экономией.')
-    st.caption(f"Постановка: {result['proposal'].get('formulation', 'LP')}. Расчёт по дням; таблица ниже сведена по неделям.")
-    e = W.economics(scenario, result)
-    m1, m2, m3 = st.columns(3)
-    m1.metric('Сэкономлено (с учётом довоза)', W.rub(e['saved_rub']), f"{e['saved_pct']:.1f} %")
-    m2.metric('Полная стоимость: план → корректировка', W.rub(e['proposal_full_rub']),
-              f"{W.rub(e['proposal_full_rub'] - e['plan_full_rub'])}", delta_color='inverse')
-    m3.metric('Недовоз к сроку', W.t(e['due_gap_proposal_t']),
-              f"{W.t(e['due_gap_proposal_t'] - e['due_gap_plan_t'])}", delta_color='inverse')
-    (st.success if e['saved_rub'] >= 0 and e['deadlines_kept'] else st.warning)(W.verdict(scenario, result))
-    st.caption('Цель корректировки: сначала сроки и запасы 1-й категории, затем 2-й, затем минимум полной стоимости. '
-               'Экономия считается честно: к плану, который не довозит груз, добавлена стоимость довоза '
-               '(топливо и уголь — зимником, ' + W.WINTER_BASIS + '; продовольствие и контейнеры — авиацией).')
-    st.dataframe(W.compare_table(result, scenario), hide_index=True, width='stretch')
-    sf = W.shortfall(scenario, result)
-    if sf:
-        with st.container(border=True):
-            st.markdown(f"**{sf['status']}**  \n{sf['delivered']}")
-            for title, key in (('Остающийся дефицит', 'deficit'), ('Где и когда исчерпаются запасы', 'depletion'),
-                               ('Что мешает', 'blockers'), ('Какие ресурсы помогли бы', 'resources')):
-                if sf[key]:
-                    st.markdown(f'*{title}*\n' + '\n'.join(f'- {x}' for x in sf[key]))
-    st.subheader('Недельный график перевозок')
-    which = st.radio('План', ['Корректировка', 'Исходный план'], horizontal=True, key=f'{prefix}_weekly_variant')
+    st.subheader('Исходный план и корректировка')
+    plan_overview(scenario, result, prefix)
+    weekly_section(scenario, result, prefix)
+
+
+def weekly_section(scenario, result, prefix):
+    st.markdown('##### Недельный план')
+    which = st.radio('План', ['Корректировка', 'Исходный план'], horizontal=True, key=f'{prefix}_weekly_variant',
+                     label_visibility='collapsed')
     res = result['proposal'] if which == 'Корректировка' else result['baseline']
+    st.dataframe(D.weekly_grid(scenario, res), hide_index=True, width='stretch')
+    st.caption('В клетке — сколько тонн уходит из пункта отправления за неделю: 🚢 река, ✈️ авиация, 🚚 зимник.')
     weekly = W.weekly(scenario, res, _reasons(scenario, result) if which == 'Корректировка' else {})
-    st.dataframe(weekly, hide_index=True, width='stretch')
-    st.download_button('Выгрузить недельный план (CSV)', weekly.to_csv(index=False, sep=';').encode('utf-8-sig'),
-                       'weekly_plan.csv', 'text/csv', key=f'{prefix}_weekly_csv')
-    if result['proposal'].get('trips'):
-        st.markdown('*Целые рейсы (MILP)*')
-        st.dataframe(pd.DataFrame(result['proposal']['trips']), hide_index=True)
-    st.subheader('Таблица изменений')
     diff = W.plan_diff(result['baseline'], result['proposal'])
-    st.dataframe(diff, hide_index=True, width='stretch') if len(diff) else st.caption('Корректировка совпадает с исходным планом.')
-    st.subheader('Объяснение каждого изменения')
     cards = W.explain(scenario, result)
-    if not cards:
-        st.success('Исходный план выполним при новых условиях — изменений нет, экстренная авиация не нужна.')
-    for c in cards:
-        _card(c)
+    with st.expander('Подробно: недельная таблица по плечам, изменения по партиям, объяснение каждого изменения'):
+        st.dataframe(weekly, hide_index=True, width='stretch')
+        if result['proposal'].get('trips'):
+            st.markdown('*Целые рейсы (MILP)*')
+            st.dataframe(pd.DataFrame(result['proposal']['trips']), hide_index=True)
+        st.markdown('*Изменения по партиям*')
+        st.dataframe(diff, hide_index=True, width='stretch') if len(diff) else st.caption('Корректировка совпадает с исходным планом.')
+        for card in cards:
+            _card(card)
+    sf = W.shortfall(scenario, result)
     export = dict(as_of=scenario['as_of'], scenario=scenario.get('title'), status=result['proposal']['status'],
                   summary=W.compare_table(result).to_dict('records'), weekly=weekly.to_dict('records'),
                   changes=diff.to_dict('records'), explanations=cards, shortfall=sf,
                   input_hash=result['proposal']['input_hash'], calculation_hash=result['calculation_hash'])
-    st.download_button('Выгрузить результат и объяснения (JSON)', json.dumps(export, ensure_ascii=False, indent=1, default=str),
-                       'plan_result.json', 'application/json', key=f'{prefix}_plan_json')
+    a, b = st.columns(2)
+    a.download_button('Выгрузить недельный план (CSV)', weekly.to_csv(index=False, sep=';').encode('utf-8-sig'),
+                      'weekly_plan.csv', 'text/csv', key=f'{prefix}_weekly_csv')
+    b.download_button('Выгрузить результат и объяснения (JSON)', json.dumps(export, ensure_ascii=False, indent=1, default=str),
+                      'plan_result.json', 'application/json', key=f'{prefix}_plan_json')
 
 
 # ------------------------------------------------------------------ версии плана
@@ -285,42 +410,43 @@ def _run_experiment(path):
 
 
 def experiments_tab():
-    st.subheader('Три воспроизводимых сценария')
-    st.caption('Одинаковые заказы, тарифы, начальные запасы и сеть; меняются только условия перевозки. Исходный план '
-               'составлен по сведениям на 27.08.2026, условия обновлены 31.08.2026. Все объёмы, запасы, мощности и '
-               'тарифы, кроме авиатарифа, — синтетические. Собирается scripts/build_experiments.py.')
-    rows = []
+    st.subheader('Три примера: одни и те же заявки, разные условия')
+    st.caption('Пять заявок на Яне и Индигирке; исходный план составлен 27.08.2026, новые условия пришли 31.08.2026. '
+               'Объёмы, запасы, мощности и тарифы (кроме авиатарифа) — синтетические. Сборка — scripts/build_experiments.py.')
     runs = {}
-    with st.spinner('Расчёт трёх сценариев…'):
+    with st.spinner('Расчёт трёх примеров…'):
         for name, path in EXPERIMENTS.items():
-            s, c = _run_experiment(str(path))
-            runs[name] = (s, c)
-            b, p = c['baseline'], c['proposal']
-            e = W.economics(s, c)
-            rows.append({'Сценарий': name.split(': ')[1], 'Статус': 'полный' if p['status'] == 'optimal' else 'НЕПОЛНЫЙ',
-                         'СЭКОНОМЛЕНО, ₽': round(e['saved_rub']), 'Экономия, %': round(e['saved_pct'], 1),
-                         'С довозом: план, ₽': round(e['plan_full_rub']), 'С довозом: корр., ₽': round(e['proposal_full_rub']),
-                         'Расходы: план, ₽': round(b['remaining_cost_rub']), 'Расходы: корр., ₽': round(p['remaining_cost_rub']),
-                         'Вовремя: план, т': round(sum(o['on_time_t'] for o in b['orders'])),
-                         'Вовремя: корр., т': round(sum(o['on_time_t'] for o in p['orders'])),
-                         'Недовоз: план, т': round(b['due_gap_t']), 'Недовоз: корр., т': round(p['due_gap_t']),
-                         'Дефицит: план, т·сут': round(b['shortage_ton_days']), 'Дефицит: корр., т·сут': round(p['shortage_ton_days']),
-                         'Авиация: план, т': round(b['air_t']), 'Авиация: корр., т': round(p['air_t'])})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
-    total = sum(r['СЭКОНОМЛЕНО, ₽'] for r in rows)
-    st.success(f'Итог по трём сценариям: сэкономлено {W.rub(total)} при сохранении или улучшении сроков. '
-               'Без довоза исходный план выглядит дешевле лишь потому, что не довозит груз.')
-    pick = st.radio('Подробно', list(EXPERIMENTS), horizontal=True, key='exp_pick', format_func=lambda x: x.split(': ')[1])
-    s, c = runs[pick]
-    st.info('Изменившиеся условия: ' + s.get('conditions_changed', ''))
-    with st.expander('Исходные данные сценария'):
-        frames = PIO.frames(s)
-        for sheet in ('Поставки', 'Получатели', 'Плечи'):
-            st.markdown(f'*{sheet}*')
-            st.dataframe(frames[sheet], hide_index=True, width='stretch')
-    st.markdown('*Карта: исходный план (синий пунктир) и корректировка (зелёный)*')
-    components.html(map_html(s, c['baseline'], c['proposal']), height=380, scrolling=False)
-    weekly_tab(s, c, prefix='exp')
+            runs[name] = _run_experiment(str(path))
+    short = {name: name.split(': ')[1] for name in EXPERIMENTS}
+    heads = {name: D.headline(*runs[name]) for name in EXPERIMENTS}
+    cols = st.columns(3)
+    for col, name in zip(cols, EXPERIMENTS):
+        h = heads[name]
+        with col.container(border=True):
+            st.markdown(f'**{short[name]}**')
+            st.metric('Сэкономлено', W.rub(h['saved_rub']))
+            st.caption(f"Недовоз к сроку: {W.t(h['gap_plan'])} → **{W.t(h['gap_prop'])}**  \n"
+                       f"Пути: {'**изменены**' if h['routes_changed'] else 'те же'} · "
+                       f"{'план полный' if h['complete'] else 'всё выполнить нельзя'}")
+    fig = go.Figure()
+    fig.add_bar(x=list(short.values()), y=[heads[n]['gap_plan'] for n in EXPERIMENTS], name='Исходный план', marker_color=PLAN_GREY,
+                text=[W.t(heads[n]['gap_plan']) for n in EXPERIMENTS], textposition='outside')
+    fig.add_bar(x=list(short.values()), y=[heads[n]['gap_prop'] for n in EXPERIMENTS], name='Корректировка', marker_color=CORR_GREEN,
+                text=[W.t(heads[n]['gap_prop']) for n in EXPERIMENTS], textposition='outside')
+    fig.update_layout(barmode='group', height=300, margin=dict(l=5, r=5, t=40, b=5), yaxis_title='т',
+                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', y=1.12, x=.6))
+    st.plotly_chart(fig, width='stretch', key='exp_overview')
+    tabs = st.tabs([f'{i + 1}. {short[n]}' for i, n in enumerate(EXPERIMENTS)])
+    for i, (tab, name) in enumerate(zip(tabs, EXPERIMENTS)):
+        s, c = runs[name]
+        with tab:
+            plan_overview(s, c, prefix=f'exp{i}', title=name)
+            weekly_section(s, c, prefix=f'exp{i}')
+            with st.expander('Исходные данные примера'):
+                frames = PIO.frames(s)
+                for sheet in ('Поставки', 'Получатели', 'Плечи'):
+                    st.markdown(f'*{sheet}*')
+                    st.dataframe(frames[sheet], hide_index=True, width='stretch')
 
 
 # ------------------------------------------------------------------ ввод данных

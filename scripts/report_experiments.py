@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from okno import plan_digest as D  # noqa: E402
 from okno import planner_weekly as W  # noqa: E402
 from okno.northern_supply import compare, load_scenario  # noqa: E402
 
@@ -48,6 +49,9 @@ def main():
             L.append(f"| {oid} | {W.rub(v['plan_rub'])} | {W.rub(v['proposal_rub'])} | {W.rub(v['plan_rub'] - v['proposal_rub'])} | "
                      f"{W.t(v['plan_left_t'])} → {W.t(v['proposal_left_t'])} |")
         L += ['']
+        (OUT / 'examples').mkdir(exist_ok=True)
+        (OUT / 'examples' / f'{key}.md').write_text(D.report_md(s, c, title), encoding='utf-8')
+        L += [f'Полный разбор примера: `reports/planner/examples/{key}.md`.', '']
         weekly = W.weekly(s, p)
         weekly.to_csv(OUT / f'{key}_weekly.csv', index=False, sep=';', encoding='utf-8-sig')
         L += [f'Недельный план: `reports/planner/{key}_weekly.csv` ({len(weekly)} строк).', '']

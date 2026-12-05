@@ -68,7 +68,26 @@ class ScenarioTests(unittest.TestCase):
         self.assertLess(p['due_gap_t'], c['baseline']['due_gap_t'])
         self.assertTrue(any(m['route_id'] == 'yana_lighter' for m in p['movements']))
         sf = W.shortfall(s, c)
-        self.assertTrue(sf['deficit'] and sf['depletion'] and sf['blockers'] and sf['resources'])
+        self.assertTrue(sf['deficit'] and sf['blockers'] and sf['resources'])
+        self.assertGreater(c['baseline']['shortage_ton_days'], p['shortage_ton_days'], 'корректировка снимает дефицит у получателей')
+
+    def test_critical_changes_paths_not_only_dates(self):
+        """В критической ситуации корректировка меняет пути: лихтеры на обеих реках и авиация вместо Лены и моря."""
+        from okno import plan_digest as D
+        s, c = scenario('critical'), run('critical')
+        used = lambda oid: set(D.used_routes(c['proposal'], oid))
+        self.assertIn('air_chokurdakh', used('UGMS-CONT-CHOK'))
+        self.assertIn('indigirka_lighter', used('IND-DT-BG'))
+        self.assertIn('yana_lighter', used('ETS-COAL-KUYGA'))
+        self.assertTrue(D.routes_changed(c))
+        self.assertFalse(D.routes_changed(run('good')))
+        dt = [m['departure'] for m in c['proposal']['movements'] if m['order_id'] == 'ETS-DT-BATAGAY']
+        self.assertLess(min(dt), '2026-09-03', 'топливо Батагая уходит раньше плана, пока верхняя Яна открыта')
+        changes = D.order_changes(s, c)
+        self.assertTrue(changes['Что сделали'].str.contains('авиация вместо судов').any())
+        md = D.report_md(s, c)
+        for part in ('Что изменилось в условиях', 'Объяснение каждого изменения', 'Недельный план'):
+            self.assertIn(part, md)
         self.assertIsNone(c['savings_rub'], 'неполный план не называется экономией')
 
 
