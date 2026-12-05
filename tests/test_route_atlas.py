@@ -123,3 +123,49 @@ def test_atlas_api_and_legacy_map_remain_available(monkeypatch, atlas):
             assert client.get(url).status_code == 200
         assert '/route-map.js' in client.get('/').text
         assert '/navigation.js' in client.get('/conditions.html').text
+
+
+def test_path_search_reuses_known_chains_and_marks_assembled_links(atlas):
+    from okno.route_atlas import find_paths
+    known = find_paths(atlas, 'berkakit', 'yakutsk')
+    assert [p['known_journey_id'] for p in known['paths']] == ['rail-yakutsk', 'rail-yakutsk-ice']
+    found = find_paths(atlas, 'berkakit', 'olenek')
+    assert found['total'] == len(found['paths']) > 0
+    for path in found['paths']:
+        assert path['evidence'] == 'assembled' and path['known_journey_id'] is None
+        assert path['origin'] == path['legs'][0]['origin'] and path['destination'] == path['legs'][-1]['destination']
+        for a, b in zip(path['legs'], path['legs'][1:]):
+            assert a['destination'] == b['origin'] and len(a['geometry']['coordinates']) >= 2
+        stops = [path['origin'], *[l['destination'] for l in path['legs']]]
+        assert len(stops) == len(set(stops))
+        # Rail → car transfer at Nizhny Bestyakh is published; the link at Yakutsk is assembled, not confirmed.
+        at = {t['at']: t for t in path['transitions']}
+        assert at['nizhny_bestyakh']['confirmed'] and not at['yakutsk']['confirmed']
+        assert all(l['cost_rub'] is None and l['duration_hours'] is None for l in path['legs'])
+    lengths = [len(p['legs']) for p in found['paths']]
+    assert lengths == sorted(lengths)
+
+
+def test_path_search_respects_transport_and_direction(atlas):
+    from okno.route_atlas import find_paths
+    no_air = find_paths(atlas, 'berkakit', 'olenek', ['rail', 'road'])
+    assert no_air['paths'] and all(l['mode'] != 'air' for p in no_air['paths'] for l in p['legs'])
+    assert find_paths(atlas, 'berkakit', 'olenek', ['road', 'air'])['paths'] == []
+    assert find_paths(atlas, 'yakutsk', 'berkakit')['paths'] == []   # legs keep the published direction
+    assert find_paths(atlas, 'yakutsk', 'yakutsk')['paths'] == []
+    with pytest.raises(ValueError):
+        find_paths(atlas, 'nowhere', 'yakutsk')
+    with pytest.raises(ValueError):
+        find_paths(atlas, 'berkakit', 'yakutsk', ['teleport'])
+
+
+def test_path_search_api(monkeypatch):
+    monkeypatch.setenv('OKNO_MAP_WEATHER_AUTO_REFRESH', '0')
+    monkeypatch.setenv('OKNO_NAV_AUTO_REFRESH', '0')
+    with TestClient(create_app()) as client:
+        r = client.get('/api/atlas/paths', params=[('origin', 'berkakit'), ('destination', 'olenek'),
+                                                   ('mode', 'rail'), ('mode', 'road')])
+        assert r.status_code == 200 and r.headers['cache-control'] == 'no-store'
+        assert r.json()['groups'] == ['rail', 'road'] and r.json()['paths']
+        assert client.get('/api/atlas/paths', params={'origin': 'x', 'destination': 'olenek'}).status_code == 400
+        assert client.get('/api/atlas/paths', params={'origin': 'berkakit'}).status_code == 422

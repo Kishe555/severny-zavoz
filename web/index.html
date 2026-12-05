@@ -38,7 +38,13 @@
   <main class="atlas-layout" id="atlas-layout">
     <aside class="atlas-sidebar" aria-label="Выбор пути или точки">
       <div class="sidebar-heading"><div class="eyebrow" id="list-eyebrow">ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ</div><div class="sidebar-title"><h1 id="list-title">Пути доставки</h1><span id="atlas-visible" class="count">—</span></div><p id="list-description">Нажмите на путь: увидите начало, конец, участки и смену транспорта.</p></div>
-      <div class="sidebar-controls"><label class="atlas-search"><span data-icon="search"></span><input id="atlas-search" type="search" placeholder="Откуда, куда или через какой пункт" aria-label="Поиск по путям и точкам"></label>
+      <form id="path-search" class="path-search" aria-label="Поиск пути из пункта А в пункт Б">
+        <div class="path-search-title"><strong>Из пункта А в пункт Б</strong><small>Соберём цепочку из участков справочника</small></div>
+        <div class="path-search-points"><label><span>Откуда</span><select id="path-from" required></select></label><button type="button" id="path-swap" class="path-swap" aria-label="Поменять пункты местами" title="Поменять местами">⇅</button><label><span>Куда</span><select id="path-to" required></select></label></div>
+        <div id="path-modes" class="transport-filters path-modes" role="group" aria-label="Какой транспорт можно использовать"></div>
+        <div class="path-search-actions"><button type="submit" id="path-find" class="primary-button"><span data-icon="search"></span>Найти пути</button><button type="button" id="path-reset" class="quiet-button" hidden>К списку путей</button></div>
+      </form>
+      <div class="sidebar-controls" id="catalogue-controls"><label class="atlas-search"><span data-icon="search"></span><input id="atlas-search" type="search" placeholder="Откуда, куда или через какой пункт" aria-label="Поиск по путям и точкам"></label>
       <div id="transport-filters" class="transport-filters" role="group" aria-label="Вид доставки"></div>
       <label id="transfer-filter-label" class="transfer-filter"><input type="checkbox" id="transfer-filter"> Со сменой транспорта</label></div>
       <div class="atlas-list" id="atlas-list" aria-live="polite"><div class="empty">Загружаем пути доставки…</div></div>

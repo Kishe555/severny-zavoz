@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from okno.map_weather import WeatherService
 from okno.navigation import NavigationService
-from okno.route_atlas import load_atlas, journey_geojson
+from okno.route_atlas import load_atlas, journey_geojson, find_paths
 from okno.winter_refresh import WinterService
 from okno.gauge_water import WaterService
 
@@ -118,6 +118,15 @@ def create_app(weather=None, navigation=None, winter=None, water=None):
     @app.get('/api/atlas')
     def get_atlas():
         return JSONResponse(load_atlas(), headers={'Cache-Control': 'no-store'})
+
+    @app.get('/api/atlas/paths')
+    def get_paths(origin: str, destination: str, mode: list[str] | None = Query(default=None),
+                  limit: int = Query(default=8, ge=1, le=20)):
+        try:
+            result = find_paths(load_atlas(), origin, destination, mode, limit)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return JSONResponse(result, headers={'Cache-Control': 'no-store'})
 
     @app.get('/api/winter')
     def get_winter(load_t: float = Query(default=20, gt=0, le=100), days: int = Query(default=14, ge=1, le=30)):

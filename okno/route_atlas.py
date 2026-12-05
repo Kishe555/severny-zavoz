@@ -208,3 +208,90 @@ def journey_geojson(data, journey_id):
                     checked_at=route['checked_at'], evidence=route['evidence'],
                     ready_for_optimization=False, operational_status='reference_only',
                     geometry_notice=data['geometry_notice']))
+
+
+GROUPS = {'road': 'road', 'winter': 'road', 'road_ferry': 'road', 'rail': 'rail',
+          'river': 'river', 'sea': 'river', 'river_sea': 'river', 'air': 'air'}
+MAX_LEGS = 6
+
+
+def find_paths(data, origin, destination, groups=None, limit=8):
+    """Цепочки «из А в Б», собранные из участков справочных путей атласа.
+
+    Участки идут только в опубликованном направлении. Стыковка участков из разных
+    путей не подтверждена источником и помечается как требующая проверки.
+    Расстояния, сроки и стоимость не придумываются: их в атласе нет.
+    """
+    points = {p['id']: p for p in data['points']}
+    if origin not in points or destination not in points:
+        raise ValueError('Неизвестный пункт')
+    groups = set(groups or GROUPS.values())
+    if not groups <= set(GROUPS.values()):
+        raise ValueError('Неизвестный вид транспорта')
+    legs, owner, outgoing = {}, {}, defaultdict(list)
+    for journey in data['journeys']:
+        for i, leg in enumerate(journey['legs']):
+            key = (leg['origin'], leg['destination'], leg['mode'])
+            owner.setdefault(key, []).append((journey, i))
+            if key not in legs and GROUPS[leg['mode']] in groups:
+                legs[key] = leg
+                outgoing[leg['origin']].append(key)
+    found = []
+
+    def walk(point, visited, chain):
+        if point == destination:
+            found.append(list(chain))
+            return
+        if len(chain) >= MAX_LEGS:
+            return
+        for key in outgoing[point]:
+            if key[1] not in visited:
+                chain.append(key)
+                walk(key[1], visited | {key[1]}, chain)
+                chain.pop()
+
+    if origin != destination:
+        walk(origin, {origin}, [])
+    whole = {tuple((l['origin'], l['destination'], l['mode']) for l in j['legs']): j for j in data['journeys']}
+
+    def changes(chain):
+        return sum(GROUPS[a[2]] != GROUPS[b[2]] for a, b in zip(chain, chain[1:]))
+
+    found.sort(key=lambda c: (len(c), changes(c), [points[k[1]]['name'] for k in c]))
+    return dict(origin=origin, destination=destination, groups=sorted(groups), total=len(found),
+                paths=[_itinerary(data, chain, legs, owner, whole.get(tuple(chain)), points)
+                       for chain in found[:limit]])
+
+
+def _transition(chain, i, owner, points):
+    a, b = chain[i], chain[i + 1]
+    for journey, j in owner[a]:
+        if j + 1 < len(journey['legs']) and (journey['legs'][j+1]['origin'], journey['legs'][j+1]['destination'],
+                                             journey['legs'][j+1]['mode']) == b:
+            known = [t for t in journey['transitions'] if t['after_leg'] == j]
+            return [dict(t, after_leg=i) for t in known]
+    change = GROUPS[a[2]] != GROUPS[b[2]] or a[2] != b[2]
+    source = owner[b][0][0]['legs'][owner[b][0][1]]['source_ids'][:1]
+    return [dict(after_leg=i, at=a[1], kind='assembled_link', confirmed=False, cargo_transshipment=change,
+                 source_ids=source, title='Смена транспорта' if change else 'Стыковка участков',
+                 description=f'Участки взяты из разных справочных путей. Возможность передать груз в пункте '
+                             f'{points[a[1]]["name"]} в одну навигацию источником не подтверждена.')]
+
+
+def _itinerary(data, chain, legs, owner, journey, points):
+    if journey:
+        return dict(deepcopy(journey), search=True, known_journey_id=journey['id'])
+    out = [deepcopy(legs[k]) for k in chain]
+    transitions = [t for i in range(len(chain) - 1) for t in _transition(chain, i, owner, points)]
+    origin, destination = chain[0][0], chain[-1][1]
+    via = [points[k[1]]['name'] for k in chain[:-1]]
+    basins = sorted({b for k in chain for j, _ in owner[k] for b in j['basin_ids']})
+    sources = list(dict.fromkeys(s for leg in out for s in leg['source_ids']))
+    sources += [s for t in transitions for s in t['source_ids'] if s not in sources]
+    return dict(id='found-' + '--'.join(f'{k[0]}.{k[1]}.{k[2]}' for k in chain), search=True, known_journey_id=None,
+                name=f'{points[origin]["name"]} → {points[destination]["name"]}', origin=origin,
+                destination=destination, basin_ids=basins, source_ids=sources, evidence='assembled',
+                summary='Цепочка собрана из участков справочных путей' + (f' через {", ".join(via)}' if via else '') +
+                        '. Это вариант для проверки, а не подтверждённый маршрут перевозчика.',
+                cargo='Вариант поиска', transitions=transitions, legs=out, ready_for_optimization=False,
+                operational_status='reference_only', checked_at=data.get('checked_at'))

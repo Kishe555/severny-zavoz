@@ -1452,3 +1452,24 @@ dialog {
 .gauge-archive{margin-top:24px!important}
 @media(max-width:1200px){.winter-toolbar{gap:9px;padding:9px 18px;font-size:11px}#winter-freshness{max-width:190px;font-size:9px}}
 @media(max-width:660px){.winter-toolbar{padding:10px 13px;gap:8px 10px;font-size:11px}.winter-quiet{font-size:10px;padding:6px 7px}#winter-freshness{order:6;margin-left:0;max-width:100%;flex:1 0 75%;font-size:9px}#winter-refresh{order:7}.ice-card{padding:17px 14px}.ice-event{padding:12px 10px}.ice-event strong{font-size:17px}.ice-event small{font-size:10px}}
+
+/* Поиск пути из А в Б */
+.path-search{margin:0 17px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#f9fbfa}
+.path-search-title{display:flex;flex-direction:column;margin-bottom:9px}
+.path-search-title strong{font-size:13px}
+.path-search-title small{font-size:11px;color:var(--muted)}
+.path-search-points{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end}
+.path-search-points label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.path-search-points select{width:100%;min-width:0;border:1px solid #dae4e3;border-radius:6px;background:#fff;padding:7px 6px;font-size:12px;color:var(--ink);text-transform:none;letter-spacing:0}
+.path-swap{border:1px solid #dae4e3;border-radius:6px;background:#fff;width:32px;height:33px;color:var(--teal);font-size:15px}
+.path-swap:hover{background:#eef5f3}
+.path-modes{margin:9px 0}
+.path-search-actions{display:flex;gap:6px}
+.path-search-actions .primary-button{flex:1;justify-content:center;font-size:12px}
+.path-search-actions .quiet-button{padding:8px 10px;font-size:11px}
+.path-search-actions .primary-button:disabled{opacity:.55;cursor:wait}
+.found-summary{margin:4px 4px 9px;font-size:11px;color:var(--muted);line-height:1.45}
+.found-summary strong{display:block;font-size:13px;color:var(--ink)}
+.path-card-check{display:block;margin-top:5px;font-size:10px;color:#9a6a2f}
+.path-card-check.ok{color:#2c7d69}
+@media(max-width:660px){.atlas-sidebar{height:auto}.atlas-list{flex:none;max-height:340px}.path-search{margin:0 13px 10px}.path-search-points select{font-size:14px;padding:9px 6px}.path-swap{height:38px}}

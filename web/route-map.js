@@ -12,12 +12,19 @@ const AtlasData=(()=>{
    (!q||text([r.name,r.summary,r.cargo,...pointIds(r).map(id=>points[id].name)].join(' ')).includes(q)));
  }
  const safeUrl=v=>/^https?:\/\//i.test(String(v))?String(v):'#';
- return {esc,text,group,groups,pointIds,filterRoutes,safeUrl};
+ function searchPoints(data){
+  const ids=new Set(data.journeys.flatMap(r=>r.legs.flatMap(l=>[l.origin,l.destination])));
+  return data.points.filter(p=>ids.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ }
+ function pathsUrl(origin,destination,modes){
+  const q=new URLSearchParams({origin,destination});modes.forEach(m=>q.append('mode',m));return '/api/atlas/paths?'+q;
+ }
+ return {esc,text,group,groups,pointIds,filterRoutes,safeUrl,searchPoints,pathsUrl};
 })();
 if(typeof module!=='undefined')module.exports=AtlasData;
 
 if(typeof document!=='undefined'){
-const {esc,text,group,groups,pointIds,filterRoutes,safeUrl}=AtlasData;
+const {esc,text,group,groups,pointIds,filterRoutes,safeUrl,searchPoints,pathsUrl}=AtlasData;
 const $=id=>document.getElementById(id);
 const ICONS={
  road:'<path d="m4 10 2-6h12l2 6M3 10h18v8H3zM6 18v3m12-3v3M6 14h2m8 0h2"/>',
@@ -39,8 +46,10 @@ const MODES={road:{name:'Автомобиль',color:'#bb7043',icon:'road'},wint
 const EVIDENCE={documented:'Опубликованная схема',service:'Направление услуги',assembled:'Собрано по участкам'};
 let data,points,sources,basins,riversData,map,tileLayer,winterLayer,crossingLayer,forecastLayer;
 let riverLayer,riverLabels,nodeLayer,gaugeLayer,pathLayer,regionLayer;
-const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null};
-const selected=()=>data.journeys.find(r=>r.id===state.journeyId);
+const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null,search:null,searchModes:['road','rail','river','air']};
+const allJourneys=()=>[...data.journeys,...(state.search?.paths||[])];
+const selected=()=>allJourneys().find(r=>r.id===state.journeyId);
+const SEARCH_MODES=[['road','Авто'],['rail','Ж/д'],['river','Река'],['air','Авиация']];
 const date=v=>v?String(v).split('-').reverse().join('.'):'дата не указана';
 const number=v=>Number(v).toLocaleString('ru-RU',{maximumFractionDigits:2});
 const chip=mode=>`<span class="mode-chip" style="--mode-color:${MODES[mode].color}">${icon(MODES[mode].icon)}${MODES[mode].name}</span>`;
@@ -52,7 +61,9 @@ function clearSelection(){state.journeyId=null;state.gaugeId=null;state.pointId=
 function writeUrl(){
  const u=new URL(location.href);for(const k of ['route','gauge','point','basin','crossing'])u.searchParams.delete(k);
  if(forecastLayer){if(forecastLayer.days!==14)u.searchParams.set('days',forecastLayer.days);else u.searchParams.delete('days');if(forecastLayer.mode==='water')u.searchParams.set('forecast','water');else u.searchParams.delete('forecast');}
- if(state.journeyId)u.searchParams.set('route',state.journeyId);
+ for(const k of ['from','to','via'])u.searchParams.delete(k);
+ if(state.search){u.searchParams.set('from',state.search.origin);u.searchParams.set('to',state.search.destination);if(state.search.groups.length<4)u.searchParams.set('via',state.search.groups.join(','));}
+ if(state.journeyId&&!selected()?.search)u.searchParams.set('route',state.journeyId);
  if(state.gaugeId)u.searchParams.set('gauge',state.gaugeId);
  if(state.crossingId)u.searchParams.set('crossing',state.crossingId);
  if(state.pointId)u.searchParams.set('point',state.pointId);
@@ -63,9 +74,16 @@ function renderTabs(){
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab)));
  const labels={routes:['ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ','Пути доставки','Нажмите на путь: увидите начало, конец, участки и смену транспорта.'],points:['ОТПРАВЛЕНИЕ · ПЕРЕВАЛКА · ПОЛУЧЕНИЕ','Основные точки','Обзорные координаты населённых пунктов и входных узлов.'],gauges:['ЛЕНА · ЯНА · ИНДИГИРКА · КОЛЫМА · ОЛЕНЁК','Гидропосты','Выберите горизонт над картой. Цвет показывает ледовое окно или сигнал маловодья; подробности — при наведении.']};
  const [eyebrow,title,description]=labels[state.tab];$('list-eyebrow').textContent=eyebrow;$('list-title').textContent=title;$('list-description').textContent=description;
- $('transport-filters').hidden=state.tab!=='routes';$('transfer-filter-label').hidden=state.tab!=='routes';
+ $('path-search').hidden=state.tab!=='routes';$('catalogue-controls').hidden=state.tab==='routes'&&Boolean(state.search);
+ $('transport-filters').hidden=state.tab!=='routes';$('transfer-filter-label').hidden=state.tab!=='routes';$('path-reset').hidden=!state.search;
  $('atlas-search').placeholder=state.tab==='routes'?'Откуда, куда или через какой пункт':state.tab==='gauges'?'Река, гидропост или код':'Населённый пункт или узел';
  $('sidebar-note').textContent=state.tab==='gauges'?'Лёд у поста не определяет допуск конкретной переправы.':'Проверяемые ссылки — в карточке каждого пути.';
+}
+function foundCard(r,i){
+ const names=[r.origin,...r.legs.map(l=>l.destination)].map(p=>points[p].name);
+ const open=r.transitions.filter(t=>!t.confirmed).length;
+ const check=r.known_journey_id?'<span class="path-card-check ok">Готовый путь из справочника</span>':`<span class="path-card-check">${open?`Стыковок без подтверждения: ${open}`:'Все стыковки подтверждены'}</span>`;
+ return `<button class="path-card ${state.journeyId===r.id?'selected':''}" data-route="${esc(r.id)}" aria-pressed="${state.journeyId===r.id}" aria-label="Показать вариант ${i+1}: ${esc(names.join(' → '))}"><span class="path-card-top"><span class="path-card-number">ВАРИАНТ ${String(i+1).padStart(2,'0')}</span><span class="path-card-evidence">${r.legs.length} ${r.legs.length===1?'участок':r.legs.length<5?'участка':'участков'}</span></span><strong>${esc(names[0])} → ${esc(names[names.length-1])}</strong><span class="path-card-via">${names.length>2?'Через '+esc(names.slice(1,-1).join(' · ')):'Без промежуточных пунктов'}</span><span class="path-card-modes">${modes(r).map(chip).join('')}</span>${check}</button>`;
 }
 function routeCard(r,i){
  const names=[r.origin,...r.legs.map(l=>l.destination)].map(p=>points[p].name);
@@ -81,6 +99,12 @@ function visiblePoints(){
 function visibleGauges(){return data.gauges.filter(g=>(state.basin==='all'||g.basin_id===state.basin)&&(!state.query||text(g.river+' '+g.name+' '+g.station_code).includes(text(state.query))));}
 function renderList(){
  let html='',count=0;
+ if(state.tab==='routes'&&state.search){
+  const s=state.search,rows=s.paths;count=rows.length;
+  const allowed=SEARCH_MODES.filter(([m])=>s.groups.includes(m)).map(([,n])=>n).join(', ');
+  html=`<div class="found-summary"><strong>${esc(points[s.origin].name)} → ${esc(points[s.destination].name)}</strong>${rows.length?`Найдено вариантов: ${s.total}${s.total>rows.length?`, показаны ${rows.length} самых коротких`:''}. Транспорт: ${esc(allowed)}.`:''}</div>`+(rows.length?rows.map(foundCard).join(''):`<div class="empty"><strong>Путь не найден</strong>В справочнике нет цепочки из ${esc(points[s.origin].name)} в ${esc(points[s.destination].name)} с выбранным транспортом. Участки идут только в направлении завоза — попробуйте добавить вид транспорта или поменять пункты.</div>`);
+  $('atlas-visible').textContent=count;$('atlas-list').innerHTML=html;return;
+ }
  if(state.tab==='routes'){
   const rows=filterRoutes(data,state);count=rows.length;html=rows.map((r)=>routeCard(r,data.journeys.indexOf(r))).join('');
  }else if(state.tab==='points'){
@@ -99,7 +123,7 @@ function transition(t){
 function routeDetail(r){
  const transferCount=r.transitions.filter(t=>t.cargo_transshipment&&t.confirmed).length;
  const related=data.gauges.filter(g=>r.basin_ids.includes(g.basin_id));
- return `<div class="detail-inner"><div class="detail-header"><div><div class="detail-step-label">ВЫБРАННЫЙ ПУТЬ</div><h2>${esc(points[r.origin].name)} <span>→</span><br>${esc(points[r.destination].name)}</h2></div><button class="detail-close" data-clear aria-label="Закрыть путь">×</button></div><p class="detail-description">${esc(r.summary)}</p>${winterLayer?.routeStatus(r)||''}<div class="detail-tags">${modes(r).map(chip).join('')}</div><div class="detail-facts"><span>${r.legs.length} ${r.legs.length===1?'участок':r.legs.length<5?'участка':'участков'}</span><span>Перегрузок подтверждено: ${transferCount}</span><span>${EVIDENCE[r.evidence]}</span></div><h3>Как едет груз</h3><div class="route-timeline">${r.legs.map((l,i)=>`<article class="route-stage"><span class="stage-index">${i+1}</span><button class="stage-button ${state.leg===i?'active':''}" data-leg="${i}" style="--mode-color:${MODES[l.mode].color}" aria-pressed="${state.leg===i}" aria-label="Показать участок ${i+1}: ${esc(points[l.origin].name)} — ${esc(points[l.destination].name)}">${icon(MODES[l.mode].icon)}<span>${esc(points[l.origin].name)} → ${esc(points[l.destination].name)}</span></button><p>${esc(l.title)}</p>${l.via.length?`<p class="stage-via">Ориентиры: ${l.via.map(id=>esc(points[id].name)).join(' · ')}</p>`:''}${l.note?`<p>${esc(l.note)}</p>`:''}<p class="stage-geometry">${esc(l.geometry_notice)}</p>${sourceLink(l.source_ids[0])}${r.transitions.filter(t=>t.after_leg===i).map(transition).join('')}</article>`).join('')}<article class="route-stage"><span class="stage-index">${r.legs.length+1}</span><strong class="stage-button">${esc(points[r.destination].name)}</strong><p>Пункт назначения</p></article></div><div class="detail-actions"><button class="primary-button" data-fit>${icon('fit')}Весь путь</button><button class="quiet-button" id="atlas-download">${icon('download')}GeoJSON</button></div><p class="detail-note">Точки — обзорные координаты. Пункт по пути не означает обязательную остановку или выгрузку. Доступность перевозки сегодня здесь не проверяется.</p><details><summary>Гидропосты бассейнов этого пути · ${related.length}</summary><p class="detail-note">Это связь по бассейну, а не подтверждение глубин каждого участка.</p>${related.map(g=>`<button class="gauge-link" data-gauge="${esc(g.id)}">${esc(g.river)} · ${esc(g.name)}<small>Пост ${esc(g.station_code)} · последнее значение ${date(g.last_date)}</small></button>`).join('')}</details><details><summary>Источники этого пути · ${r.source_ids.length}</summary>${sourceItems(r.source_ids)}</details></div>`;
+ return `<div class="detail-inner"><div class="detail-header"><div><div class="detail-step-label">${r.search?'НАЙДЕННЫЙ ВАРИАНТ':'ВЫБРАННЫЙ ПУТЬ'}</div><h2>${esc(points[r.origin].name)} <span>→</span><br>${esc(points[r.destination].name)}</h2></div><button class="detail-close" data-clear aria-label="Закрыть путь">×</button></div><p class="detail-description">${esc(r.summary)}</p>${winterLayer?.routeStatus(r)||''}<div class="detail-tags">${modes(r).map(chip).join('')}</div><div class="detail-facts"><span>${r.legs.length} ${r.legs.length===1?'участок':r.legs.length<5?'участка':'участков'}</span><span>Перегрузок подтверждено: ${transferCount}</span><span>${EVIDENCE[r.evidence]}</span></div><h3>Как едет груз</h3><div class="route-timeline">${r.legs.map((l,i)=>`<article class="route-stage"><span class="stage-index">${i+1}</span><button class="stage-button ${state.leg===i?'active':''}" data-leg="${i}" style="--mode-color:${MODES[l.mode].color}" aria-pressed="${state.leg===i}" aria-label="Показать участок ${i+1}: ${esc(points[l.origin].name)} — ${esc(points[l.destination].name)}">${icon(MODES[l.mode].icon)}<span>${esc(points[l.origin].name)} → ${esc(points[l.destination].name)}</span></button><p>${esc(l.title)}</p>${l.via.length?`<p class="stage-via">Ориентиры: ${l.via.map(id=>esc(points[id].name)).join(' · ')}</p>`:''}${l.note?`<p>${esc(l.note)}</p>`:''}<p class="stage-geometry">${esc(l.geometry_notice)}</p>${sourceLink(l.source_ids[0])}${r.transitions.filter(t=>t.after_leg===i).map(transition).join('')}</article>`).join('')}<article class="route-stage"><span class="stage-index">${r.legs.length+1}</span><strong class="stage-button">${esc(points[r.destination].name)}</strong><p>Пункт назначения</p></article></div><div class="detail-actions"><button class="primary-button" data-fit>${icon('fit')}Весь путь</button>${r.search&&!r.known_journey_id?'':`<button class="quiet-button" id="atlas-download">${icon('download')}GeoJSON</button>`}</div>${r.search&&!r.known_journey_id?'<p class="detail-note">Вариант собран поиском из участков разных справочных путей. Смену транспорта в пунктах стыковки, сроки и стоимость нужно подтвердить у перевозчиков.</p>':''}<p class="detail-note">Точки — обзорные координаты. Пункт по пути не означает обязательную остановку или выгрузку. Доступность перевозки сегодня здесь не проверяется.</p><details><summary>Гидропосты бассейнов этого пути · ${related.length}</summary><p class="detail-note">Это связь по бассейну, а не подтверждение глубин каждого участка.</p>${related.map(g=>`<button class="gauge-link" data-gauge="${esc(g.id)}">${esc(g.river)} · ${esc(g.name)}<small>Пост ${esc(g.station_code)} · последнее значение ${date(g.last_date)}</small></button>`).join('')}</details><details><summary>Источники этого пути · ${r.source_ids.length}</summary>${sourceItems(r.source_ids)}</details></div>`;
 }
 function gaugeDetail(g){
  const archiveLink=sources[g.source_ids[0]].url;
@@ -197,8 +221,9 @@ function fitOverview(){
 function fitSelected(){const r=selected();if(r){const legs=state.leg===null?r.legs:[r.legs[state.leg]];fitBounds(legs.flatMap(l=>l.geometry.coordinates.map(c=>[c[1],c[0]])));}else fitOverview();}
 function mobileMap(){if(innerWidth<=660)$('map').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 function selectRoute(id){
- const r=data.journeys.find(r=>r.id===id);if(!r)return;
- if(!filterRoutes(data,state).some(j=>j.id===id)){state.basin='all';state.mode='all';state.query='';state.transferOnly=false;syncControls();}
+ const r=allJourneys().find(r=>r.id===id);if(!r)return;
+ if(!r.search&&state.search){state.search=null;syncControls();}
+ if(!r.search&&!filterRoutes(data,state).some(j=>j.id===id)){state.basin='all';state.mode='all';state.query='';state.transferOnly=false;syncControls();}
  clearSelection();state.journeyId=id;state.lastJourneyId=id;state.tab='routes';update();
  document.querySelector('.path-card.selected')?.scrollIntoView({block:'nearest'});
  fitSelected();mobileMap();
@@ -210,10 +235,28 @@ function selectGauge(id){const g=data.gauges.find(g=>g.id===id);if(!g)return;cle
 function syncControls(){
  $('atlas-search').value=state.query;$('atlas-basin').value=state.basin;$('transfer-filter').checked=state.transferOnly;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));
+ document.querySelectorAll('[data-search-mode]').forEach(b=>b.setAttribute('aria-pressed',String(state.searchModes.includes(b.dataset.searchMode))));
+ if(state.search){$('path-from').value=state.search.origin;$('path-to').value=state.search.destination;}
 }
+async function runSearch(origin,destination){
+ const b=$('path-find');
+ if(origin===destination){status('Выберите разные пункты отправления и назначения.');return;}
+ if(!state.searchModes.length){status('Выберите хотя бы один вид транспорта.');return;}
+ b.disabled=true;status('');
+ try{
+  const response=await fetch(pathsUrl(origin,destination,state.searchModes));if(!response.ok)throw Error(response.status);
+  const result=await response.json();
+  clearSelection();state.tab='routes';state.query='';state.search=result;
+  if(result.paths.length){state.journeyId=result.paths[0].id;state.lastJourneyId=result.paths[0].id;}
+  syncControls();update();
+  if(result.paths.length){fitSelected();mobileMap();}else fitOverview();
+ }catch(error){console.error(error);status('Не удалось выполнить поиск пути. Повторите попытку.');}
+ finally{b.disabled=false;}
+}
+function resetSearch(){clearSelection();state.search=null;syncControls();update();fitOverview();}
 function switchTab(tab){if(!['routes','points','gauges'].includes(tab))return;clearSelection();state.tab=tab;state.query='';syncControls();update();fitOverview();}
 function filterChanged(){
- const r=selected();if(r&&!filterRoutes(data,state).some(j=>j.id===r.id))clearSelection();
+ const r=selected();if(r&&!r.search&&!filterRoutes(data,state).some(j=>j.id===r.id))clearSelection();
  renderList();renderDetail();renderMap();writeUrl();
 }
 function initMap(){
@@ -240,7 +283,11 @@ function installEvents(){
   winterLayer.refresh();forecastLayer.refresh();
  });
  $('gauge-forecast-mode').addEventListener('change',()=>{forecastLayer.mode=$('gauge-forecast-mode').value;writeUrl();renderForecast();});
- $('atlas-home').addEventListener('click',()=>{clearSelection();state.basin='all';state.query='';state.mode='all';state.transferOnly=false;syncControls();update();fitOverview();});
+ $('path-search').addEventListener('submit',e=>{e.preventDefault();runSearch($('path-from').value,$('path-to').value);});
+ $('path-swap').addEventListener('click',()=>{const a=$('path-from').value;$('path-from').value=$('path-to').value;$('path-to').value=a;});
+ $('path-reset').addEventListener('click',resetSearch);
+ $('path-modes').addEventListener('click',e=>{const b=e.target.closest('[data-search-mode]');if(!b)return;const m=b.dataset.searchMode;state.searchModes=state.searchModes.includes(m)?state.searchModes.filter(x=>x!==m):[...state.searchModes,m];syncControls();});
+ $('atlas-home').addEventListener('click',()=>{clearSelection();state.search=null;state.basin='all';state.query='';state.mode='all';state.transferOnly=false;syncControls();update();fitOverview();});
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
  $('atlas-basin').addEventListener('change',()=>{state.basin=$('atlas-basin').value;clearSelection();filterChanged();fitOverview();});
  $('atlas-search').addEventListener('input',()=>{state.query=$('atlas-search').value;filterChanged();});
@@ -255,7 +302,7 @@ function installEvents(){
   else if(e.target.closest('[data-return-route]'))selectRoute(state.lastJourneyId);
   else if(e.target.closest('#atlas-download')){
    const route=selected();if(!route)return;const b=$('atlas-download');b.disabled=true;
-   try{const response=await fetch(`/api/atlas/journeys/${encodeURIComponent(route.id)}.geojson`);if(!response.ok)throw Error(response.status);const url=URL.createObjectURL(await response.blob());const a=document.createElement('a');a.href=url;a.download=route.id+'.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}catch(error){status('Не удалось скачать путь. Повторите попытку.');}finally{if(b.isConnected)b.disabled=false;}
+   try{const id=route.known_journey_id||route.id;const response=await fetch(`/api/atlas/journeys/${encodeURIComponent(id)}.geojson`);if(!response.ok)throw Error(response.status);const url=URL.createObjectURL(await response.blob());const a=document.createElement('a');a.href=url;a.download=id+'.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}catch(error){status('Не удалось скачать путь. Повторите попытку.');}finally{if(b.isConnected)b.disabled=false;}
   }
  });
  $('atlas-fit').addEventListener('click',()=>{state.leg=null;renderDetail();renderPathLayer();fitSelected();});
@@ -287,13 +334,19 @@ async function startAtlas(){
   $('atlas-basin').innerHTML='<option value="all">Вся Якутия</option>'+data.basins.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
   $('transport-filters').innerHTML=[['all','Все'],['road','Авто'],['rail','Ж/д'],['river','Река'],['air','Авиация']].map(([id,label])=>`<button data-mode="${id}" aria-pressed="${id==='all'}">${id==='all'?'':icon(id)}${label}</button>`).join('');
   $('atlas-source-list').innerHTML=sourceItems(data.sources.map(s=>s.id));
+  const options=searchPoints(data).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('path-from').innerHTML=options;$('path-to').innerHTML=options;
+  if(points.berkakit)$('path-from').value='berkakit';if(points.olenek)$('path-to').value='olenek';
+  $('path-modes').innerHTML=SEARCH_MODES.map(([id,label])=>`<button type="button" data-search-mode="${id}" aria-pressed="true">${icon(id)}${label}</button>`).join('');
   installEvents();const query=new URLSearchParams(location.search);if(basins[query.get('basin')])state.basin=query.get('basin');syncControls();update();
   const results=await Promise.allSettled([fetch('/assets/land.geojson').then(r=>r.json()),fetch('/assets/yakutia-rivers.geojson').then(r=>r.json())]);
   if(results[0].status==='fulfilled')L.geoJSON(results[0].value,{pane:'base',interactive:false,style:{fillColor:'#f2f5e9',fillOpacity:1,color:'#b9cbb9',weight:1}}).addTo(map);
   if(results[1].status==='fulfilled')riversData=results[1].value;else status('Речная основа временно недоступна. Схемы путей сохранены.');
   renderRiverLayer();
-  const r=query.get('route'),g=query.get('gauge'),p=query.get('point'),c=query.get('crossing');
-  if(data.journeys.some(x=>x.id===r))selectRoute(r);else if(data.gauges.some(x=>x.id===g))selectGauge(g);else if((data.crossings||[]).some(x=>x.id===c))selectCrossing(c);else if(points[p])selectPoint(p);else fitOverview();
+  const r=query.get('route'),g=query.get('gauge'),p=query.get('point'),c=query.get('crossing'),from=query.get('from'),to=query.get('to');
+  const via=(query.get('via')||'').split(',').filter(m=>SEARCH_MODES.some(([id])=>id===m));if(via.length)state.searchModes=via;
+  if(points[from]&&points[to]){$('path-from').value=from;$('path-to').value=to;await runSearch(from,to);}
+  else if(data.journeys.some(x=>x.id===r))selectRoute(r);else if(data.gauges.some(x=>x.id===g))selectGauge(g);else if((data.crossings||[]).some(x=>x.id===c))selectCrossing(c);else if(points[p])selectPoint(p);else fitOverview();
   winterLayer.refresh();forecastLayer.refresh();setInterval(()=>{if(!document.hidden){winterLayer.refresh();forecastLayer.refresh();}},60000);
  }catch(error){console.error(error);$('atlas-list').innerHTML='<div class="empty"><strong>Не удалось загрузить пути</strong>Обновите страницу после запуска сервера карты.</div>';$('atlas-detail').innerHTML='<div class="empty">Каталог путей недоступен.</div>';status('Данные карты недоступны. Обновите страницу.');}
 }
