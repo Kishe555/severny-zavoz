@@ -31,15 +31,23 @@ def main():
          '(`scripts/build_experiments.py`). Одинаковые заказы, тарифы, запасы и сеть; меняются условия. '
          'Все объёмы, запасы, мощности и тарифы, кроме авиатарифа, — СИНТЕТИЧЕСКИЕ. '
          'Исходный план — по сведениям на 27.08.2026, решение — 31.08.2026, горизонт 42 сут.', '']
+    totals = []
     for key, title in CASES.items():
         s = load_scenario(ROOT / f'data/northern_supply/experiments/{key}.json')
         c = compare(s)
         p = c['proposal']
         L += [f'## {title}', '', f"Изменившиеся условия: {s['conditions_changed']}", '',
               f"Статус корректировки: **{'полный план' if p['status'] == 'optimal' else 'НЕПОЛНЫЙ ПЛАН'}**; "
-              f"постановка: {p['formulation']}.", '', md(W.compare_table(c)), '']
-        if not c['savings_eligible']:
-            L += ['Выполнение различается — разница расходов не называется экономией.', '']
+              f"постановка: {p['formulation']}.", '', md(W.compare_table(c, s)), '',
+              f"**Итог: {W.verdict(s, c)}**", '']
+        e = W.economics(s, c)
+        totals.append((title, e))
+        L += ['| Заказ | План с довозом, ₽ | Корректировка с довозом, ₽ | Экономия, ₽ | Не довезено: план → корр., т |',
+              '|---|---|---|---|---|']
+        for oid, v in e['by_order'].items():
+            L.append(f"| {oid} | {W.rub(v['plan_rub'])} | {W.rub(v['proposal_rub'])} | {W.rub(v['plan_rub'] - v['proposal_rub'])} | "
+                     f"{W.t(v['plan_left_t'])} → {W.t(v['proposal_left_t'])} |")
+        L += ['']
         weekly = W.weekly(s, p)
         weekly.to_csv(OUT / f'{key}_weekly.csv', index=False, sep=';', encoding='utf-8-sig')
         L += [f'Недельный план: `reports/planner/{key}_weekly.csv` ({len(weekly)} строк).', '']
@@ -55,6 +63,17 @@ def main():
             L += ['### Чего выполнить нельзя', '', sf['delivered'], '']
             for t, k in (('Дефицит', 'deficit'), ('Запасы', 'depletion'), ('Что мешает', 'blockers'), ('Что помогло бы', 'resources')):
                 L += [f'*{t}*', ''] + [f'- {x}' for x in sf[k]] + ['']
+    head = ['## Итог: сколько сэкономлено', '',
+            'Корректировка сначала соблюдает сроки и запасы (1-я категория, затем 2-я), затем минимизирует полную стоимость. '
+            'К плану, который не довозит груз, добавлена стоимость довоза: топливо и уголь — зимником '
+            f'({W.WINTER_BASIS}), продовольствие и контейнеры — авиацией.', '',
+            '| Сценарий | План с довозом, ₽ | Корректировка с довозом, ₽ | Сэкономлено, ₽ | % | Недовоз к сроку, т |',
+            '|---|---|---|---|---|---|']
+    for title, e in totals:
+        head.append(f"| {title} | {W.rub(e['plan_full_rub'])} | {W.rub(e['proposal_full_rub'])} | **{W.rub(e['saved_rub'])}** | "
+                    f"{e['saved_pct']:.1f} | {W.t(e['due_gap_plan_t'])} → {W.t(e['due_gap_proposal_t'])} |")
+    head += [f"| **Всего** | | | **{W.rub(sum(e['saved_rub'] for _, e in totals))}** | | |", '']
+    L[4:4] = head
     (OUT / 'experiments.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
     print('ok', OUT / 'experiments.md')
 

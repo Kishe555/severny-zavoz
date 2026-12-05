@@ -224,3 +224,20 @@ class InputTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EconomicsTests(unittest.TestCase):
+    def test_savings_with_completion_cost(self):
+        from okno import planner_weekly as W
+        res = {}
+        for k in ('good', 'restricted', 'critical'):
+            s = load_scenario(EXP / f'{k}.json')
+            c = compare(s)
+            e = W.economics(s, c)
+            res[k] = e
+            self.assertTrue(e['deadlines_kept'], k)
+            self.assertGreaterEqual(e['saved_rub'], -1, k)
+            self.assertAlmostEqual(e['saved_rub'], e['plan_full_rub'] - e['proposal_full_rub'], places=3)
+        self.assertLess(abs(res['good']['saved_rub']), 1)
+        self.assertGreater(res['restricted']['saved_rub'], 0)
+        self.assertIn('Сэкономлено', W.verdict(load_scenario(EXP / 'restricted.json'), compare(load_scenario(EXP / 'restricted.json'))))

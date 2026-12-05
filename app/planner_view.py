@@ -201,9 +201,18 @@ def weekly_tab(scenario, result, prefix='main'):
         st.error('Статус: НЕПОЛНЫЙ ПЛАН — выполнить всё в горизонте невозможно. Сокращение доставленного объёма '
                  'не считается экономией.')
     st.caption(f"Постановка: {result['proposal'].get('formulation', 'LP')}. Расчёт по дням; таблица ниже сведена по неделям.")
-    st.dataframe(W.compare_table(result), hide_index=True, width='stretch')
-    if not result['savings_eligible']:
-        st.caption('Выполнение различается или неполное — разница расходов не называется экономией.')
+    e = W.economics(scenario, result)
+    m1, m2, m3 = st.columns(3)
+    m1.metric('Сэкономлено (с учётом довоза)', W.rub(e['saved_rub']), f"{e['saved_pct']:.1f} %")
+    m2.metric('Полная стоимость: план → корректировка', W.rub(e['proposal_full_rub']),
+              f"{W.rub(e['proposal_full_rub'] - e['plan_full_rub'])}", delta_color='inverse')
+    m3.metric('Недовоз к сроку', W.t(e['due_gap_proposal_t']),
+              f"{W.t(e['due_gap_proposal_t'] - e['due_gap_plan_t'])}", delta_color='inverse')
+    (st.success if e['saved_rub'] >= 0 and e['deadlines_kept'] else st.warning)(W.verdict(scenario, result))
+    st.caption('Цель корректировки: сначала сроки и запасы 1-й категории, затем 2-й, затем минимум полной стоимости. '
+               'Экономия считается честно: к плану, который не довозит груз, добавлена стоимость довоза '
+               '(топливо и уголь — зимником, ' + W.WINTER_BASIS + '; продовольствие и контейнеры — авиацией).')
+    st.dataframe(W.compare_table(result, scenario), hide_index=True, width='stretch')
     sf = W.shortfall(scenario, result)
     if sf:
         with st.container(border=True):
@@ -287,7 +296,10 @@ def experiments_tab():
             s, c = _run_experiment(str(path))
             runs[name] = (s, c)
             b, p = c['baseline'], c['proposal']
+            e = W.economics(s, c)
             rows.append({'Сценарий': name.split(': ')[1], 'Статус': 'полный' if p['status'] == 'optimal' else 'НЕПОЛНЫЙ',
+                         'СЭКОНОМЛЕНО, ₽': round(e['saved_rub']), 'Экономия, %': round(e['saved_pct'], 1),
+                         'С довозом: план, ₽': round(e['plan_full_rub']), 'С довозом: корр., ₽': round(e['proposal_full_rub']),
                          'Расходы: план, ₽': round(b['remaining_cost_rub']), 'Расходы: корр., ₽': round(p['remaining_cost_rub']),
                          'Вовремя: план, т': round(sum(o['on_time_t'] for o in b['orders'])),
                          'Вовремя: корр., т': round(sum(o['on_time_t'] for o in p['orders'])),
@@ -295,6 +307,9 @@ def experiments_tab():
                          'Дефицит: план, т·сут': round(b['shortage_ton_days']), 'Дефицит: корр., т·сут': round(p['shortage_ton_days']),
                          'Авиация: план, т': round(b['air_t']), 'Авиация: корр., т': round(p['air_t'])})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
+    total = sum(r['СЭКОНОМЛЕНО, ₽'] for r in rows)
+    st.success(f'Итог по трём сценариям: сэкономлено {W.rub(total)} при сохранении или улучшении сроков. '
+               'Без довоза исходный план выглядит дешевле лишь потому, что не довозит груз.')
     pick = st.radio('Подробно', list(EXPERIMENTS), horizontal=True, key='exp_pick', format_func=lambda x: x.split(': ')[1])
     s, c = runs[pick]
     st.info('Изменившиеся условия: ' + s.get('conditions_changed', ''))
