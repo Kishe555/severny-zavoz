@@ -193,59 +193,9 @@ def _reasons(scenario, result):
 
 # ------------------------------------------------------------------ недельный план целиком
 def weekly_tab(scenario, result, prefix='main'):
-    if not result:
-        st.info('Рассчитайте план на вкладке «План и корректировка».')
-        return
-    st.subheader('Исходный и скорректированный план рядом')
-    if result['proposal']['status'] != 'optimal':
-        st.error('Статус: НЕПОЛНЫЙ ПЛАН — выполнить всё в горизонте невозможно. Сокращение доставленного объёма '
-                 'не считается экономией.')
-    st.caption(f"Постановка: {result['proposal'].get('formulation', 'LP')}. Расчёт по дням; таблица ниже сведена по неделям.")
-    e = W.economics(scenario, result)
-    m1, m2, m3 = st.columns(3)
-    m1.metric('Сэкономлено (с учётом довоза)', W.rub(e['saved_rub']), f"{e['saved_pct']:.1f} %")
-    m2.metric('Полная стоимость: план → корректировка', W.rub(e['proposal_full_rub']),
-              f"{W.rub(e['proposal_full_rub'] - e['plan_full_rub'])}", delta_color='inverse')
-    m3.metric('Недовоз к сроку', W.t(e['due_gap_proposal_t']),
-              f"{W.t(e['due_gap_proposal_t'] - e['due_gap_plan_t'])}", delta_color='inverse')
-    (st.success if e['saved_rub'] >= 0 and e['deadlines_kept'] else st.warning)(W.verdict(scenario, result))
-    st.caption('Цель корректировки: сначала сроки и запасы 1-й категории, затем 2-й, затем минимум полной стоимости. '
-               'Экономия считается честно: к плану, который не довозит груз, добавлена стоимость довоза '
-               '(топливо и уголь — зимником, ' + W.WINTER_BASIS + '; продовольствие и контейнеры — авиацией).')
-    st.dataframe(W.compare_table(result, scenario), hide_index=True, width='stretch')
-    sf = W.shortfall(scenario, result)
-    if sf:
-        with st.container(border=True):
-            st.markdown(f"**{sf['status']}**  \n{sf['delivered']}")
-            for title, key in (('Остающийся дефицит', 'deficit'), ('Где и когда исчерпаются запасы', 'depletion'),
-                               ('Что мешает', 'blockers'), ('Какие ресурсы помогли бы', 'resources')):
-                if sf[key]:
-                    st.markdown(f'*{title}*\n' + '\n'.join(f'- {x}' for x in sf[key]))
-    st.subheader('Недельный график перевозок')
-    which = st.radio('План', ['Корректировка', 'Исходный план'], horizontal=True, key=f'{prefix}_weekly_variant')
-    res = result['proposal'] if which == 'Корректировка' else result['baseline']
-    weekly = W.weekly(scenario, res, _reasons(scenario, result) if which == 'Корректировка' else {})
-    st.dataframe(weekly, hide_index=True, width='stretch')
-    st.download_button('Выгрузить недельный план (CSV)', weekly.to_csv(index=False, sep=';').encode('utf-8-sig'),
-                       'weekly_plan.csv', 'text/csv', key=f'{prefix}_weekly_csv')
-    if result['proposal'].get('trips'):
-        st.markdown('*Целые рейсы (MILP)*')
-        st.dataframe(pd.DataFrame(result['proposal']['trips']), hide_index=True)
-    st.subheader('Таблица изменений')
-    diff = W.plan_diff(result['baseline'], result['proposal'])
-    st.dataframe(diff, hide_index=True, width='stretch') if len(diff) else st.caption('Корректировка совпадает с исходным планом.')
-    st.subheader('Объяснение каждого изменения')
-    cards = W.explain(scenario, result)
-    if not cards:
-        st.success('Исходный план выполним при новых условиях — изменений нет, экстренная авиация не нужна.')
-    for c in cards:
-        _card(c)
-    export = dict(as_of=scenario['as_of'], scenario=scenario.get('title'), status=result['proposal']['status'],
-                  summary=W.compare_table(result).to_dict('records'), weekly=weekly.to_dict('records'),
-                  changes=diff.to_dict('records'), explanations=cards, shortfall=sf,
-                  input_hash=result['proposal']['input_hash'], calculation_hash=result['calculation_hash'])
-    st.download_button('Выгрузить результат и объяснения (JSON)', json.dumps(export, ensure_ascii=False, indent=1, default=str),
-                       'plan_result.json', 'application/json', key=f'{prefix}_plan_json')
+    from app.planner_compact import result_view
+    if result:result_view(scenario,result,prefix)
+    else:st.info('Сначала рассчитайте план.')
 
 
 # ------------------------------------------------------------------ версии плана
@@ -285,42 +235,8 @@ def _run_experiment(path):
 
 
 def experiments_tab():
-    st.subheader('Три воспроизводимых сценария')
-    st.caption('Одинаковые заказы, тарифы, начальные запасы и сеть; меняются только условия перевозки. Исходный план '
-               'составлен по сведениям на 27.08.2026, условия обновлены 31.08.2026. Все объёмы, запасы, мощности и '
-               'тарифы, кроме авиатарифа, — синтетические. Собирается scripts/build_experiments.py.')
-    rows = []
-    runs = {}
-    with st.spinner('Расчёт трёх сценариев…'):
-        for name, path in EXPERIMENTS.items():
-            s, c = _run_experiment(str(path))
-            runs[name] = (s, c)
-            b, p = c['baseline'], c['proposal']
-            e = W.economics(s, c)
-            rows.append({'Сценарий': name.split(': ')[1], 'Статус': 'полный' if p['status'] == 'optimal' else 'НЕПОЛНЫЙ',
-                         'СЭКОНОМЛЕНО, ₽': round(e['saved_rub']), 'Экономия, %': round(e['saved_pct'], 1),
-                         'С довозом: план, ₽': round(e['plan_full_rub']), 'С довозом: корр., ₽': round(e['proposal_full_rub']),
-                         'Расходы: план, ₽': round(b['remaining_cost_rub']), 'Расходы: корр., ₽': round(p['remaining_cost_rub']),
-                         'Вовремя: план, т': round(sum(o['on_time_t'] for o in b['orders'])),
-                         'Вовремя: корр., т': round(sum(o['on_time_t'] for o in p['orders'])),
-                         'Недовоз: план, т': round(b['due_gap_t']), 'Недовоз: корр., т': round(p['due_gap_t']),
-                         'Дефицит: план, т·сут': round(b['shortage_ton_days']), 'Дефицит: корр., т·сут': round(p['shortage_ton_days']),
-                         'Авиация: план, т': round(b['air_t']), 'Авиация: корр., т': round(p['air_t'])})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
-    total = sum(r['СЭКОНОМЛЕНО, ₽'] for r in rows)
-    st.success(f'Итог по трём сценариям: сэкономлено {W.rub(total)} при сохранении или улучшении сроков. '
-               'Без довоза исходный план выглядит дешевле лишь потому, что не довозит груз.')
-    pick = st.radio('Подробно', list(EXPERIMENTS), horizontal=True, key='exp_pick', format_func=lambda x: x.split(': ')[1])
-    s, c = runs[pick]
-    st.info('Изменившиеся условия: ' + s.get('conditions_changed', ''))
-    with st.expander('Исходные данные сценария'):
-        frames = PIO.frames(s)
-        for sheet in ('Поставки', 'Получатели', 'Плечи'):
-            st.markdown(f'*{sheet}*')
-            st.dataframe(frames[sheet], hide_index=True, width='stretch')
-    st.markdown('*Карта: исходный план (синий пунктир) и корректировка (зелёный)*')
-    components.html(map_html(s, c['baseline'], c['proposal']), height=380, scrolling=False)
-    weekly_tab(s, c, prefix='exp')
+    from app.planner_compact import examples_view
+    examples_view(EXPERIMENTS)
 
 
 # ------------------------------------------------------------------ ввод данных

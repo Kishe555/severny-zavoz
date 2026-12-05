@@ -227,17 +227,15 @@ if __name__ == '__main__':
 
 
 class EconomicsTests(unittest.TestCase):
-    def test_savings_with_completion_cost(self):
+    def test_savings_requires_comparable_completed_service(self):
         from okno import planner_weekly as W
-        res = {}
-        for k in ('good', 'restricted', 'critical'):
-            s = load_scenario(EXP / f'{k}.json')
-            c = compare(s)
-            e = W.economics(s, c)
-            res[k] = e
-            self.assertTrue(e['deadlines_kept'], k)
-            self.assertGreaterEqual(e['saved_rub'], -1, k)
-            self.assertAlmostEqual(e['saved_rub'], e['plan_full_rub'] - e['proposal_full_rub'], places=3)
-        self.assertLess(abs(res['good']['saved_rub']), 1)
-        self.assertGreater(res['restricted']['saved_rub'], 0)
-        self.assertIn('Сэкономлено', W.verdict(load_scenario(EXP / 'restricted.json'), compare(load_scenario(EXP / 'restricted.json'))))
+        res={}
+        for k in ('good','restricted','critical'):
+            s=load_scenario(EXP/f'{k}.json');c=compare(s);e=W.economics(s,c);res[k]=e
+            self.assertTrue(e['deadlines_kept'],k)
+            if k=='good':
+                self.assertEqual(e['saved_rub'],0)
+                self.assertTrue(c['kept_original_plan'])
+            else:
+                self.assertIsNone(e['saved_rub'])
+                self.assertNotIn('Сэкономлено',W.verdict(s,c))

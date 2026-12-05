@@ -425,11 +425,25 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
         aggregate=lp.var()
         lp.equality({aggregate:1,**{i:-1 for i in indices}},0)
         stages.append((name,aggregate))
+    # Missing an already expired deadline cannot be repaired, but the cargo must
+    # still be delivered when possible. Keep all existing service priorities,
+    # then minimize the remaining due cargo before optimizing money.
+    for priority in (1, 2):
+        eligible=[o for o in s['orders'] if o['priority']==priority and day(o['due_on'])<=dates[-1]]
+        if eligible:
+            aggregate=lp.var()
+            lp.equality({aggregate:1, **{inv[(o['id'],o['destination'],h-1)]:1 for o in eligible}},
+                        sum(o['quantity_t']-state['delivered'][o['id']] for o in eligible))
+            stages.append((f'remaining_due_priority_{priority}_t',aggregate))
     upper=np.array(lp.upper,dtype=float); objective=np.array(lp.cost,dtype=float)
     service={}
     for name,idx in stages:
         result,shortfall=solve_service_first(lp.solve,objective,upper,idx)
-        upper[idx]=shortfall+1e-7*max(1.,shortfall)
+        # A large unavoidable gap in one order must not let cost optimisation
+        # leave small deliverable lots behind in another. Tonnes use an absolute
+        # tolerance; cumulative t*days retain their relative scaling.
+        tolerance=EPS/2 if name.endswith('_t') else 1e-7*max(1.,shortfall)
+        upper[idx]=shortfall+tolerance
         service[name]=shortfall
     result=lp.solve(objective,upper)
     if not result.success: raise RuntimeError(f'М3: {result.message}')
@@ -486,7 +500,10 @@ def optimize(scenario, *, baseline=False, level_policy=None, weather_capacity=No
     return dict(policy='baseline_reactive' if baseline else 'optimized',synthetic=s['synthetic'],as_of=s['as_of'],
                 horizon_days=h,costs=costs,remaining_cost_rub=total,sunk_cost_rub=state['sunk_cost_rub'],
                 total_cost_rub=total+state['sunk_cost_rub'],service=service,
-                status='optimal' if sum(service.values())<EPS else 'optimal_with_unavoidable_shortfall',
+                status=('optimal_with_unavoidable_shortfall' if sum(service.values())>=EPS else
+                        'partial_horizon' if deferred>=max(1e-5,sum(o['quantity_t'] for o in s['orders'])*1e-8) else 'optimal'),
+                horizon_end=dates[-1].isoformat(),
+                orders_outside_horizon=[o['id'] for o in s['orders'] if day(o['due_on'])>dates[-1]],
                 movements=sorted(movements,key=lambda r:(r['departure'],r['order_id'],r['route_id'])),
                 locked_movements=state['locked'],orders=summaries,trips=trip_rows,
                 formulation='MILP: целые рейсы с фиксированной стоимостью' if trips else 'LP: делимые тонны, без фиксированной стоимости рейса',inventory=inventory,capacity=audit,
@@ -501,6 +518,16 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
     baseline=optimize(scenario,baseline=True,**kwargs); proposal=optimize(scenario,**kwargs)
     same_service=all(abs(baseline['service'][key]-proposal['service'][key])<1e-5 for key in proposal['service'])
     same_service &= abs(baseline['delivered_t']-proposal['delivered_t'])<1e-5
+    cost_tolerance=max(1.,1e-6*max(baseline['remaining_cost_rub'],proposal['remaining_cost_rub']))
+    unchanged=bool(same_service and all(abs(a['delivered_t']-b['delivered_t'])<1e-5
+                     and abs(a['on_time_t']-b['on_time_t'])<1e-5
+                     for a,b in zip(baseline['orders'],proposal['orders']))
+                   and abs(baseline['remaining_cost_rub']-proposal['remaining_cost_rub'])<=cost_tolerance)
+    if unchanged:
+        # Equally effective solutions with immaterial money differences are not
+        # recommendations to reshuffle an agreed loading schedule.
+        proposal=deepcopy(baseline)
+        proposal['policy']='optimized'
     service_complete=(all(v<EPS for v in baseline['service'].values())
                       and all(v<EPS for v in proposal['service'].values())
                       and baseline['remaining_t']<EPS and proposal['remaining_t']<EPS)
@@ -527,6 +554,7 @@ def compare(scenario, *, condition_provenance=None, **kwargs):
                     provenance=condition_provenance or {})
     calculation_hash=hashlib.sha256(json.dumps(dict(scenario=scenario,conditions=conditions),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     return dict(baseline=baseline,proposal=proposal,same_service=bool(same_service),
+                kept_original_plan=unchanged,cost_tolerance_rub=cost_tolerance,
                 savings_eligible=savings_eligible,
                 conditions=conditions,calculation_hash=calculation_hash,
                 cost_difference_rub=difference,savings_rub=difference if savings_eligible else None,
