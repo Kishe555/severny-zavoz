@@ -56,3 +56,25 @@ def test_retro_summary():
     assert r['n'] == 21 and r['better_than_plan'] == 21
     assert r['cut_mean'][V.CHOSEN] == pytest.approx(.357, abs=.002)
     assert r['y2026']['plan']['critical_gap_t'] == pytest.approx(10525, abs=1)
+
+
+def test_bulletins_are_causal_and_sourced():
+    b = V.bulletins()
+    assert len(b) == 108 and b.source_url.str.startswith('https://www.albvvp.ru/').all()
+    on = V.bulletin_on('2026-09-20')
+    assert on['date'] == date(2026, 9, 20) and on['depths']['Усть-Куйга — Северный'] == (1.6, False)
+    assert V.bulletin_on('2026-06-14') is None
+    assert V.bulletin_on('2026-10-06')['date'] == date(2026, 9, 30)  # позже выпусков нет
+
+
+def test_bulletin_line_in_yana_summary(yana):
+    p = V.panel(yana, 'Яна')
+    assert any(line.startswith('бюллетень АЛБ от 20.09') and '1,60 м' in line for line in p['summary'])
+    assert not any('бюллетень' in line for line in V.panel(yana, 'Индигирка')['summary'])
+
+
+def test_bulletin_check_matches_restriction_date():
+    c = V.bulletin_check(date(2026, 9, 20), 3.1)
+    assert c['forecast_cross'] == date(2026, 9, 25) == c['drop_date']
+    assert (c['drop_from'], c['drop_to']) == (1.35, 1.05)
+    assert .8 < c['corr'] < 1 and .3 < c['ratio'] < .6

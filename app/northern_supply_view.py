@@ -99,9 +99,10 @@ def navigation_section(scenario):
     panels=[p for p in (nav.panel(scenario,river) for river in nav.RIVERS) if p]
     if not panels:return
     st.subheader('Что видит модель на дату решения: глубина перекатов и лёд')
-    st.caption('Тот же выпуск модели навигации, что попал в календарь и в расчёт М3. Глубина — пересчёт прогноза расхода '
-               'GloFAS по допущению «расход → глубина» (замеров в открытом доступе нет); лёд — сумма градусо-дней мороза '
-               'по ERA5 и датам гидропоста.')
+    st.caption('Тот же выпуск модели навигации, что попал в календарь и в расчёт М3. Глубина — индекс по прогнозу расхода '
+               'GloFAS, привязанный к ограничению осадки 2018 г.: по абсолютной величине он примерно вдвое выше лимитирующих '
+               'глубин из бюллетеней АЛБ, по динамике совпадает (сверка — на вкладке «Ретро-проверка»). Пороги судов — в той же шкале. '
+               'Лёд — сумма градусо-дней мороза по ERA5 и датам гидропоста.')
     show_later=st.toggle('Показать, что было на самом деле (ретро; на дату решения неизвестно)',False,key='nav_show_later')
     for column,p in zip(st.columns(len(panels)),panels):
         with column:
@@ -119,13 +120,44 @@ def navigation_section(scenario):
                 elif v['actual']:st.caption(f"Прогноз не видел мелководья; по факту ниже {lim} м с {v['actual']:%d.%m}.")
 
 
-def retro_tab():
+def bulletin_section(scenario):
+    lim=nav.thresholds(scenario,'Яна')['loaded'];issue=date(2026,9,20)
+    c=nav.bulletin_check(issue,lim);b=nav.bulletins()
+    b=b[b.date>=pd.Timestamp('2026-09-01')]
+    st.markdown('**Проверка прогноза на опубликованных глубинах: бюллетени АЛБ, Яна, сентябрь 2026**')
+    fig=go.Figure()
+    for (key,name),color in zip(nav.SEGMENTS.items(),['#c0504d','#d39a43']):
+        fig.add_scatter(x=b.date,y=b[f'{key}_cm']/100,name=name,mode='lines+markers',line=dict(color=color,width=2),marker=dict(size=5))
+    _mark(fig,issue,'прогноз от 20.09','#283845','solid',1.0)
+    if c['forecast_cross']:
+        _mark(fig,c['forecast_cross'],f"прогноз: ниже порога с {c['forecast_cross']:%d.%m}",'#0f6b5f','dash',.9)
+    _mark(fig,date(2026,9,25),'ограничение по осадке (S03)','#c0504d','dot',.8)
+    _mark(fig,date(2026,9,30),'закрытие бара (S03)','#2d4f8a','dot',.7)
+    fig.update_layout(height=320,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Лимитирующая глубина, м',xaxis_tickformat='%d.%m',
+                      legend=dict(orientation='h',y=-.15),hovermode='x unified')
+    st.plotly_chart(fig,width='stretch',key='retro_bulletins')
+    st.markdown(
+        f"- Прогноз от {c['issue']:%d.%m} (по расходу GloFAS, без бюллетеней) показал уход ниже порога судна в грузу "
+        f"с {c['forecast_cross']:%d.%m}.\n"
+        f"- По бюллетеню глубина на участке Усть-Куйга — Северный: {nav.m(c['on_issue'])} м на {c['issue']:%d.%m}, "
+        f"самое резкое падение — {c['drop_date']:%d.%m} ({nav.m(c['drop_from'])} → {nav.m(c['drop_to'])} м), "
+        f"{nav.m(c['last'])} м к {c['last_date']:%d.%m}. Ограничение по осадке введено 25.09.\n"
+        f"- Масштаб: по абсолютной величине наш индекс завышен — бюллетень составляет около {100*c['ratio']:.0f}\u00a0% от него "
+        f"в сентябре; по динамике корреляция {nav.m(c['corr'])} на {c['n']} выпусках 15.06–30.09. "
+        'Перекалибровка по этим бюллетеням и реальные осадки флота — первый шаг пилота.')
+    st.caption('Источник: северные бюллетени РЕЧ-22 ФБУ «Администрация Ленского бассейна», 108 выпусков 15.06–30.09.2026, '
+               'ссылка на каждый выпуск — в data/navigation/yana_bulletins_2026.csv (ряд собран в форке команды filledWithRum/testik). '
+               'Бюллетень может называть разные перекаты одного участка в разные дни.')
+
+
+def retro_tab(scenario):
     r=nav.retro();chosen=nav.CHOSEN;keys=list(nav.POLICIES)
     st.subheader('Ретро-проверка: как было и как было бы')
     st.caption('Логист каждый день с 20.09 перепланирует остаток по тому, что известно в этот день; отправки исполняются против '
                'фактических условий (глубина — реконструкция по GloFAS, закрытие Яны в 2026 г. — шуга 05.10 по LORP). '
                'Заявки синтетические — тот же набор сценария для каждого года. Посадки на мель не моделируются. '
                'Подробно — docs/RETRO_2026.md.')
+    bulletin_section(scenario)
     st.markdown('**Навигация 2026: недовоз грузов 1-й категории к сроку**')
     y=r['y2026'];plan=y['plan']['critical_gap_t']
     cols=st.columns(3)
@@ -391,7 +423,7 @@ def render():
                 try:identifier=save_decision(scenario,result,note);st.success('Сохранён вариант '+identifier+'. Фактическое исполнение не изменено.')
                 except (ValueError,OSError) as exc:st.error(str(exc))
     with tabs[1]:
-        if nav.applies(scenario):retro_tab()
+        if nav.applies(scenario):retro_tab(scenario)
         else:st.info('Ретро-проверка подготовлена для сценария «Яна и Индигирка: навигация 2026».')
     with tabs[2]:
         st.subheader('М1: уровень Лены у Якутска, пост 3045')

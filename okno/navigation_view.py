@@ -85,6 +85,8 @@ def panel(scenario, river):
     p['limits'] = thresholds(scenario, river)
     p['closure'] = known_closure(scenario, river)
     p['summary'] = summary(p)
+    if river == 'Яна' and (line := bulletin_line(scenario['as_of'][:10])):
+        p['summary'].append(line)
     return p
 
 
@@ -152,3 +154,61 @@ def retro():
         worse_than_no_forecast=int((gap[CHOSEN] > gap['no_forecast'] + .5).sum()),
         y2026={k: now.loc[k].to_dict() for k in POLICIES},
     )
+
+
+# ------------------------------------------------------------ бюллетени АЛБ
+# Северные бюллетени РЕЧ-22 ФБУ «Администрация Ленского бассейна», 15.06–30.09.2026:
+# уровень поста Усть-Куйга и лимитирующие глубины двух участков Яны. Ряд собран в
+# форке filledWithRum/testik (ветка feature), у каждой строки — ссылка на выпуск.
+BULLETINS = ROOT/'data/navigation/yana_bulletins_2026.csv'
+SEGMENTS = {'kuyga_severny': 'Усть-Куйга — Северный', 'severny_nizhneyansk': 'Северный — Нижнеянск'}
+
+
+@lru_cache(maxsize=1)
+def bulletins():
+    b = pd.read_csv(BULLETINS, parse_dates=['date'])
+    return b.sort_values('date').reset_index(drop=True)
+
+
+def bulletin_on(as_of):
+    """Последний выпуск, опубликованный не позже даты решения: {участок: (м, нижняя граница?)}."""
+    b = bulletins()
+    b = b[b.date <= pd.Timestamp(as_of)]
+    if b.empty:
+        return None
+    r = b.iloc[-1]
+    depths = {name: (r[f'{k}_cm']/100, r[f'{k}_kind'] == 'lower_bound') for k, name in SEGMENTS.items()
+              if pd.notna(r[f'{k}_cm'])}
+    return dict(date=r.date.date(), stage_cm=r.stage_cm, depths=depths, url=r.source_url)
+
+
+def bulletin_line(as_of):
+    b = bulletin_on(as_of)
+    if b is None:
+        return None
+    parts = [f"{'свыше ' if low else ''}{m(v)} м ({name})" for name, (v, low) in b['depths'].items()]
+    return f"бюллетень АЛБ от {_fmt(b['date'])}: лимитирующие глубины " + ', '.join(parts)
+
+
+def bulletin_check(issue, threshold):
+    """Сверка с бюллетенем: прогноз от issue против опубликованных глубин после него."""
+    b = bulletins().set_index('date')
+    ks = b['kuyga_severny_cm']/100
+    after = ks[ks.index > pd.Timestamp(issue)]
+    drop = after.diff().reindex(after.index)
+    drop.iloc[0] = after.iloc[0] - ks[ks.index <= pd.Timestamp(issue)].iloc[-1]
+    worst = drop.idxmin()
+    f = NF.depth_forecast('Яна', issue)
+    cross = f[f.depth_low < threshold].date
+    rating = NF.ratings()['Яна']
+    q = NF.discharge(rating.point)
+    measured = b[b.kuyga_severny_kind == 'measured']
+    ours = pd.Series([float(rating.depth(q[d])) for d in measured.index], index=measured.index)
+    real = measured['kuyga_severny_cm']/100
+    september = real.index >= pd.Timestamp('2026-09-01')
+    return dict(issue=_d(issue), on_issue=float(ks[ks.index <= pd.Timestamp(issue)].iloc[-1]),
+                drop_date=worst.date(), drop_from=float(ks[ks.index < worst].iloc[-1]), drop_to=float(ks[worst]),
+                last=float(after.iloc[-1]), last_date=after.index[-1].date(),
+                forecast_cross=cross.iloc[0] if len(cross) else None,
+                corr=float(ours.corr(real)), n=int(len(real)),
+                ratio=float((real[september]/ours[september]).median()))
