@@ -206,7 +206,7 @@ select {
   display:grid;
   grid-template-columns:300px minmax(0,1fr) 340px;
   grid-template-rows:minmax(0,1fr);
-  height:calc(100dvh - 133px);
+  height:calc(100dvh - var(--atlas-offset,190px));
   min-height:620px;
   max-width:2300px;
   margin:auto
@@ -1380,3 +1380,50 @@ dialog {
 }
 
 }
+
+/* Named-post forecasts and separately sourced ice-road status. */
+.winter-toolbar{display:flex;align-items:center;gap:12px;padding:10px 24px;min-height:54px;background:#edf4f6;border-bottom:1px solid #d5e2e7;font-size:12px;color:#365b66;flex-wrap:wrap}
+.winter-toolbar label{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.winter-toolbar input[type=checkbox]{accent-color:#277d78}
+.winter-toolbar input[type=number]{width:62px;padding:5px 6px;border:1px solid #c8d8dc;border-radius:5px;background:white;color:#193f4b}
+.winter-quiet{border:1px solid #cddde1;background:#ffffffba;border-radius:5px;padding:6px 9px;font-size:11px}
+#winter-freshness{margin-left:auto;font-size:10px;max-width:290px;color:#55737d}
+.ice-card{margin:18px 0;padding:15px 13px;background:#f4f8fa;border:1px solid #d8e5eb;border-radius:8px;font-size:12px;color:#3b5f6b}
+.ice-card-heading{display:flex;flex-direction:column;gap:8px;font-weight:650;margin-bottom:12px}
+.ice-badge{display:inline-block;font-size:10px;line-height:1.55;border-radius:4px;padding:3px 6px;font-weight:600;background:#edf0f1;color:#586e77;align-self:flex-start}
+.ice-badge.closed,.ice-badge.overweight{background:#fbeeea;color:#a33f35}
+.ice-badge.open{background:#e8f4ed;color:#267648}
+.ice-measurement{background:#fffaf0;border:1px solid #e8dfc9;border-radius:5px;padding:10px;font-size:11px}
+.ice-measurement small{display:block;color:#736c58;font-weight:400;margin-top:5px}
+.ice-estimate{font-size:12px;line-height:1.65;margin:13px 0 8px}
+.ice-estimate strong{font-size:18px;color:#2e6f87}
+.ice-estimate small{font-size:10px;color:#607d87}
+.ice-threshold{font-size:11px;line-height:1.7;color:#526b75}
+.ice-window{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d6e2e8;border-radius:6px;background:#fff;margin-top:14px;overflow:hidden}
+.ice-event{display:flex;flex-direction:column;gap:5px;padding:10px 8px;font-size:10px;min-width:0}
+.ice-event+ .ice-event{border-left:1px solid #d6e2e8}
+.ice-event strong{font-size:15px;letter-spacing:-.3px;color:#234c5d}
+.ice-event small{font-size:9px;line-height:1.6;color:#64818b}
+.ice-caption{font-size:10px;line-height:1.8;color:#5a737f;margin:10px 0}
+.ice-scope{font-size:10px;line-height:1.75;color:#627480;padding-top:10px;border-top:1px solid #d9e3e7;margin:12px 0 0}
+.ice-method{font-size:10px!important;margin-top:13px!important}
+.ice-method summary{font-size:10px!important;color:#517184!important}
+.ice-method p{font-size:10px;line-height:1.8}
+.ice-card a{font-size:10px;color:#2c738c}
+.ice-nearby{padding-top:12px;margin-top:12px;border-top:1px solid #d9e3e7}
+.ice-nearby small{font-size:9px;color:#71838c;display:block}
+.ice-nearby button,.ice-route-status button{display:block;text-align:left;background:none;border:0;padding:7px 0;color:#3b7386;font-size:11px;font-weight:600}
+.ice-route-status{padding:10px 12px;border:1px solid #eadbd2;background:#fcf7f1;border-radius:6px;margin:12px 0;font-size:11px}
+.ice-route-status p{font-size:11px;color:#766a5e;line-height:1.65;margin:6px 0}
+.ice-tooltip{font-size:11px;line-height:1.6;max-width:255px;min-width:190px}
+.ice-tooltip small{display:block;font-size:10px;color:#6b8089;line-height:1.6}
+.ice-tooltip p{margin:7px 0}
+.ice-tooltip>b{font-size:10px;color:#8f6544;display:block;margin-top:9px}
+.winter-map-tooltip{max-width:290px;padding:11px!important}
+.gauge-marker.has-forecast{background:#e8f3fa;border-color:#5193b2;color:#347999}
+.crossing-pin{display:grid;place-items:center;border:2px solid #83959d;background:#f2f5f6;border-radius:7px;box-shadow:0 2px 6px #193f4b22;color:#6a7f88}
+.crossing-pin.closed,.crossing-pin.overweight{background:#fff4ef;border-color:#ba6759;color:#b24f42}
+.crossing-pin.open{background:#effaf1;border-color:#4f9a69;color:#42895b}
+.gauge-archive{margin-top:24px!important}
+@media(max-width:1200px){.winter-toolbar{gap:9px;padding:9px 18px;font-size:11px}#winter-freshness{max-width:190px;font-size:9px}}
+@media(max-width:660px){.winter-toolbar{padding:10px 13px;gap:8px 10px;font-size:11px}.winter-quiet{font-size:10px;padding:6px 7px}#winter-freshness{order:6;margin-left:0;max-width:100%;flex:1 0 75%;font-size:9px}#winter-refresh{order:7}.ice-card{padding:17px 14px}.ice-event{padding:12px 10px}.ice-event strong{font-size:17px}.ice-event small{font-size:10px}}

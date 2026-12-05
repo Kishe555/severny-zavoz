@@ -126,15 +126,17 @@ def validate(value):
         if not p.get('coordinate_source'):
             raise ValueError('Нет источника координат')
     for gauge in data['gauges']:
-        if gauge['basin_id'] not in basins or gauge['variable'] != 'discharge_m3s':
+        if gauge['basin_id'] not in basins or gauge['variable'] not in {'discharge_m3s', 'ice_cm', 'water_level_cm'}:
             raise ValueError('Гидропост: неверный бассейн или показатель')
         if not (date.fromisoformat(gauge['first_date']) <= date.fromisoformat(gauge['last_date'])
                 <= date.fromisoformat(gauge['checked_at'])):
             raise ValueError('Гидропост: неверный диапазон')
         if not gauge['source_ids'] or not set(gauge['source_ids']) <= sources:
             raise ValueError('Гидропост без источника')
-        if gauge['last_flag'] not in {'P', 'A'} or not math.isfinite(gauge['last_value']) or gauge['last_value'] < 0:
+        if gauge['last_flag'] not in {'P', 'A', 'archive', 'measured'} or not math.isfinite(gauge['last_value']):
             raise ValueError('Гидропост: неверное значение или флаг')
+        if gauge['variable'] != 'water_level_cm' and gauge['last_value'] < 0:
+            raise ValueError('Гидропост: отрицательная толщина или расход')
     for route in data['journeys']:
         if not route['legs'] or route['origin'] not in points or route['destination'] not in points:
             raise ValueError('Неизвестный конец маршрута')

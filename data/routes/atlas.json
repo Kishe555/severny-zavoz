@@ -354,6 +354,15 @@
       "role": "Географический ориентир перехода река — море; не порт и не место обязательной перегрузки",
       "coordinate_kind": "geographic_reference",
       "coordinate_source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_rivers_lake_centerlines.geojson"
+    },
+    {
+      "id": "khatassy",
+      "name": "Хатассы",
+      "lat": 61.90638,
+      "lon": 129.63303,
+      "role": "Подход к ледовому автозимнику Хатассы — Нижний Бестях",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2022564&language=ru"
     }
   ],
   "gauges": [
@@ -380,7 +389,9 @@
       "checked_at": "2026-12-05",
       "records": 32701,
       "missing_rows": 189,
-      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна.",
+      "model_point_id": null,
+      "region": "yakutia"
     },
     {
       "id": "gauge-3861",
@@ -405,7 +416,9 @@
       "checked_at": "2026-12-05",
       "records": 10335,
       "missing_rows": 7228,
-      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна.",
+      "model_point_id": null,
+      "region": "yakutia"
     },
     {
       "id": "gauge-3489",
@@ -430,7 +443,9 @@
       "checked_at": "2026-12-05",
       "records": 5368,
       "missing_rows": 6664,
-      "scope_note": "Пост находится значительно выше нижнего участка Чокурдах — Белая Гора."
+      "scope_note": "Пост находится значительно выше нижнего участка Чокурдах — Белая Гора.",
+      "model_point_id": "gauge_3489",
+      "region": "yakutia"
     },
     {
       "id": "gauge-3811",
@@ -455,7 +470,9 @@
       "checked_at": "2026-12-05",
       "records": 6240,
       "missing_rows": 6575,
-      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна.",
+      "model_point_id": null,
+      "region": "yakutia"
     },
     {
       "id": "gauge-1802",
@@ -480,7 +497,9 @@
       "checked_at": "2026-12-05",
       "records": 15367,
       "missing_rows": 2196,
-      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна.",
+      "model_point_id": "gauge_1802",
+      "region": "yakutia"
     },
     {
       "id": "gauge-1801",
@@ -505,7 +524,543 @@
       "checked_at": "2026-12-05",
       "records": 27164,
       "missing_rows": 7382,
-      "scope_note": "Один гидропост не описывает глубины всех участков бассейна."
+      "scope_note": "Один гидропост не описывает глубины всех участков бассейна.",
+      "model_point_id": "gauge_1801",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3074",
+      "name": "Ново-Ильинка",
+      "river": "Кута",
+      "station_code": "3074",
+      "basin_id": "lena",
+      "lat": 56.85,
+      "lon": 105.07,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-20",
+      "last_value": 62.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 641,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3074",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "irkutsk"
+    },
+    {
+      "id": "gauge-3087",
+      "name": "Шорохово",
+      "river": "Киренга",
+      "station_code": "3087",
+      "basin_id": "lena",
+      "lat": 57.63,
+      "lon": 108.12,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-10",
+      "last_value": 110.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 707,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3087",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "irkutsk"
+    },
+    {
+      "id": "gauge-3156",
+      "name": "Курум",
+      "river": "Нюя",
+      "station_code": "3156",
+      "basin_id": "lena",
+      "lat": 60.27,
+      "lon": 114.73,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-30",
+      "last_value": 65.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 817,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3156",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3157",
+      "name": "Патома",
+      "river": "Большой Патом",
+      "station_code": "3157",
+      "basin_id": "lena",
+      "lat": 60.17,
+      "lon": 116.8,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-30",
+      "last_value": 75.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 777,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3157",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3198",
+      "name": "Светлый",
+      "river": "Жуя",
+      "station_code": "3198",
+      "basin_id": "lena",
+      "lat": 58.42,
+      "lon": 116.02,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-30",
+      "last_value": 113.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 674,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3198",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "irkutsk"
+    },
+    {
+      "id": "gauge-3202",
+      "name": "Мекимдя",
+      "river": "Намана",
+      "station_code": "3202",
+      "basin_id": "lena",
+      "lat": 60.9,
+      "lon": 120.8,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-30",
+      "last_value": 69.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 823,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3202",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3210",
+      "name": "Бролог",
+      "river": "Ботома",
+      "station_code": "3210",
+      "basin_id": "lena",
+      "lat": 61.05,
+      "lon": 128.65,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-30",
+      "last_value": 78.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 810,
+      "missing_rows": 12,
+      "model_point_id": "gauge_3210",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3219",
+      "name": "Томмот",
+      "river": "Алдан",
+      "station_code": "3219",
+      "basin_id": "lena",
+      "lat": 58.97,
+      "lon": 126.27,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-20",
+      "last_value": 90.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 807,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3219",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3248",
+      "name": "Усть-Тимптон",
+      "river": "Тимптон",
+      "station_code": "3248",
+      "basin_id": "lena",
+      "lat": 58.65,
+      "lon": 127.05,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-20",
+      "last_value": 103.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 760,
+      "missing_rows": 1,
+      "model_point_id": "gauge_3248",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3277",
+      "name": "Аллах-Юнь",
+      "river": "Аллах-Юнь",
+      "station_code": "3277",
+      "basin_id": "lena",
+      "lat": 60.68,
+      "lon": 135.03,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-04-20",
+      "last_value": 115.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 691,
+      "missing_rows": 0,
+      "model_point_id": "gauge_3277",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3414",
+      "name": "Верхоянск",
+      "river": "Яна",
+      "station_code": "3414",
+      "basin_id": "yana",
+      "lat": 67.34,
+      "lon": 133.38,
+      "coordinate_source": "https://doi.org/10.18739/A22Z12Q02",
+      "source_ids": [
+        "ice-archive",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1970-01-10",
+      "last_date": "2012-05-10",
+      "last_value": 80.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 966,
+      "missing_rows": 11,
+      "model_point_id": "gauge_3414",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-1001",
+      "name": "Оротук",
+      "river": "Колыма",
+      "station_code": "1001",
+      "basin_id": "kolyma",
+      "lat": 62.11,
+      "lon": 148.47,
+      "coordinate_source": "https://doi.org/10.1594/PANGAEA.925460",
+      "source_ids": [
+        "pangaea-ice",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1957-01-05",
+      "last_date": "2018-04-30",
+      "last_value": 137.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 1065,
+      "missing_rows": 1,
+      "model_point_id": "gauge_1001",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "magadan"
+    },
+    {
+      "id": "gauge-1010",
+      "name": "Усть-Среднекан",
+      "river": "Колыма",
+      "station_code": "1010",
+      "basin_id": "kolyma",
+      "lat": 62.45,
+      "lon": 152.3,
+      "coordinate_source": "https://doi.org/10.1594/PANGAEA.925460",
+      "source_ids": [
+        "pangaea-ice",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1957-01-05",
+      "last_date": "2018-04-20",
+      "last_value": 129.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 1307,
+      "missing_rows": 1,
+      "model_point_id": "gauge_1010",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "magadan"
+    },
+    {
+      "id": "gauge-1018",
+      "name": "Зырянка",
+      "river": "Колыма",
+      "station_code": "1018",
+      "basin_id": "kolyma",
+      "lat": 65.72,
+      "lon": 150.83,
+      "coordinate_source": "https://doi.org/10.1594/PANGAEA.925460",
+      "source_ids": [
+        "pangaea-ice",
+        "meteo-dv"
+      ],
+      "variable": "ice_cm",
+      "units": "см",
+      "first_date": "1957-01-05",
+      "last_date": "2018-04-30",
+      "last_value": 97.0,
+      "last_flag": "archive",
+      "version": "local-verified-ice-archives",
+      "checked_at": "2026-12-05",
+      "records": 1151,
+      "missing_rows": 8,
+      "model_point_id": "gauge_1018",
+      "scope_note": "Архив толщины льда на посту. Расчёт у поста не определяет состояние всей реки или допуск переправы.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3027",
+      "name": "Витим",
+      "river": "Лена",
+      "station_code": "3027",
+      "basin_id": "lena",
+      "lat": 59.45,
+      "lon": 112.58,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "last_value": 60,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3028",
+      "name": "Пеледуй",
+      "river": "Лена",
+      "station_code": "3028",
+      "basin_id": "lena",
+      "lat": 59.65,
+      "lon": 112.8,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-12-03",
+      "last_date": "2026-12-03",
+      "last_value": 390,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3030",
+      "name": "Ленск",
+      "river": "Лена",
+      "station_code": "3030",
+      "basin_id": "lena",
+      "lat": 60.72,
+      "lon": 114.88,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-12-01",
+      "last_date": "2026-12-01",
+      "last_value": 73,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3041",
+      "name": "Покровск",
+      "river": "Лена",
+      "station_code": "3041",
+      "basin_id": "lena",
+      "lat": 61.47,
+      "lon": 129.17,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-02",
+      "last_value": 873,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3042",
+      "name": "Табага",
+      "river": "Лена",
+      "station_code": "3042",
+      "basin_id": "lena",
+      "lat": 61.83,
+      "lon": 129.6,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "last_value": 190,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
+    },
+    {
+      "id": "gauge-3045",
+      "name": "Якутск",
+      "river": "Лена",
+      "station_code": "3045",
+      "basin_id": "lena",
+      "lat": 62.03,
+      "lon": 129.75,
+      "coordinate_source": "https://meteo-dv.ru/hydro_dfo/",
+      "source_ids": [
+        "meteo-dv"
+      ],
+      "variable": "water_level_cm",
+      "units": "см над нулём поста",
+      "first_date": "2026-11-30",
+      "last_date": "2026-11-30",
+      "last_value": -130,
+      "last_flag": "measured",
+      "version": "meteo-dv-2026-12-05",
+      "checked_at": "2026-12-05",
+      "records": 1,
+      "missing_rows": 0,
+      "model_point_id": null,
+      "scope_note": "Уровень воды над местным нулём поста не является толщиной льда, глубиной или разрешением проезда.",
+      "region": "yakutia"
     }
   ],
   "journeys": [
@@ -613,21 +1168,28 @@
           "mode": "winter",
           "title": "Автомобиль через ледовую переправу на Лене",
           "source_ids": [
-            "tlc"
+            "tlc",
+            "upravtodor"
           ],
-          "via": [],
+          "via": [
+            "khatassy"
+          ],
           "geometry_spec": {
             "kind": "waypoints"
           },
-          "note": "Сезонный вариант. Работа переправы сегодня на этой карте не проверяется.",
+          "note": "Ледовый участок Хатассы — Нижний Бестях проверяется отдельно. Статус переправы не подтверждает проезд по всем подъездным дорогам.",
           "duration_hours": null,
-          "cost_rub": null
+          "cost_rub": null,
+          "crossing_ids": [
+            "khatassy-bestyakh"
+          ]
         }
       ],
       "summary": "Зимняя схема того же входного направления. Ледовая переправа показана отдельно от паромного варианта.",
       "source_ids": [
         "rail",
-        "tlc"
+        "tlc",
+        "upravtodor"
       ],
       "evidence": "documented",
       "transitions": [
@@ -1591,6 +2153,65 @@
       "published_at": null,
       "checked_at": "2026-12-05",
       "note": "© OpenStreetMap contributors, ODbL. Обзорная координата, не трасса зимника."
+    },
+    {
+      "id": "ice-archive",
+      "title": "Архив сроков и толщины речного льда, 1970–2012",
+      "url": "https://doi.org/10.18739/A22Z12Q02",
+      "publisher": "Arctic Data Center, Shiklomanov et al.",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Архив измерений, не текущая толщина и не журнал открытия переправ."
+    },
+    {
+      "id": "pangaea-ice",
+      "title": "Архив толщины льда и снега северо-востока России",
+      "url": "https://doi.org/10.1594/PANGAEA.925460",
+      "publisher": "PANGAEA, Makarieva et al.",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "CC BY 4.0. В выбранных рядах есть измерения до 2018 года."
+    },
+    {
+      "id": "meteo-dv",
+      "title": "ГИС Метео-ДВ: гидрологические посты",
+      "url": "https://meteo-dv.ru/hydro_dfo/",
+      "publisher": "Росгидромет / Дальневосточное УГМС",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Проверяется ежедневно. Дата проверки не заменяет дату измерения."
+    },
+    {
+      "id": "upravtodor",
+      "title": "Оперативная информация об автозимниках и переправах",
+      "url": "https://xn--14-6kcik3dbdjfsh.xn--p1ai/",
+      "publisher": "ГКУ «Управтодор РС(Я)»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "note": "Официальный статус и допустимая полная масса конкретной переправы."
+    }
+  ],
+  "crossings": [
+    {
+      "id": "khatassy-bestyakh",
+      "name": "Хатассы — Нижний Бестях",
+      "basin_id": "lena",
+      "river": "Лена",
+      "origin": "khatassy",
+      "destination": "nizhny_bestyakh",
+      "reference_gauge_ids": [
+        "gauge-3042",
+        "gauge-3045"
+      ],
+      "aliases": [
+        "хатассы",
+        "нижнийбестях"
+      ],
+      "source_ids": [
+        "upravtodor"
+      ],
+      "location_kind": "settlement_reference",
+      "notice": "Обзорная привязка к населённым пунктам; это не трасса переправы. Ближайшие гидропосты не заменяют измерений на её полосах."
     }
   ]
 }
