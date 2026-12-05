@@ -169,3 +169,19 @@ def test_path_search_api(monkeypatch):
         assert r.json()['groups'] == ['rail', 'road'] and r.json()['paths']
         assert client.get('/api/atlas/paths', params={'origin': 'x', 'destination': 'olenek'}).status_code == 400
         assert client.get('/api/atlas/paths', params={'origin': 'berkakit'}).status_code == 422
+
+
+def test_path_search_only_between_settlements_on_the_map(atlas):
+    from okno.route_atlas import find_paths, search_points
+    ids = {p['id'] for p in search_points(atlas)}
+    assert 'lena_mouth' not in ids and {'berkakit', 'olenek', 'batagay', 'yakutsk'} <= ids
+    assert all(p['coordinate_kind'] == 'settlement_center' for p in search_points(atlas))
+    with pytest.raises(ValueError):
+        find_paths(atlas, 'dzhebariki_khaya', 'lena_mouth')
+    # The delta stays a waypoint of the published sea chain but is never a transfer point.
+    coal = find_paths(atlas, 'dzhebariki_khaya', 'batagay')
+    assert [p['known_journey_id'] for p in coal['paths']] == ['winter-yana-coal', 'yana-water-winter']
+    for o in ids:
+        for d in ids - {o}:
+            for p in find_paths(atlas, o, d)['paths']:
+                assert all(t['confirmed'] for t in p['transitions'] if t['at'] == 'lena_mouth')

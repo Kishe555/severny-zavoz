@@ -14,7 +14,7 @@ const AtlasData=(()=>{
  const safeUrl=v=>/^https?:\/\//i.test(String(v))?String(v):'#';
  function searchPoints(data){
   const ids=new Set(data.journeys.flatMap(r=>r.legs.flatMap(l=>[l.origin,l.destination])));
-  return data.points.filter(p=>ids.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  return data.points.filter(p=>ids.has(p.id)&&p.coordinate_kind==='settlement_center').sort((a,b)=>a.name.localeCompare(b.name,'ru'));
  }
  function pathsUrl(origin,destination,modes){
   const q=new URLSearchParams({origin,destination});modes.forEach(m=>q.append('mode',m));return '/api/atlas/paths?'+q;

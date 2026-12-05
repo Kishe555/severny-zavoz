@@ -225,6 +225,8 @@ def find_paths(data, origin, destination, groups=None, limit=8):
     points = {p['id']: p for p in data['points']}
     if origin not in points or destination not in points:
         raise ValueError('Неизвестный пункт')
+    if not (is_settlement(points[origin]) and is_settlement(points[destination])):
+        raise ValueError('Искать можно только между населёнными пунктами карты')
     groups = set(groups or GROUPS.values())
     if not groups <= set(GROUPS.values()):
         raise ValueError('Неизвестный вид транспорта')
@@ -245,6 +247,9 @@ def find_paths(data, origin, destination, groups=None, limit=8):
         if len(chain) >= MAX_LEGS:
             return
         for key in outgoing[point]:
+            # Географический ориентир (дельта реки) — не место стыковки: проходим его только внутри одного пути.
+            if chain and not is_settlement(points[point]) and not _continues(chain[-1], key, owner):
+                continue
             if key[1] not in visited:
                 chain.append(key)
                 walk(key[1], visited | {key[1]}, chain)
@@ -261,6 +266,21 @@ def find_paths(data, origin, destination, groups=None, limit=8):
     return dict(origin=origin, destination=destination, groups=sorted(groups), total=len(found),
                 paths=[_itinerary(data, chain, legs, owner, whole.get(tuple(chain)), points)
                        for chain in found[:limit]])
+
+
+def is_settlement(point):
+    return point.get('coordinate_kind') == 'settlement_center'
+
+
+def search_points(data):
+    """Населённые пункты карты, где начинается или заканчивается хотя бы одно плечо."""
+    ends = {x for j in data['journeys'] for leg in j['legs'] for x in (leg['origin'], leg['destination'])}
+    return sorted((p for p in data['points'] if p['id'] in ends and is_settlement(p)), key=lambda p: p['name'])
+
+
+def _continues(a, b, owner):
+    return any(j + 1 < len(journey['legs']) and (journey['legs'][j+1]['origin'], journey['legs'][j+1]['destination'],
+                                                 journey['legs'][j+1]['mode']) == b for journey, j in owner[a])
 
 
 def _transition(chain, i, owner, points):
