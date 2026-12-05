@@ -2,7 +2,7 @@
 
 .venv/bin/streamlit run app/northern_dashboard.py
 Карта (map_server.py, FastAPI) запускается автоматически на порту MAP_PORT (по умолчанию 3017),
-если он ещё свободен, и показывается внутри вкладки «Карта путей доставки».
+если он ещё свободен, и показывается внутри вкладки «Карта путей».
 """
 import os
 from pathlib import Path
@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 import streamlit as st  # noqa: E402
 
+from app import ui  # noqa: E402
 from app.northern_supply_view import render  # noqa: E402
 
 MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
@@ -47,20 +48,22 @@ def planner_page():
 
 def map_page():
     st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
-    st.markdown('<style>.block-container{padding-top:3.2rem;padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
+    ui.inject()
+    st.markdown('<style>.block-container{padding-bottom:0;max-width:100%}</style>', unsafe_allow_html=True)
     try:
         with st.spinner('Запускаем карту…'):
             map_server()
     except (RuntimeError, OSError) as exc:
-        st.error(f'Карта недоступна: {exc}. Запустите вручную: .venv/bin/python map_server.py --port {MAP_PORT}')
+        st.error(f'Карта не запустилась: {exc}. Запустите её вручную командой '
+                 f'`.venv/bin/python map_server.py --port {MAP_PORT}` и обновите страницу.')
         return
     st.iframe(f'http://localhost:{MAP_PORT}/', height=880)
-    st.caption(f'Атлас путей доставки, лёд и переправы, гидропосты. Отдельное окно: http://localhost:{MAP_PORT}/ · '
+    st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: http://localhost:{MAP_PORT}/ · '
                f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
 
 
-page = st.navigation([st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
+page = st.navigation([st.Page(planner_page, title='План и корректировка', icon=':material/local_shipping:',
                               url_path='plan', default=True),
-                      st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map')],
+                      st.Page(map_page, title='Карта путей', icon=':material/map:', url_path='map')],
                      position='top')
 page.run()
