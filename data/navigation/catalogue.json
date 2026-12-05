@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-05T06:35:37.805701+00:00",
+  "scope": "reference_navigation_conditions",
+  "sources": [
+    {
+      "id": "morflot2026",
+      "title": "Росморречфлот № АТ-442-р от 30.12.2025: программа 2026",
+      "url": "https://www.albvvp.ru/upload/iblock/e1f/xecq5zy3xk0mbqrgn71j9g6uljy05cb6.pdf",
+      "document_date": "2025-12-30",
+      "published_at": null,
+      "available_at": "2026-12-05T06:35:37.805701+00:00",
+      "checked_at": "2026-12-05T06:35:37.805701+00:00",
+      "sha256": "9ddb8c1f0e709a4eb20ead72b0af4cc244c97e2cbf9e39cd75878a547b16da6e",
+      "kind": "official_plan",
+      "note": "Базовая редакция. Изменения № АТ-205-р от 20.07.2026 не внесены в таблицу автоматически; это справочный план, не оперативный допуск."
+    },
+    {
+      "id": "arctic2026",
+      "title": "Итоги навигации Яны и Индигирки, 19.10.2026",
+      "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/",
+      "document_date": "2026-10-19",
+      "published_at": "2026-10-19T23:59:59+09:00",
+      "available_at": "2026-12-05T06:35:37.805701+00:00",
+      "checked_at": "2026-12-05T06:35:37.805701+00:00",
+      "kind": "official_notice"
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1365",
+      "name": "Усть-Кут — Киренск",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-11",
+          "closes": "2026-10-22",
+          "reference_depth_m": 1.75,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1365,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1366",
+      "name": "Киренск — устье Витима",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-16",
+          "closes": "2026-10-22",
+          "reference_depth_m": 1.9,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1366,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1367",
+      "name": "Устье Витима — устье Нюи",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-22",
+          "closes": "2026-10-18",
+          "reference_depth_m": 2.2,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1367,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1368",
+      "name": "Устье Нюи — устье Олёкмы",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-22",
+          "closes": "2026-10-18",
+          "reference_depth_m": 2.2,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1368,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1369",
+      "name": "Устье Олёкмы — Синск",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-25",
+          "closes": "2026-10-18",
+          "reference_depth_m": 2.2,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1369,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1370",
+      "name": "Синск — Якутск",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-25",
+          "closes": "2026-10-18",
+          "reference_depth_m": 2.2,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1370,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1371",
+      "name": "Якутск — устье Алдана",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-25",
+          "closes": "2026-10-16",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1371,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1372",
+      "name": "Устье Алдана — устье Вилюя",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-27",
+          "closes": "2026-10-16",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1372,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1373",
+      "name": "Устье Вилюя — Жиганск",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-08",
+          "closes": "2026-10-10",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1373,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1374",
+      "name": "Жиганск — остров Столб",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-10",
+          "closes": "2026-10-10",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1374,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1375",
+      "name": "Остров Столб — Быков Мыс",
+      "river": "Лена",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-07-10",
+          "closes": "2026-09-30",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1375,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1376",
+      "name": "Быков Мыс — причал Аргангастах",
+      "river": "Залив Неелова",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-07-15",
+          "closes": "2026-09-30",
+          "reference_depth_m": 2.55,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1376,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1384",
+      "name": "Джебарики-Хая — устье Амги",
+      "river": "Алдан",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-21",
+          "closes": "2026-10-12",
+          "reference_depth_m": 1.8,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1384,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1385",
+      "name": "Устье Амги — устье Лены",
+      "river": "Алдан",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-27",
+          "closes": "2026-10-12",
+          "reference_depth_m": 1.8,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1385,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1391",
+      "name": "Нюрба — устье Мархи",
+      "river": "Вилюй",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-26",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.0,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1391,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1392",
+      "name": "Устье Мархи — Вилюйск",
+      "river": "Вилюй",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-26",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.1,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1392,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1393",
+      "name": "Вилюйск — Хатырык Хомо",
+      "river": "Вилюй",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-26",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.1,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1393,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1394",
+      "name": "Хатырык Хомо — устье Лены",
+      "river": "Вилюй",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-05-26",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.1,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1394,
+          "pdf_page": 75
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1399",
+      "name": "Усть-Куйга — Северный",
+      "river": "Яна",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-10",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.7,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1399,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1400",
+      "name": "Северный — Нижнеянск",
+      "river": "Яна",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-10",
+          "closes": "2026-09-30",
+          "reference_depth_m": 1.7,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1400,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1402",
+      "name": "Бар Яны: мыс Юэдей — залив",
+      "river": "Яна",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-07-20",
+          "closes": "2026-09-30",
+          "reference_depth_m": null,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1402,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1405",
+      "name": "Белая Гора — Чокурдах",
+      "river": "Индигирка",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-10",
+          "closes": "2026-10-03",
+          "reference_depth_m": 2.0,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1405,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1406",
+      "name": "Чокурдах — водпост Немков",
+      "river": "Индигирка",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-06-10",
+          "closes": "2026-10-03",
+          "reference_depth_m": 2.0,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1406,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    },
+    {
+      "id": "s1407",
+      "name": "Бар Индигирки — Восточно-Сибирское море",
+      "river": "Индигирка",
+      "calendar": [
+        {
+          "year": 2026,
+          "opens": "2026-08-01",
+          "closes": "2026-09-30",
+          "reference_depth_m": 2.0,
+          "depth_kind": "planned_gabarit_at_design_level",
+          "source_id": "morflot2026",
+          "document_row": 1407,
+          "pdf_page": 76
+        }
+      ],
+      "conditions_complete": false
+    }
+  ],
+  "route_bindings": {
+    "lena-ust_kut-kirensk": {
+      "section_ids": [
+        "s1365"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-kirensk-vitim": {
+      "section_ids": [
+        "s1366"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-vitim-peleduy": {
+      "section_ids": [
+        "s1367"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-peleduy-lensk": {
+      "section_ids": [
+        "s1367"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-lensk-olekminsk": {
+      "section_ids": [
+        "s1367",
+        "s1368"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-olekminsk-yakutsk": {
+      "section_ids": [
+        "s1369",
+        "s1370"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-yakutsk-zhatay": {
+      "section_ids": [
+        "s1371"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-nizhny_bestyakh-zhatay": {
+      "section_ids": [
+        "s1371"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-zhatay-sangar": {
+      "section_ids": [
+        "s1371",
+        "s1372"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-sangar-zhigansk": {
+      "section_ids": [
+        "s1372",
+        "s1373"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-zhigansk-kyusyur": {
+      "section_ids": [
+        "s1374"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-kyusyur-tiksi": {
+      "section_ids": [
+        "s1374",
+        "s1375",
+        "s1376"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-yakutsk-tiksi": {
+      "section_ids": [
+        "s1371",
+        "s1372",
+        "s1373",
+        "s1374",
+        "s1375",
+        "s1376"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-corridor": {
+      "section_ids": [
+        "s1371",
+        "s1372",
+        "s1373",
+        "s1374",
+        "s1375",
+        "s1376"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-yakutsk-khandyga": {
+      "section_ids": [
+        "s1371",
+        "s1385",
+        "s1384"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-khandyga-dzhebariki_khaya": {
+      "section_ids": [
+        "s1384"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-yakutsk-kysyl_syr": {
+      "section_ids": [
+        "s1371",
+        "s1372",
+        "s1394",
+        "s1393"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-kysyl_syr-vilyuysk": {
+      "section_ids": [
+        "s1393"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "lena-vilyuysk-nyurba": {
+      "section_ids": [
+        "s1392",
+        "s1391"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "yana-river": {
+      "section_ids": [
+        "s1399",
+        "s1400"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "indigirka-river": {
+      "section_ids": [
+        "s1405"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "sea-yana": {
+      "section_ids": [
+        "s1402"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "sea-indigirka": {
+      "section_ids": [
+        "s1407"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    },
+    "coal-water": {
+      "section_ids": [
+        "s1384",
+        "s1385",
+        "s1372",
+        "s1373",
+        "s1374",
+        "s1375",
+        "s1402",
+        "s1400"
+      ],
+      "coverage": "reference_only",
+      "note": "Привязка обзорная. Полный состав лимитирующих участков и терминалов не подтверждён."
+    }
+  },
+  "notices": [
+    {
+      "id": "yana-aids2026",
+      "section_ids": [
+        "s1399",
+        "s1400",
+        "s1402"
+      ],
+      "starts": "2026-09-30",
+      "ends": "2026-12-31",
+      "kind": "navigation_aids_closed",
+      "source_id": "arctic2026",
+      "text": "30 сентября судоходная обстановка снята. Это не прогноз ледостава и не разрешение на проход без обстановки."
+    },
+    {
+      "id": "yana-draft2026",
+      "section_ids": [
+        "s1399"
+      ],
+      "starts": "2026-09-25",
+      "ends": "2026-12-31",
+      "kind": "draft_restriction",
+      "max_draft_m": null,
+      "source_id": "arctic2026",
+      "text": "Ограничение по осадке с 25 сентября; численный предел в публикации не приведён."
+    },
+    {
+      "id": "indigirka-draft2026",
+      "section_ids": [
+        "s1405"
+      ],
+      "starts": "2026-09-25",
+      "ends": "2026-12-31",
+      "kind": "draft_restriction",
+      "max_draft_m": null,
+      "source_id": "arctic2026",
+      "text": "Ограничение по осадке с 25 сентября; численный предел не опубликован."
+    },
+    {
+      "id": "indigirka-bar2026",
+      "section_ids": [
+        "s1407"
+      ],
+      "starts": "2026-09-30",
+      "ends": "2026-12-31",
+      "kind": "navigation_aids_closed",
+      "source_id": "arctic2026",
+      "text": "На баре Индигирки судоходная обстановка закрыта 30 сентября 2026 года."
+    }
+  ]
+}

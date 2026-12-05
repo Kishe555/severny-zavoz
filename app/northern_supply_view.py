@@ -16,6 +16,7 @@ from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_
 from okno import northern_conditions as conditions
 from okno import recommendations
 from okno import navigation_view as nav
+from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
@@ -328,6 +329,12 @@ def render():
                 figure.update_layout(barmode='stack',height=330,margin=dict(l=5,r=5,t=10,b=10),yaxis_title='Рубли',legend=dict(orientation='h'))
                 st.plotly_chart(figure,width='stretch')
                 st.caption(f"Уже понесённые расходы: {b['sunk_cost_rub']:,.0f} ₽ в обоих вариантах; они не исчезают при пересчёте.")
+                audit=cost_audit(scenario,result)
+                for variant,label in (('baseline','исходный план'),('proposal','М3')):
+                    air=[r for r in audit[variant] if r['mode']=='air' and r['quantity_t']>recommendations.EPS]
+                    if air:st.caption(f'Цена резерва, {label}: '+'; '.join(
+                        f"{routes[r['route_id']]['name']}: {recommendations.t(r['quantity_t'])} т × {recommendations.t(r['transport_rub_t'])} ₽/т = {recommendations.mln(r['transport_rub'])} млн ₽"
+                        for r in air)+' (только перевозка).')
             with right:
                 st.subheader('Запас и накопленный дефицит')
                 choices=[(r['node'],r['cargo']) for r in scenario['inventory']]

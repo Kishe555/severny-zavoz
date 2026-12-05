@@ -198,7 +198,7 @@ class ApiAndSharedForecastTests(unittest.TestCase):
     def test_lifespan_enables_and_stops_scheduler(self):
         with tempfile.TemporaryDirectory() as directory:
             service = weather.WeatherService(load_network, directory=directory)
-            with patch.dict("os.environ", {"OKNO_MAP_WEATHER_AUTO_REFRESH": "1"}), \
+            with patch.dict("os.environ", {"OKNO_MAP_WEATHER_AUTO_REFRESH": "1", "OKNO_NAV_AUTO_REFRESH": "0"}), \
                     patch.object(service, "start") as start, patch.object(service, "stop") as stop:
                 with TestClient(create_app(service)):
                     start.assert_called_once()

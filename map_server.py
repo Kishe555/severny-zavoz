@@ -5,10 +5,11 @@ import os
 from pathlib import Path
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Body, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from okno.map_weather import WeatherService
+from okno.navigation import NavigationService
 
 ROOT = Path(__file__).resolve().parent
 NETWORK_PATH = ROOT / "data/routes/yakutia.json"
@@ -58,28 +59,34 @@ def as_geojson(network: dict) -> dict:
     return {"type": "FeatureCollection", "features": features}
 
 
-def create_app(weather=None):
+def create_app(weather=None, navigation=None):
     weather = weather or WeatherService(load_network,
         interval_seconds=float(os.environ.get("MAP_WEATHER_REFRESH_MINUTES", "120")) * 60,
         directory=os.environ.get("MAP_WEATHER_DIRECTORY", str(ROOT / "data/northern_supply/runtime/map_weather")))
+    navigation = navigation or NavigationService(load_network,
+        directory=os.environ.get("MAP_NAVIGATION_DIRECTORY", str(ROOT / "data/northern_supply/runtime/navigation")))
 
     @asynccontextmanager
     async def lifespan(app):
         if os.environ.get("OKNO_MAP_WEATHER_AUTO_REFRESH", "1") == "1":
             weather.start()
+        if os.environ.get("OKNO_NAV_AUTO_REFRESH", os.environ.get("OKNO_MAP_WEATHER_AUTO_REFRESH", "1")) == "1":
+            navigation.start()
         try:
             yield
         finally:
             weather.stop()
+            navigation.stop()
 
     app = FastAPI(title="Северный завоз · Карта бассейнов", version="0.2.0", lifespan=lifespan)
     app.state.weather = weather
+    app.state.navigation = navigation
 
     @app.get("/api/health")
     def health():
         network = load_network()
         return {"status": "ok", "points": len(network["points"]), "connections": len(network["routes"]),
-                "weather_auto_refresh": weather.auto_refresh}
+                "weather_auto_refresh": weather.auto_refresh, "navigation_auto_refresh": navigation.auto_refresh}
 
     @app.get("/api/network")
     def get_network():
@@ -98,6 +105,25 @@ def create_app(weather=None):
     def refresh_weather():
         return {"started": weather.request_refresh(force=True),
                 "notice": "Повторная загрузка одной точки ограничена интервалом 5 минут."}
+
+    @app.get("/api/navigation")
+    def get_navigation(as_of: str | None = None, departure_at: str | None = None, demo: bool = False):
+        try:
+            return JSONResponse(navigation.snapshot(as_of, departure_at, demo), headers={"Cache-Control": "no-store"})
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/navigation/check")
+    def check_navigation(value: dict = Body(...)):
+        try:
+            return navigation.check(value)
+        except (ValueError, KeyError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/api/navigation/refresh", status_code=202)
+    def refresh_navigation():
+        return {"started": navigation.request_refresh(force=True),
+                "notice": "Обновляются наблюдения гидропоста. Извещения и календарь — из сохранённого проверенного реестра."}
 
     app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
     return app

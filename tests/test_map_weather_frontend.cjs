@@ -18,6 +18,12 @@ test('a known high factor is preserved when the other endpoint is missing',()=>{
 test('client-side expiry never leaves old weather calm',()=>{const l=layer();l.data.points[0].fetched_at=new Date(Date.now()-3*3600000).toISOString();assert.equal(l.routeLevel('ab'),'unknown');});
 test('failed polling downgrades cached weather without losing it',async()=>{const l=layer();await l.load();assert.equal(l.degraded,true);assert.equal(l.routeLevel('ab'),'unknown');assert.equal(l.data.points.length,2);});
 test('provider strings are escaped before HTML rendering',()=>assert.equal(Layer.escape('<script>'), '&lt;script&gt;'));
+test('historical navigation mode excludes current weather from cards and badges',()=>{
+ const l=layer();l.historical=true;
+ assert.equal(l.point('a').level,'unknown');
+ assert.equal(l.badge('ab'),'');
+ assert.match(l.detail(l.network.routes[0]),/Текущий прогноз исключён/);
+});
 test('initial route details render before any forecast has loaded',()=>{
  const network=layer().network;
  const l=new Layer(()=>{},network);
