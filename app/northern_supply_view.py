@@ -14,6 +14,7 @@ import streamlit.components.v1 as components
 from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint
 from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
+from okno import recommendations
 from app.lena_case_map import html as map_html
 
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
@@ -246,8 +247,30 @@ def render():
                                  'В срок: исходный, т':before['on_time_t'],'В срок: М3, т':after['on_time_t'],
                                  'Не доставлено в срок: М3, т':after['due_gap_t'],'Завершение М3':after['complete_on'] or 'Не завершается в горизонте'})
             st.dataframe(pd.DataFrame(combined).round(3),hide_index=True)
-            st.subheader('Почему предлагаются изменения')
-            st.dataframe(table(result['changes']),hide_index=True)
+            st.subheader('Рекомендации и почему они предложены')
+            st.caption('Каждое число в карточке взято из расчёта и календаря ограничений, известного на дату решения. '
+                       'Рекомендация не исполняется без решения логиста.')
+            for card in recommendations.explain(scenario,result):
+                with st.container(border=True):
+                    st.markdown(f"**{card['order_id']} · {card['title']}**")
+                    better=card['gap_plan_t']-card['gap_m3_t']
+                    (st.success if better>recommendations.EPS else st.warning if better<-recommendations.EPS else st.info)(card['headline'])
+                    k=st.columns(4)
+                    k[0].metric('В срок, т',recommendations.t(card['on_time_m3_t']),
+                                delta=recommendations.t(card['on_time_m3_t']-card['on_time_plan_t']) if abs(card['on_time_m3_t']-card['on_time_plan_t'])>recommendations.EPS else None)
+                    k[1].metric('Не успевает, т',recommendations.t(card['gap_m3_t']),
+                                delta=recommendations.t(card['gap_m3_t']-card['gap_plan_t']) if abs(better)>recommendations.EPS else None,delta_color='inverse')
+                    k[2].metric('Самолётом, т',recommendations.t(card['air_m3_t']),
+                                delta=recommendations.t(card['air_m3_t']-card['air_plan_t']) if abs(card['air_m3_t']-card['air_plan_t'])>recommendations.EPS else None,delta_color='inverse')
+                    k[3].metric('Перевозка, млн ₽',recommendations.mln(card['cost_m3_rub']),
+                                delta=recommendations.mln(card['cost_m3_rub']-card['cost_plan_rub']) if abs(card['cost_m3_rub']-card['cost_plan_rub'])>1e4 else None,delta_color='inverse')
+                    left,right=st.columns(2)
+                    left.markdown('**Что сделать**\n'+('\n'.join(f'- {a}' for a in card['actions']) or '- Ничего не отправлять в горизонте'))
+                    right.markdown('**Почему**\n'+'\n'.join(f'- {r}' for r in card['reasons']))
+                    if card['remainder']:st.warning(card['remainder'])
+                    st.caption('Нужно согласование логиста' if card['requires_approval'] else 'Изменений нет')
+            with st.expander('Технический журнал причин'):
+                st.dataframe(table(result['changes']),hide_index=True)
             with st.expander('Отправки, зафиксированный факт и календарь ограничений'):
                 st.write('Новые отправки М3');st.dataframe(table(b['movements'],nodes,routes),hide_index=True)
                 st.write('Уже отправленные плечи — не перепланируются');st.dataframe(pd.DataFrame(b['locked_movements']),hide_index=True)

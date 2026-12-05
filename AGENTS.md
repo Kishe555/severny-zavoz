@@ -17,6 +17,7 @@
 - `okno/northern_retro.py` — ретро-проверка «как было / как было бы» (`scripts/retro_yana_2026.py`, `docs/RETRO_2026.md`).
 - `docs/PILOT_AND_EFFECT.md` — пилот и эффект в двух сценариях; расчёт `scripts/effect_estimate.py` → `reports/effect/` (после ретро-проверки).
 - `okno/northern_supply_io.py` — импорт/экспорт CSV, отчёт о решении.
+- `okno/recommendations.py` — карточки рекомендаций: что сделать, почему (глубина, закрытия, прогноз льда, приоритет), что это даёт. Только факты расчёта и календаря, известного на дату решения.
 - `data/northern_supply/lena_demo.json` — синтетический демо-сценарий (Лена, 15.08.2023) и CSV-шаблоны рядом. Даты — ISO, объём — в тоннах, стоимость — в рублях, глубина и осадка — в метрах, уровень поста — в сантиметрах.
 - `app/northern_dashboard.py` — экран логиста (Streamlit); `map_server.py` + `web/` + `data/routes/yakutia.json` — карта справочных связей Якутии и бассейна Лены (`docs/LENA_BASIN_WEATHER.md`).
 - `okno/map_weather.py`, `scripts/refresh_map_weather.py` — периодическое обновление погоды на карте через существующий `handling_wind`, атомарный кэш и оценка свежести. Не сохраняй оперативные ответы в обучающий архив.

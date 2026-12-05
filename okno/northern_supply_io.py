@@ -67,7 +67,7 @@ def csv_bytes(rows,fields=None):
 def decision_report(scenario,comparison,model_meta=None):
     a,b=comparison['baseline'],comparison['proposal']
     label='СИНТЕТИЧЕСКАЯ демонстрация — не план Росатома и не фактическая экономия' if scenario['synthetic'] else 'Расчёт по введённым данным оператора — фактический эффект не подтверждён'
-    lines=['# Северный завоз · Лена: отчёт по решению','',label,'',
+    lines=[f"# Северный завоз · {scenario.get('title') or 'сценарий'}: отчёт по решению",'',label,'',
            f"Дата решения: {scenario['as_of']}. Горизонт: {scenario['horizon_days']} суток.",
            f"SHA-256 входных данных: `{b['input_hash']}`.",'',
            f"SHA-256 расчёта с политикой и погодой: `{comparison['calculation_hash']}`.",'',
@@ -84,8 +84,8 @@ def decision_report(scenario,comparison,model_meta=None):
     lines += ['','## Состав оставшихся расходов','','| Статья | Исходный | М3 |','| --- | ---: | ---: |']
     names=dict(transport='Перевозка',transfer='Перегрузка',storage='Хранение',idle='Ожидание / простой на тонну',revision='Изменение плана')
     lines += [f'| {names[k]} | {a["costs"][k]:,.2f} | {b["costs"][k]:,.2f} |' for k in names]
-    lines += ['','## Рекомендации и согласование','']
-    lines += [f"- {r['order_id']}: {r['reason']}. Требуется согласование: {'да' if r['requires_approval'] else 'нет изменений'}." for r in comparison['changes']]
+    from .recommendations import explain, markdown
+    lines += ['','## Рекомендации и почему они предложены','',markdown(explain(scenario,comparison))]
     if model_meta:
         lines += ['','## Переиспользованная М1','',f"Версия: {model_meta.get('version')}; пост 3045, Лена/Якутск.",
                   f"Обучение до {model_meta.get('train_until')}; калибровка {model_meta.get('calibration_year')}.",
