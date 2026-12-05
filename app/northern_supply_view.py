@@ -164,9 +164,10 @@ def render():
                 try:envelopes[n['id']]=json.loads(item.getvalue())
                 except ValueError:st.error(f"Не удалось прочитать погоду: {n['name']}")
             else:
-                from okno.flood_store import read_json
-                saved=read_json(conditions.RUNTIME/f"weather_{n['id']}.json")
+                saved=conditions.weather_envelope(n['id'],scenario['as_of'])
                 if saved:envelopes[n['id']]=saved
+        st.caption('Свежие погодные выпуски из карты доступны и здесь. Для архивного сценария '
+                   '2023 года текущая погода не применяется; её время и координаты проверяются отдельно.')
         if use_weather:
             try:
                 weather=conditions.operation_capacities(scenario,dict(speed_limit=speed,gust_limit=gust,duration_h=2,batch_t=5,

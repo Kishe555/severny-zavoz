@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Северный завоз · Якутия",
+  "title": "Северный завоз · Якутия и бассейн Лены",
   "checked_at": "2026-12-04",
   "period": "2026 / 2027",
   "scope": "regional_reference_network",
@@ -105,6 +105,202 @@
       "role": "Пункт отправления угля",
       "coordinate_kind": "settlement_center",
       "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2024626&language=ru"
+    },
+    {
+      "id": "ust_kut",
+      "name": "Усть-Кут",
+      "lat": 56.7979,
+      "lon": 105.78657,
+      "role": "Вход через Осетровский речной порт",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013923&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "kirensk",
+      "name": "Киренск",
+      "lat": 57.7756,
+      "lon": 108.11535,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2022083&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "vitim",
+      "name": "Витим",
+      "lat": 59.44326,
+      "lon": 112.56993,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013375&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "peleduy",
+      "name": "Пеледуй",
+      "lat": 59.62889,
+      "lon": 112.74056,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018069&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "lensk",
+      "name": "Ленск",
+      "lat": 60.72383,
+      "lon": 114.93447,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2020838&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "olekminsk",
+      "name": "Олёкминск",
+      "lat": 60.3743,
+      "lon": 120.4203,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018571&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "zhatay",
+      "name": "Жатай",
+      "lat": 62.16263,
+      "lon": 129.83406,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2012570&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "sangar",
+      "name": "Сангар",
+      "lat": 63.92405,
+      "lon": 127.46744,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2017215&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "zhigansk",
+      "name": "Жиганск",
+      "lat": 66.76804,
+      "lon": 123.37658,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2012530&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "kyusyur",
+      "name": "Кюсюр",
+      "lat": 70.68814,
+      "lon": 127.36362,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2020954&language=ru",
+      "river": "Лена",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "khandyga",
+      "name": "Хандыга",
+      "lat": 62.65302,
+      "lon": 135.56648,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2022773&language=ru",
+      "river": "Алдан",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "kysyl_syr",
+      "name": "Кысыл-Сыр",
+      "lat": 63.89482,
+      "lon": 122.7654,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2021017&language=ru",
+      "river": "Вилюй",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "vilyuysk",
+      "name": "Вилюйск",
+      "lat": 63.75136,
+      "lon": 121.63292,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2013392&language=ru",
+      "river": "Вилюй",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
+    },
+    {
+      "id": "nyurba",
+      "name": "Нюрба",
+      "lat": 63.28431,
+      "lon": 118.34975,
+      "role": "Речной узел / получатель",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2018735&language=ru",
+      "river": "Вилюй",
+      "basins": [
+        "lena"
+      ],
+      "coordinate_checked_at": "2026-12-05"
     }
   ],
   "routes": [
@@ -128,7 +324,11 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "yana"
+      ]
     },
     {
       "id": "yana-river",
@@ -150,7 +350,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "yana"
+      ]
     },
     {
       "id": "winter-kuyga",
@@ -172,7 +375,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "yana"
+      ]
     },
     {
       "id": "winter-nizhneyansk",
@@ -194,7 +400,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "yana"
+      ]
     },
     {
       "id": "winter-direct",
@@ -218,7 +427,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "yana"
+      ]
     },
     {
       "id": "air-kuyga",
@@ -240,7 +452,11 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "yana"
+      ]
     },
     {
       "id": "road-yakutsk",
@@ -262,7 +478,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena"
+      ]
     },
     {
       "id": "lena-corridor",
@@ -284,7 +503,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena"
+      ]
     },
     {
       "id": "sea-yana",
@@ -306,7 +528,11 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "yana"
+      ]
     },
     {
       "id": "sea-indigirka",
@@ -328,7 +554,11 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "indigirka"
+      ]
     },
     {
       "id": "indigirka-river",
@@ -350,7 +580,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "indigirka"
+      ]
     },
     {
       "id": "rail-south",
@@ -372,7 +605,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena"
+      ]
     },
     {
       "id": "rail-bestyakh",
@@ -394,7 +630,10 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena"
+      ]
     },
     {
       "id": "air-white",
@@ -416,7 +655,11 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "indigirka"
+      ]
     },
     {
       "id": "air-chokurdakh",
@@ -438,7 +681,557 @@
       "distance_km": null,
       "duration_days": null,
       "capacity_t": null,
-      "total_cost_rub": null
+      "total_cost_rub": null,
+      "basins": [
+        "lena",
+        "indigirka"
+      ]
+    },
+    {
+      "id": "lena-ust_kut-kirensk",
+      "origin": "ust_kut",
+      "destination": "kirensk",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Усть-Кут — Киренск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-kirensk-vitim",
+      "origin": "kirensk",
+      "destination": "vitim",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Киренск — Витим",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-vitim-peleduy",
+      "origin": "vitim",
+      "destination": "peleduy",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Витим — Пеледуй",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-peleduy-lensk",
+      "origin": "peleduy",
+      "destination": "lensk",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Пеледуй — Ленск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-lensk-olekminsk",
+      "origin": "lensk",
+      "destination": "olekminsk",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Ленск — Олёкминск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-olekminsk-yakutsk",
+      "origin": "olekminsk",
+      "destination": "yakutsk",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Олёкминск — Якутск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-yakutsk-zhatay",
+      "origin": "yakutsk",
+      "destination": "zhatay",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Якутск — Жатай",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-zhatay-sangar",
+      "origin": "zhatay",
+      "destination": "sangar",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Жатай — Сангар",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-sangar-zhigansk",
+      "origin": "sangar",
+      "destination": "zhigansk",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Сангар — Жиганск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-zhigansk-kyusyur",
+      "origin": "zhigansk",
+      "destination": "kyusyur",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Жиганск — Кюсюр",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-kyusyur-tiksi",
+      "origin": "kyusyur",
+      "destination": "tiksi",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Кюсюр — Тикси",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-nizhny_bestyakh-zhatay",
+      "origin": "nizhny_bestyakh",
+      "destination": "zhatay",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Нижний Бестях — Жатай",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-yakutsk-tiksi",
+      "origin": "yakutsk",
+      "destination": "tiksi",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена: Якутск — Тикси",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Лена"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-yakutsk-khandyga",
+      "origin": "yakutsk",
+      "destination": "khandyga",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена / Алдан: Якутск — Хандыга",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [
+        "устье Алдана"
+      ],
+      "rivers": [
+        "Лена",
+        "Алдан"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-khandyga-dzhebariki_khaya",
+      "origin": "khandyga",
+      "destination": "dzhebariki_khaya",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Алдан: Хандыга — Джебарики-Хая",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Алдан"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-yakutsk-kysyl_syr",
+      "origin": "yakutsk",
+      "destination": "kysyl_syr",
+      "mode": "water",
+      "evidence": "service",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Лена / Вилюй: Якутск — Кысыл-Сыр",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "ООО «Речсервис»: опубликованная география услуг",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [
+        "устье Вилюя"
+      ],
+      "rivers": [
+        "Лена",
+        "Вилюй"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-kysyl_syr-vilyuysk",
+      "origin": "kysyl_syr",
+      "destination": "vilyuysk",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Вилюй: Кысыл-Сыр — Вилюйск",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Вилюй"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
+    },
+    {
+      "id": "lena-vilyuysk-nyurba",
+      "origin": "vilyuysk",
+      "destination": "nyurba",
+      "mode": "water",
+      "evidence": "candidate",
+      "source_ids": [
+        "lena-service",
+        "lena-dimensions"
+      ],
+      "title": "Вилюй: Вилюйск — Нюрба",
+      "season": "Навигация; фактическое открытие и допуски не проверены",
+      "operator": "Перевозчик и рейс не подтверждены",
+      "description": "Схематичное плечо бассейна Лены. Источник подтверждает географию речных перевозок, но не расписание или доступную мощность этого плеча. Для расчёта нужны глубины, осадка, подтверждённый флот, сроки, тариф и перегрузки.",
+      "via": [],
+      "rivers": [
+        "Вилюй"
+      ],
+      "basins": [
+        "lena"
+      ],
+      "geometry_kind": "schematic_connection",
+      "operational_status": "not_checked",
+      "ready_for_optimization": false,
+      "distance_km": null,
+      "duration_days": null,
+      "capacity_t": null,
+      "total_cost_rub": null,
+      "checked_at": "2026-12-05"
     }
   ],
   "sources": [
@@ -491,6 +1284,55 @@
       "publisher": "АО «Росатом Арктика» / «Атом Медиа»",
       "published_at": "2026-10-30",
       "url": "https://atommedia.online/press-releases/rosatom-uspeshno-zavershil-severnyy-zavoz-2026-goda/"
+    },
+    {
+      "id": "lena-service",
+      "title": "География грузовых услуг: Лена, Вилюй, Алдан",
+      "publisher": "ООО «Речсервис»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "url": "https://rechservice.ru/perevozka-gruzov-po-r-lena-viljuj-aldan"
+    },
+    {
+      "id": "lena-dimensions",
+      "title": "Программа гарантированных габаритов Ленского бассейна",
+      "publisher": "ФБУ «Администрация Ленского бассейна»",
+      "published_at": null,
+      "checked_at": "2026-12-05",
+      "url": "https://www.albvvp.ru/activity/programma-obespecheniya-garantirovannykh-gabaritov-sudovykh-khodov/"
+    },
+    {
+      "id": "open-meteo",
+      "title": "Почасовой прогноз погоды и описание переменных",
+      "publisher": "Open-Meteo",
+      "published_at": null,
+      "url": "https://open-meteo.com/en/docs"
     }
-  ]
+  ],
+  "basins": [
+    {
+      "id": "lena",
+      "name": "Лена и притоки",
+      "rivers": [
+        "Лена",
+        "Алдан",
+        "Вилюй"
+      ]
+    },
+    {
+      "id": "yana",
+      "name": "Яна",
+      "rivers": [
+        "Яна"
+      ]
+    },
+    {
+      "id": "indigirka",
+      "name": "Индигирка",
+      "rivers": [
+        "Индигирка"
+      ]
+    }
+  ],
+  "catalogue_updated_at": "2026-12-05"
 }

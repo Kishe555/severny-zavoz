@@ -7,6 +7,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const icon=name=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||ICONS.map}</svg>`;
 const date=value=>value?new Date(`${value}T12:00:00`).toLocaleDateString('ru-RU'):'дата публикации не установлена';
 let network,points,sources,map,lineLayers=new Map(),nodeLayers=new Map(),activeMode='all',selectedId=null,visible=[],tileLayer=null;
+let weather;
 const showDialog=()=>{$('sources-dialog').showModal();};
 function installIcons(){document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});}
 function renderFilters(){
@@ -15,13 +16,13 @@ function renderFilters(){
 }
 function filterRoutes(){
  const query=$('search').value.toLocaleLowerCase('ru').trim();
- visible=network.routes.filter(r=>(activeMode==='all'||r.mode===activeMode)&&($('evidence').value==='all'||r.evidence===$('evidence').value)&&[r.title,r.operator,points[r.origin].name,points[r.destination].name,...r.via].join(' ').toLocaleLowerCase('ru').includes(query));
+ visible=network.routes.filter(r=>(activeMode==='all'||r.mode===activeMode)&&($('basin').value==='all'||(r.basins||[]).includes($('basin').value))&&(!weather||weather.matches(r.id))&&($('evidence').value==='all'||r.evidence===$('evidence').value)&&[r.title,r.operator,points[r.origin].name,points[r.destination].name,...r.via].join(' ').toLocaleLowerCase('ru').includes(query));
  if(!visible.some(r=>r.id===selectedId))selectedId=visible[0]?.id??null;
  renderList();renderMap();renderDetail();
 }
 function renderList(){
  $('visible-count').textContent=visible.length;
- $('route-list').innerHTML=visible.length?visible.map(r=>`<button class="route-card ${r.id===selectedId?'selected':''}" data-route="${r.id}" aria-pressed="${r.id===selectedId}" style="--mode-color:${MODES[r.mode].color}"><span class="route-card-top"><span class="mode-tag">${icon(r.mode)}${MODES[r.mode].name}</span><span class="evidence-tag ${r.evidence}">${r.evidence==='candidate'?'Проверить':r.evidence==='service'?'Услуга':'Есть источник'}</span></span><span class="route-names"><span>${esc(points[r.origin].name)}</span><span class="route-destination"><i class="mini-line"></i>${esc(points[r.destination].name)}</span></span><span class="route-card-sub">${esc(r.title)}</span></button>`).join(''):'<div class="empty-state"><strong>Связи не найдены</strong>Измените запрос или сбросьте фильтры.</div>';
+ $('route-list').innerHTML=visible.length?visible.map(r=>`<button class="route-card ${r.id===selectedId?'selected':''}" data-route="${r.id}" aria-pressed="${r.id===selectedId}" style="--mode-color:${MODES[r.mode].color}"><span class="route-card-top"><span class="mode-tag">${icon(r.mode)}${MODES[r.mode].name}</span><span class="evidence-tag ${r.evidence}">${r.evidence==='candidate'?'Проверить':r.evidence==='service'?'Услуга':'Есть источник'}</span></span><span class="route-names"><span>${esc(points[r.origin].name)}</span><span class="route-destination"><i class="mini-line"></i>${esc(points[r.destination].name)}</span></span><span class="route-card-sub">${esc(r.title)}</span>${weather?weather.badge(r.id):''}</button>`).join(''):'<div class="empty-state"><strong>Связи не найдены</strong>Измените запрос или сбросьте фильтры.</div>';
  $('route-list').querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>selectRoute(button.dataset.route,true)));
 }
 function selectRoute(id,zoom=false){
@@ -35,18 +36,19 @@ function renderMap(){
  const shown=new Set(visible.map(r=>r.id));
  for(const r of network.routes){
   const line=lineLayers.get(r.id);if(!line)continue;
-  if(shown.has(r.id)){if(!map.hasLayer(line))line.addTo(map);line.setStyle({color:r.evidence==='candidate'?'#899ba6':MODES[r.mode].color,weight:r.id===selectedId?4:2,opacity:r.id===selectedId?1:.55,dashArray:r.evidence==='candidate'?'3 8':'7 5'});if(r.id===selectedId)line.bringToFront();}
+  if(shown.has(r.id)){if(!map.hasLayer(line))line.addTo(map);line.setStyle({color:weather?.color(r.id)||(r.evidence==='candidate'?'#899ba6':MODES[r.mode].color),weight:r.id===selectedId?4:2,opacity:r.id===selectedId?1:.55,dashArray:r.evidence==='candidate'?'3 8':'7 5'});if(r.id===selectedId)line.bringToFront();}
   else line.remove();
  }
  const ids=new Set(visible.flatMap(r=>[r.origin,r.destination]));
  const selected=network.routes.find(r=>r.id===selectedId);
- for(const [id,node] of nodeLayers){if(ids.has(id)){if(!map.hasLayer(node))node.addTo(map);const selectedNode=selected&&(id===selected.origin||id===selected.destination);node.getElement()?.classList.toggle('node-selected',Boolean(selectedNode));}else node.remove();}
+ for(const [id,node] of nodeLayers){if(ids.has(id)){if(!map.hasLayer(node))node.addTo(map);const selectedNode=selected&&(id===selected.origin||id===selected.destination);node.getElement()?.classList.toggle('node-selected',Boolean(selectedNode));node.getElement()?.classList.toggle('node-muted-label',map.getZoom()<6&&!selectedNode&&ids.size>8);}else node.remove();}
+ if(weather)weather.renderPoints(visible);
 }
 function renderDetail(){
  const r=network.routes.find(r=>r.id===selectedId);
  if(!r){$('route-detail').innerHTML='<div class="detail-placeholder">'+icon('search')+'<div><h2>Нет связей по этому запросу</h2><p>Сбросьте фильтры, чтобы вернуться к сети.</p></div></div>';return;}
  const source=sources[r.source_ids[0]];
- $('route-detail').innerHTML=`<div class="detail-top"><div><span class="mode-tag" style="--mode-color:${MODES[r.mode].color}">${icon(r.mode)}${MODES[r.mode].name}</span><h2>${esc(points[r.origin].name)} / ${esc(points[r.destination].name)}</h2></div><span class="detail-evidence ${r.evidence}">${EVIDENCE[r.evidence]}</span></div><p class="detail-description">${esc(r.description)}</p><div class="detail-grid"><div class="detail-field"><span>Перевозчик / организатор</span><strong>${esc(r.operator)}</strong></div><div class="detail-field"><span>Сезон и доступность</span><strong>${esc(r.season)}</strong></div><div class="detail-field"><span>Сроки, стоимость, ёмкости</span><strong>Данные не загружены</strong></div></div><div class="detail-bottom"><span>Проверено ${date(network.checked_at)} · Схематичная геометрия</span><a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${icon('external')}Открыть источник</a></div>`;
+ $('route-detail').innerHTML=`<div class="detail-top"><div><span class="mode-tag" style="--mode-color:${MODES[r.mode].color}">${icon(r.mode)}${MODES[r.mode].name}</span><h2>${esc(points[r.origin].name)} / ${esc(points[r.destination].name)}</h2></div><span class="detail-evidence ${r.evidence}">${EVIDENCE[r.evidence]}</span></div><p class="detail-description">${esc(r.description)}</p><div class="detail-grid"><div class="detail-field"><span>Перевозчик / организатор</span><strong>${esc(r.operator)}</strong></div><div class="detail-field"><span>Сезон и доступность</span><strong>${esc(r.season)}</strong></div><div class="detail-field"><span>Сроки, стоимость, ёмкости</span><strong>Данные не загружены</strong></div></div><div class="detail-bottom"><span>Проверено ${date(r.checked_at||network.checked_at)} · Схематичная геометрия</span><a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${icon('external')}Открыть источник</a></div>${weather?weather.detail(r):''}`;
 }
 function renderSources(){
  $('sources-list').innerHTML=network.sources.map(s=>`<div class="source-item"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><small>${esc(s.publisher)} · ${s.effective_from?'тариф с '+date(s.effective_from):date(s.published_at)}</small></div>`).join('');
@@ -80,6 +82,7 @@ function initMap(){
   $('tiles-toggle').setAttribute('aria-pressed','true');$('tiles-toggle').setAttribute('aria-label','Выключить подробную карту OpenStreetMap');
   tileLayer.on('tileerror',()=>{$('tile-status').hidden=false;$('tile-status').textContent='Подробная карта недоступна. Обзорная основа сохранена.';});
  });
+ map.on('zoomend',()=>renderMap());
  new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
 }
 async function downloadGeojson(){
@@ -96,11 +99,12 @@ async function start(){
   const response=await fetch('/api/network');if(!response.ok)throw Error(response.status);network=await response.json();
   points=Object.fromEntries(network.points.map(p=>[p.id,p]));sources=Object.fromEntries(network.sources.map(s=>[s.id,s]));
   $('point-count').textContent=network.points.length;$('route-count').textContent=network.routes.length;$('mode-count').textContent=new Set(network.routes.map(r=>r.mode)).size;
-  initMap();renderFilters();renderSources();selectedId='yana-river';filterRoutes();fitVisible();
+  weather=new WeatherLayer(()=>filterRoutes(),network);initMap();renderFilters();renderSources();selectedId='lena-yakutsk-zhatay';filterRoutes();fitVisible();weather.start(network,map);
+  $('basin').addEventListener('change',()=>{filterRoutes();fitVisible();});
   $('search').addEventListener('input',filterRoutes);$('evidence').addEventListener('change',filterRoutes);
-  $('reset-filters').addEventListener('click',()=>{activeMode='all';$('search').value='';$('evidence').value='all';renderFilters();filterRoutes();fitVisible();});
+  $('reset-filters').addEventListener('click',()=>{activeMode='all';$('search').value='';$('evidence').value='all';$('basin').value='all';$('weather-filter').value='all';renderFilters();filterRoutes();fitVisible();});
   $('nav-map').addEventListener('click',()=>{$('map').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});fitVisible();});
   $('export').disabled=false;$('export').addEventListener('click',downloadGeojson);
- }catch(error){console.error(error);$('route-list').innerHTML='<div class="empty-state"><strong>Не удалось загрузить карту</strong>Проверьте запуск Python-сервера и обновите страницу.</div>';$('route-detail').innerHTML='<div class="fatal-error">Данные недоступны. Запустите приложение командой python app.py.</div>';}
+ }catch(error){console.error(error);$('route-list').innerHTML='<div class="empty-state"><strong>Не удалось загрузить карту</strong>Проверьте запуск Python-сервера и обновите страницу.</div>';$('route-detail').innerHTML='<div class="fatal-error">Данные недоступны. Запустите приложение командой python3 map_server.py.</div>';}
 }
 start();

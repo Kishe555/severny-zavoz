@@ -15,3 +15,5 @@ planetary-computer==1.0.0
 # Карта связей (map_server.py)
 fastapi==0.141.1
 uvicorn==0.52.1
+# Тесты карты (starlette TestClient)
+httpx2==2.18.0

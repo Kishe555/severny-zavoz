@@ -1,0 +1,6 @@
+# Reference map + weather. ML training and the Streamlit planner are separate.
+pandas>=2.2,<4
+numpy>=1.26,<3
+requests>=2.31,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

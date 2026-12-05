@@ -9,7 +9,9 @@
   <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/weather.css">
   <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script defer src="/weather.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -26,11 +28,11 @@
     <div class="workspace">
       <header class="topbar">
         <div class="product-name">СЕВЕРНЫЙ ЗАВОЗ <span>/</span> <span class="product-sub">Планирование поставок</span></div>
-        <div class="top-meta"><span class="region-pill">Республика Саха (Якутия)</span><span class="archive-pill">Обзор 2026–2027</span></div>
+        <div class="top-meta"><span class="region-pill">Якутия и бассейн Лены</span><span class="archive-pill">Сеть и погода</span></div>
       </header>
       <main>
         <section class="page-heading">
-          <div><div class="eyebrow">ТРАНСПОРТНАЯ СЕТЬ</div><h1>Пути к северным посёлкам</h1><p>Исследуйте связи, перегрузки и способы доставки в Якутии.</p></div>
+          <div><div class="eyebrow">ЛЕНА · АЛДАН · ВИЛЮЙ · АРКТИЧЕСКИЕ НАПРАВЛЕНИЯ</div><h1>Пути и условия доставки</h1><p>Выберите направление и проверьте погодные факторы в его пунктах.</p></div>
           <button class="button export-button" id="export" disabled><span data-icon="download"></span> Скачать GeoJSON</button>
         </section>
         <section class="overview" aria-label="Состав карты">
@@ -39,13 +41,21 @@
           <div class="stat"><strong id="route-count">—</strong><span>транспортных связей</span></div>
           <div class="stat"><strong id="mode-count">—</strong><span>видов доставки</span></div>
         </section>
+        <section class="weather-bar" aria-label="Погода и обновление">
+          <div><strong>Погода на ближайшие 24 часа</strong><p id="weather-status" role="status">Проверяем сохранённые прогнозы…</p><small id="weather-time">Источник: Open-Meteo · прогноз в обзорных точках</small></div>
+          <div class="weather-bar-actions"><label><input id="weather-toggle" type="checkbox" checked> Погодный слой</label><button class="button" id="weather-refresh">Обновить погоду</button></div>
+          <div id="weather-counts" class="weather-counts"></div>
+          <small class="weather-disclaimer">Цвет — повод проверить отправку и погрузку. Глубины, лёд и официальные ограничения проверяются отдельно.</small>
+        </section>
         <section class="map-workspace">
           <aside class="route-panel" aria-label="Выбор транспортной связи">
             <div class="panel-title"><h2>Маршруты и связи</h2><span id="visible-count" class="count-badge">0</span></div>
             <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Пункт, маршрут или перевозчик" aria-label="Поиск по маршрутам"></label>
+            <div class="evidence-row"><label for="basin">Направление</label><select id="basin"><option value="all">Все бассейны</option><option value="lena" selected>Лена и притоки</option><option value="yana">Яна</option><option value="indigirka">Индигирка</option></select></div>
             <div class="filter-label">Способ доставки</div>
             <div class="mode-filters" id="mode-filters" role="group" aria-label="Фильтр по транспорту"></div>
             <div class="evidence-row"><label for="evidence">Основание</label><select id="evidence"><option value="all">Все связи</option><option value="documented">Опубликованные схемы</option><option value="service">Направления услуг</option><option value="candidate">Требуют проверки</option></select></div>
+            <div class="evidence-row"><label for="weather-filter">Погода</label><select id="weather-filter"><option value="all">Любая</option><option value="affected">Есть погодные факторы</option><option value="high">Сильные факторы</option><option value="unknown">Нет свежих данных</option></select></div>
             <div class="list-heading"><span>ОТКУДА И КУДА</span><button id="reset-filters" class="text-button">Сбросить</button></div>
             <div id="route-list" class="route-list" aria-live="polite"><div class="empty-state">Загружаем транспортную сеть…</div></div>
             <div class="panel-foot"><span data-icon="info"></span><span>Публикация схемы не подтверждает доступность перевозки сегодня.</span></div>
@@ -62,7 +72,7 @@
             <article id="route-detail" class="route-detail" aria-live="polite"><div class="detail-placeholder"><span data-icon="map"></span><div><h2>Выберите связь на карте</h2><p>Здесь появятся схема доставки, перевозчик и источник.</p></div></div></article>
           </div>
         </section>
-        <footer class="page-footer"><span>Открытые данные · Проверено 4 декабря 2026</span><button class="text-button" id="about-data">О данных и источниках</button><span>Неофициальный исследовательский прототип</span></footer>
+        <footer class="page-footer"><span>Открытые данные · Справочная сеть и оперативные прогнозы</span><button class="text-button" id="about-data">О данных и источниках</button><span>Неофициальный исследовательский прототип</span></footer>
       </main>
     </div>
   </div>
