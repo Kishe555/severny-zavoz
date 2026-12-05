@@ -75,7 +75,7 @@ def river_tab(scenario, result, river):
         st.info('В сценарии нет заказов с получателем на этой реке.')
         return
     if not result:
-        st.info('Рассчитайте план на вкладке «План и корректировка».')
+        st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
         return
     names = {n['id']: n['name'] for n in scenario['nodes']}
     oid = st.selectbox('Рассматриваемый заказ', [o['id'] for o in orders], key=f'river_order_{river}',
@@ -194,7 +194,7 @@ def _reasons(scenario, result):
 # ------------------------------------------------------------------ недельный план целиком
 def weekly_tab(scenario, result, prefix='main'):
     if not result:
-        st.info('Рассчитайте план на вкладке «План и корректировка».')
+        st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
         return
     st.subheader('Исходный и скорректированный план рядом')
     if result['proposal']['status'] != 'optimal':
@@ -357,7 +357,7 @@ def data_tab(scenario):
         else:
             st.session_state['planner_override'] = dict(base=scenario.get('id'), scenario=s)
             st.session_state.pop('case_result', None)
-            st.success('Данные приняты. Пересчитайте план на вкладке «План и корректировка».')
+            st.success('Данные приняты. Пересчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
             st.rerun()
     if st.session_state.get('planner_override'):
         if st.button('Вернуть исходные данные сценария', key='planner_reset'):

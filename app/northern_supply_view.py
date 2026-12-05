@@ -105,7 +105,7 @@ def navigation_section(scenario):
     st.subheader('Что видит модель на дату решения: глубина перекатов и лёд')
     st.caption('Тот же выпуск модели навигации, что попал в календарь и в расчёт М3. Глубина — индекс по прогнозу расхода '
                'GloFAS, привязанный к ограничению осадки 2018 г.: по абсолютной величине он примерно вдвое выше лимитирующих '
-               'глубин из бюллетеней АЛБ, по динамике совпадает (сверка — на вкладке «Ретро-проверка»). Пороги судов — в той же шкале. '
+               'глубин из бюллетеней АЛБ, по динамике совпадает (сверка — «Справка» → «Ретро-проверка»). Пороги судов — в той же шкале. '
                'Лёд — сумма градусо-дней мороза по ERA5 и датам гидропоста.')
     show_later=st.toggle('Показать, что было на самом деле (ретро; на дату решения неизвестно)',False,key='nav_show_later')
     for column,p in zip(st.columns(len(panels)),panels):
@@ -321,7 +321,7 @@ def render():
     st.write('Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.')
     if scenario['synthetic']:
         st.warning('ДЕМОНСТРАЦИЯ: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'Реальные источники — на вкладке «Отчёт». Это не план Росатома и не доказанная экономия.')
+                   'Реальные источники — «Справка» → «Отчёт по решению». Это не план Росатома и не доказанная экономия.')
     else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
@@ -332,7 +332,14 @@ def render():
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
         elif frame is None:policy_error='Нет собственного прогноза для этой даты: политика М1 не может быть рассчитана.'
         else:policy=conditions.caution_policy(frame,threshold)
-    tabs=st.tabs(['Яна','Индигирка','План и корректировка','Недельный план и объяснения','Сценарии','Ввод данных','Ретро-проверка','Архив: Лена (М1, М2)','Данные и обновление','Отчёт'])
+    action=st.container()
+    main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных','Справка'])
+    with main[5]:
+        st.caption('Подробности расчёта, проверка на 2005–2026 гг., данные, отчёт и архив модели Лены.')
+        ref=st.tabs(['Расчёт и исходные данные','Ретро-проверка','Данные и обновление','Отчёт по решению','Архив: Лена (М1, М2)'])
+    # Прежние индексы вкладок: 0 Яна, 1 Индигирка, 2 расчёт, 3 недельный план, 4 сценарии, 5 ввод,
+    # 6 ретро, 7 архив Лены, 8 данные, 9 отчёт.
+    tabs=[main[0],main[1],ref[0],main[2],main[3],main[4],ref[1],ref[4],ref[2],ref[3]]
     with tabs[8]:
         st.subheader('Входные данные и исходные допущения')
         st.download_button('Скачать полный сценарий JSON',json.dumps(scenario,ensure_ascii=False,indent=2),
@@ -391,18 +398,18 @@ def render():
         c.metric('Исполненных / начатых плеч',len([r for r in scenario['execution'] if r['reported_on']<=scenario['as_of']]))
         st.subheader('Исходные обязательства')
         st.dataframe(table(scenario['orders'],nodes,routes),hide_index=True)
-        if policy_error:st.error(policy_error)
-        run=st.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
+        if policy_error:action.error(policy_error)
+        run=action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run')
         if run or (result is None and not policy_error):
             try:
-                with st.spinner('М3: сначала критические поставки, затем полные расходы…'):
+                with action, st.spinner('М3: сначала критические поставки, затем полные расходы…'):
                     result=calculate(scenario,policy,weather if use_weather else None,provenance)
                 st.session_state['case_result']=result;st.session_state['case_result_context']=context
                 PV.remember_version(scenario,result,'прогноз модели в условиях' if use_model else 'условия сценария')
             except (ValueError,RuntimeError,KeyError) as exc:
-                st.error(str(exc));result=None
+                action.error(str(exc));result=None
         current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
-        if result and not current:st.info('Входные данные изменились. Пересчитайте корректировку; прежний результат скрыт.')
+        if result and not current:action.info('Входные данные изменились. Пересчитайте корректировку; прежний результат скрыт.')
         if current:
             a,b=result['baseline'],result['proposal']
             columns=st.columns(4)
