@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f45">
+  <meta name="description" content="Карта транспортных связей северного завоза в Якутии. Источники, виды транспорта и статус подтверждения каждого направления.">
+  <title>Северный завоз — карта Якутии</title>
+  <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/weather.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script defer src="/weather.js"></script>
+  <script defer src="/navigation.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Разделы проекта">
+      <a class="brand-symbol" href="/" aria-label="Северный завоз, главная"><img src="/assets/compass.svg" width="40" height="40" alt=""></a>
+      <div class="rail-label">СЗ</div>
+      <div class="rail-divider"></div>
+      <button class="rail-item active" id="nav-map" aria-label="Карта маршрутов" title="Карта маршрутов"><span data-icon="map"></span></button>
+      <button class="rail-item" id="nav-sources" aria-label="Открыть источники" title="Источники"><span data-icon="book"></span></button>
+      <span class="rail-spacer"></span>
+      <span class="rail-tag">ПРОТОТИП</span>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="product-name">СЕВЕРНЫЙ ЗАВОЗ <span>/</span> <span class="product-sub">Планирование поставок</span></div>
+        <div class="top-meta"><span class="region-pill">Якутия и бассейн Лены</span><span class="archive-pill">Сеть и погода</span></div>
+      </header>
+      <main>
+        <section class="page-heading">
+          <div><div class="eyebrow">ЛЕНА · АЛДАН · ВИЛЮЙ · АРКТИЧЕСКИЕ НАПРАВЛЕНИЯ</div><h1>Пути и условия доставки</h1><p>Выберите направление и проверьте погодные факторы в его пунктах.</p></div>
+          <button class="button export-button" id="export" disabled><span data-icon="download"></span> Скачать GeoJSON</button>
+        </section>
+        <section class="overview" aria-label="Состав карты">
+          <div class="overview-intro"><span class="small-icon" data-icon="layers"></span><div><strong>Основа первого модуля</strong><span>Региональная сеть для кейса «Росатом Арктики»</span></div></div>
+          <div class="stat"><strong id="point-count">—</strong><span>точек на карте</span></div>
+          <div class="stat"><strong id="route-count">—</strong><span>транспортных связей</span></div>
+          <div class="stat"><strong id="mode-count">—</strong><span>видов доставки</span></div>
+        </section>
+        <section class="navigation-bar" aria-label="Навигация, лёд и маловодье">
+          <div class="navigation-heading"><div><strong>Навигация, лёд и глубины</strong><p id="nav-status" role="status">Проверяем календарь участков…</p></div><div class="nav-buttons"><button class="button" id="nav-demo">Пример маловодья · Лена 2023</button><button class="text-button" id="nav-live">Текущая дата</button></div></div>
+          <div class="navigation-controls"><label>Дата оценки<input id="nav-asof" type="date"></label><label>Отправление · Якутск, UTC+9<input id="nav-departure" type="datetime-local"></label><label>Цвет связей<select id="route-layer"><option value="navigation">Навигационные условия</option><option value="weather">Погодные факторы</option><option value="transport">Вид транспорта</option></select></label><button class="button" id="nav-refresh">Обновить гидропост</button></div>
+          <div id="nav-counts" class="weather-counts"></div>
+          <p id="nav-mode-note" class="nav-mode-note">Плановая обстановка, прогноз льда и фактические глубины проверяются отдельно.</p>
+          <details class="nav-form-details" id="nav-form-details"><summary>Проверить рейс: время в пути, осадка и срок поставки</summary>
+            <form id="nav-voyage-form"><div class="nav-form-grid">
+              <label class="nav-wide">Водная связь<select id="nav-route"></select></label>
+              <label>Доставка с обработкой, ч<input id="nav-travel" type="number" min="0.01" max="2160" step="any" placeholder="По плану перевозчика"></label>
+              <label>Нужный возврат, ч<input id="nav-return" type="number" min="0.01" max="2160" step="any" placeholder="Если судно должно вернуться"></label>
+              <label>Осадка с грузом, м<input id="nav-draft" type="number" min="0.01" max="20" step="any" placeholder="По данным судна"></label>
+              <label>Запас под килем, м<input id="nav-ukc" type="number" min="0.01" max="5" step="any" placeholder="По условиям перевозки"></label>
+              <label>Срок поставки · UTC+9<input id="nav-deadline" type="datetime-local"></label>
+              <label>Партия, т<input id="nav-tonnes" type="number" min="0" step="any" placeholder="Необязательно"></label>
+              <label class="nav-wide">Независимые глубины участков · JSON<input id="nav-conditions" type="file" accept="application/json,.json"><small id="nav-import-status">Без глубин полный проход не подтверждается.</small></label>
+            </div><div class="nav-buttons"><button class="button" id="nav-check" type="submit">Проверить рейс</button><button class="text-button" id="nav-template" type="button">Шаблон глубин JSON</button><button class="text-button" id="nav-export" type="button" disabled>Скачать проверку</button></div></form>
+            <p id="nav-check-status" role="status"></p>
+          </details>
+          <details class="nav-models"><summary>Прогноз уровня, ледостав и ледоход · опорная точка Якутск</summary><div id="nav-models">Загружаем доступные модели…</div></details>
+        </section>
+        <details class="weather-section"><summary>Погода: ветер, мороз и осадки · кольца у пунктов</summary>
+        <section class="weather-bar" aria-label="Погода и обновление">
+          <div><strong>Погода на ближайшие 24 часа</strong><p id="weather-status" role="status">Проверяем сохранённые прогнозы…</p><small id="weather-time">Источник: Open-Meteo · прогноз в обзорных точках</small></div>
+          <div class="weather-bar-actions"><label><input id="weather-toggle" type="checkbox" checked> Погодный слой</label><button class="button" id="weather-refresh">Обновить погоду</button></div>
+          <div id="weather-counts" class="weather-counts"></div>
+          <small class="weather-disclaimer">Цвет — повод проверить отправку и погрузку. Глубины, лёд и официальные ограничения проверяются отдельно.</small>
+        </section></details>
+        <section class="map-workspace">
+          <aside class="route-panel" aria-label="Выбор транспортной связи">
+            <div class="panel-title"><h2>Маршруты и связи</h2><span id="visible-count" class="count-badge">0</span></div>
+            <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Пункт, маршрут или перевозчик" aria-label="Поиск по маршрутам"></label>
+            <div class="evidence-row"><label for="basin">Направление</label><select id="basin"><option value="all">Все бассейны</option><option value="lena" selected>Лена и притоки</option><option value="yana">Яна</option><option value="indigirka">Индигирка</option></select></div>
+            <div class="filter-label">Способ доставки</div>
+            <div class="mode-filters" id="mode-filters" role="group" aria-label="Фильтр по транспорту"></div>
+            <div class="evidence-row"><label for="evidence">Основание</label><select id="evidence"><option value="all">Все связи</option><option value="documented">Опубликованные схемы</option><option value="service">Направления услуг</option><option value="candidate">Требуют проверки</option></select></div>
+            <div class="evidence-row"><label for="weather-filter">Погода</label><select id="weather-filter"><option value="all">Любая</option><option value="affected">Есть погодные факторы</option><option value="high">Сильные факторы</option><option value="unknown">Нет свежих данных</option></select></div>
+            <div class="evidence-row"><label for="nav-filter">Навигация</label><select id="nav-filter"><option value="all">Все связи</option><option value="outside_plan">Вне планового окна</option><option value="aids_closed">Обстановка снята</option><option value="restricted">Есть ограничение</option><option value="shallow">Недостаточная глубина</option><option value="late">Плановый срок превышен</option><option value="in_plan">В плановом периоде</option><option value="unknown">Нет полного допуска</option></select></div>
+            <div class="list-heading"><span>ОТКУДА И КУДА</span><button id="reset-filters" class="text-button">Сбросить</button></div>
+            <div id="route-list" class="route-list" aria-live="polite"><div class="empty-state">Загружаем транспортную сеть…</div></div>
+            <div class="panel-foot"><span data-icon="info"></span><span>Публикация схемы не подтверждает доступность перевозки сегодня.</span></div>
+          </aside>
+          <div class="map-column">
+            <div class="map-stage">
+              <div id="map" role="region" aria-label="Интерактивная карта транспортных связей Якутии"></div>
+              <div class="map-caption"><span class="caption-marker"></span> ЯКУТИЯ <span class="caption-sep">/</span> СХЕМА СВЯЗЕЙ</div>
+              <div class="map-actions"><button id="fit-map" class="map-button" title="Показать выбранные связи" aria-label="Показать выбранные связи"><span data-icon="focus"></span></button><button id="tiles-toggle" class="map-button" title="Подробная карта OpenStreetMap" aria-label="Включить подробную карту OpenStreetMap" aria-pressed="false"><span data-icon="layers"></span></button></div>
+              <div id="tile-status" class="tile-status" role="status" hidden></div>
+              <div class="map-legend" id="map-legend"></div>
+              <div class="geometry-note"><span class="dash-sample"></span> Связи схематичны. Фарватеры и трассы дорог не загружены.</div>
+            </div>
+            <article id="route-detail" class="route-detail" aria-live="polite"><div class="detail-placeholder"><span data-icon="map"></span><div><h2>Выберите связь на карте</h2><p>Здесь появятся схема доставки, перевозчик и источник.</p></div></div></article>
+          </div>
+        </section>
+        <footer class="page-footer"><span>Открытые данные · Справочная сеть и оперативные прогнозы</span><button class="text-button" id="about-data">О данных и источниках</button><span>Неофициальный исследовательский прототип</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="sources-dialog" aria-labelledby="sources-title"><div class="dialog-header"><div><div class="eyebrow">ПРОИСХОЖДЕНИЕ ДАННЫХ</div><h2 id="sources-title">Источники и границы карты</h2></div><button id="close-dialog" class="close-button" aria-label="Закрыть">×</button></div><p>Полный маршрутный план АО «Росатом Арктика» не раскрыт. На карте собраны региональные связи разных операторов. Принадлежность каждого направления Росатому не предполагается.</p><div class="source-note">Координаты — центры населённых пунктов, не причалы и аэропорты. Линии — обзорная схема. Сроки, стоимость, ёмкости и действующие ограничения ещё не загружены.</div><div id="sources-list"></div><p class="attribution">Координаты: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo / GeoNames</a>. Географическая основа: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth, public domain</a>. Подробная карта: © участники OpenStreetMap.</p></dialog>
+  <noscript><div class="fatal-error">Для интерактивной карты включите JavaScript. Исходные данные доступны в репозитории в data/routes/yakutia.json.</div></noscript>
+</body>
+</html>

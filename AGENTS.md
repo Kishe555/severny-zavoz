@@ -20,8 +20,9 @@
 - `okno/recommendations.py` — карточки рекомендаций: что сделать, почему (глубина, закрытия, прогноз льда, приоритет), что это даёт. Только факты расчёта и календаря, известного на дату решения.
 - `okno/navigation_view.py` — данные для графика прогноза навигации на дату решения (выпуск берётся из календаря сценария) и для вкладки «Ретро-проверка» (reports/retro_2026/seasons.csv). `data/navigation/yana_bulletins_2026.csv` — опубликованные лимитирующие глубины Яны 2026 (бюллетени АЛБ); только для проверки, в прогноз и М3 не подаются.
 - `data/northern_supply/lena_demo.json` — синтетический демо-сценарий (Лена, 15.08.2023) и CSV-шаблоны рядом. Даты — ISO, объём — в тоннах, стоимость — в рублях, глубина и осадка — в метрах, уровень поста — в сантиметрах.
-- `app/northern_dashboard.py` — экран логиста (Streamlit); `map_server.py` + `web/` + `data/routes/yakutia.json` — карта справочных связей Якутии и бассейна Лены (`docs/LENA_BASIN_WEATHER.md`).
+- `app/northern_dashboard.py` — экран логиста (Streamlit); `map_server.py` + `okno/route_atlas.py` + `web/route-map.*` + `data/routes/atlas.json` — атлас цепочек доставки Якутии (`docs/03_map.md`). Прежняя карта погоды и навигации сохранена в `web/conditions.html`, её сеть — `data/routes/yakutia.json`.
 - `okno/map_weather.py`, `scripts/refresh_map_weather.py` — периодическое обновление погоды на карте через существующий `handling_wind`, атомарный кэш и оценка свежести. Не сохраняй оперативные ответы в обучающий архив.
+- `okno/winter_model.py`, `okno/winter_refresh.py`, `web/winter.js` — окна льда на постах, отдельный официальный статус переправы и ежедневный сбор (`docs/WINTER_WINDOWS.md`). Порог модели не является нормативом или допуском. М1 используй только в области дат обучения; до неё показывай подписанный исторический ориентир. Не заменяй расчётной толщиной отсутствие датированного замера.
 - `okno/navigation.py`, `data/navigation/`, `web/navigation.js` — реестр навигационных окон 2026 (24 участка, источник и строка документа), извещения, независимые глубины, проверка рейса на карте и адаптеры М1. `scripts/refresh_navigation.py` обновляет гидропост в отдельном оперативном каталоге (`docs/NAVIGATION.md`).
 - `okno/` — остальные модели: прогноз ледовых фаз (`m1.py`), лёд/вода по спутнику (`m2.py`), планировщики.
 - `tests/` — тесты; `scripts/check_lena_case.py` — проверка и пересчёт отчётов демо.
@@ -53,6 +54,10 @@
 .venv/bin/python scripts/check_lena_case.py
 node --test tests/test_map_weather_frontend.cjs   # карта погоды, нужен Node.js
 node --test tests/test_navigation_frontend.cjs
+node --test tests/test_route_atlas_frontend.cjs
+node --test tests/test_winter_frontend.cjs
+node --check web/route-map.js
+node --check web/winter.js
 node --check web/app.js && node --check web/weather.js && node --check web/navigation.js
 ```
 
