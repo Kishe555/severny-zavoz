@@ -133,10 +133,50 @@ def build_profile(gauge, weather, now):
     return result
 
 
-def profile_for_load(profile, load_t, now):
+def window_at(profile, days, now):
+    """Evaluate a model window at a chosen date; never issue a traffic permit."""
+    target = (now + timedelta(days=days)).date()
+    result = dict(status='unknown', label='Нет оценки окна', target_date=target.isoformat(),
+                  days=days, can_pass=None, supports_admission=False)
+    try:
+        age = now - stamp(profile['issued_at'])
+        if profile.get('status') != 'ready' or not timedelta(0) <= age <= MAX_CACHE_AGE:
+            return {**result, 'reason': 'Нет свежего расчёта ледового окна.'}
+        if not profile.get('window_complete'):
+            return {**result, 'reason': 'Не определены обе границы ледового окна.'}
+        opening, closing = profile['open'], profile['close']
+        dates = [datetime.fromisoformat(e[k]).date() for e in (opening, closing)
+                 for k in ('earliest', 'date', 'latest')]
+        a, b, c, d, e, f = dates
+        if not a <= b <= c or not d <= e <= f or b >= e:
+            return {**result, 'reason': 'Границы окна противоречат друг другу.'}
+        year = profile['hydro_year']
+        if not datetime(year-1, 9, 1).date() <= target < datetime(year, 9, 1).date():
+            return {**result, 'reason': 'Выбранная дата относится к другому сезону.'}
+        result['basis'] = ('weather_forecast' if target.isoformat() <= profile['climatology_after']
+                           else 'climatology_tail')
+        if target < a:
+            return {**result, 'status': 'closed', 'label': 'До модельного открытия',
+                    'reason': 'К выбранной дате порог модели ещё не ожидается.'}
+        if target >= f:
+            return {**result, 'status': 'closed', 'label': 'После модельного закрытия',
+                    'reason': 'К выбранной дате ожидается начало таяния.'}
+        if c <= target < d:
+            if result['basis'] == 'climatology_tail':
+                return {**result, 'status': 'uncertain', 'label': 'Окно по климатическому сценарию',
+                        'reason': 'Дата внутри модельного окна, но за горизонтом погоды. Рост льда продолжен по климатологии; уверенная оценка не выпускается.'}
+            return {**result, 'status': 'favorable', 'label': 'В модельном окне льда',
+                    'reason': 'Дата между поздней оценкой достижения порога и ранней оценкой таяния. Проезд требует отдельного подтверждения.'}
+        return {**result, 'status': 'uncertain', 'label': 'Граница ледового окна',
+                'reason': 'Дата попадает в диапазон неопределённости открытия или таяния.'}
+    except (KeyError, TypeError, ValueError):
+        return {**result, 'reason': 'Недостаточно данных о границах окна.'}
+
+
+def profile_for_load(profile, load_t, now, days=14):
     """Load-specific physics is a sensitivity scenario, not a normative permit."""
     if profile.get('status')!='ready':
-        return dict(profile)
+        return {**profile, 'window_at': window_at(profile, days, now)}
     result={k:v for k,v in profile.items() if k!='thermal_curve'}
     result['load_t']=load_t
     result['research_threshold_cm']=round(required_thickness_cm(load_t),1)
@@ -155,6 +195,9 @@ def profile_for_load(profile, load_t, now):
     result['window_complete']=bool(result.get('open') and result.get('close'))
     if result['window_complete'] and result['open']['date']>=result['close']['date']:
         result['window_complete']=False
+    result['window_at'] = window_at(result, days, now)
+    index = ((now + timedelta(days=days)).date() - datetime(profile['hydro_year']-1, 9, 1).date()).days
+    result['target_ice_cm'] = round(float(curve[index]), 1) if 0 <= index < len(curve) else None
     return result
 
 
