@@ -57,9 +57,12 @@ def map_page():
         st.error(f'Карта не запустилась: {exc}. Запустите её вручную командой '
                  f'`.venv/bin/python map_server.py --port {MAP_PORT}` и обновите страницу.')
         return
-    st.iframe(f'http://localhost:{MAP_PORT}/', height=880)
-    st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: http://localhost:{MAP_PORT}/ · '
-               f'прежняя карта погоды и навигации: http://localhost:{MAP_PORT}/conditions.html')
+    # Карта открывается с того же адреса, что и приложение: с телефона в той же сети это IP ноутбука, а не localhost.
+    host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
+    base = f'http://{host}:{MAP_PORT}'
+    st.iframe(f'{base}/', height=880)
+    st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
+               f'прежняя карта погоды и навигации: {base}/conditions.html')
 
 
 page = st.navigation([st.Page(planner_page, title='План и корректировка', icon=':material/local_shipping:',
