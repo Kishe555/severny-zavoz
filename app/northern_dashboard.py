@@ -70,4 +70,6 @@ page = st.navigation([planner_entry,
                       st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map'),
                       st.Page(organization_page, title='Организация', icon=':material/apartment:', url_path='organization')],
                      position='top')
+from app.river_satellite_view import ensure_service
+ensure_service()  # one background collector even when a different top-level page is selected
 page.run()

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "point_id": "yana_batagay",
+  "point_name": "Яна у Батагая",
+  "river": "Яна",
+  "lat": 67.65,
+  "lon": 134.61,
+  "source": "radar",
+  "item_id": "S1C_IW_GRDH_1SDV_20261029T213123_20261029T213148_010105_0142BE_D7DB",
+  "acquired_at": "2026-10-29T21:31:23Z",
+  "first_seen_at": "2026-12-06T09:32:59.165213+00:00",
+  "processed_at": "2026-12-06T09:32:59.165213+00:00",
+  "platform": "Sentinel-1C",
+  "source_url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%28134.61+67.65%29&maxResults=12&output=geojson&start=2026-09-07T09%3A32%3A56.766025%2B00%3A00&end=2026-12-06T09%3A32%3A56.766025%2B00%3A00",
+  "preview_sha256": "70f0cb0ba9dde33479f7120c85a6f06f3bde97a82ebdd05d15cfa5fffd6d8c71",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "whole_scene",
+  "geometry": {
+    "coordinates": [
+      [
+        [
+          138.713043,
+          67.701134
+        ],
+        [
+          132.522537,
+          68.208313
+        ],
+        [
+          131.885101,
+          66.72361
+        ],
+        [
+          137.717148,
+          66.234497
+        ],
+        [
+          138.713043,
+          67.701134
+        ]
+      ]
+    ],
+    "type": "Polygon"
+  },
+  "cloud_quality": "radar_not_optical",
+  "image_kind": "Обзор всей радарной сцены, не вырезка русла",
+  "ml_ready": false
+}

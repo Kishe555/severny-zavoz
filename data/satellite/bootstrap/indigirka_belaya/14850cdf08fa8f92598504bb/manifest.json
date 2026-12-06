@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "point_id": "indigirka_belaya",
+  "point_name": "Индигирка у Белой Горы",
+  "river": "Индигирка",
+  "lat": 68.54,
+  "lon": 146.16,
+  "source": "radar",
+  "item_id": "S1C_IW_GRDH_1SDV_20261128T204149_20261128T204216_010542_015140_8DE3",
+  "acquired_at": "2026-11-28T20:41:49Z",
+  "first_seen_at": "2026-12-06T09:33:06.000351+00:00",
+  "processed_at": "2026-12-06T09:33:06.000351+00:00",
+  "platform": "Sentinel-1C",
+  "source_url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%28146.16+68.54%29&maxResults=12&output=geojson&start=2026-09-07T09%3A33%3A03.961894%2B00%3A00&end=2026-12-06T09%3A33%3A03.961894%2B00%3A00",
+  "preview_sha256": "958f60ac7fcc7d245a70f5ef003b4bfc85c577d36e5ec018bb82ad152a0e97ee",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "whole_scene",
+  "geometry": {
+    "coordinates": [
+      [
+        [
+          151.325729,
+          68.33046
+        ],
+        [
+          145.260239,
+          68.821312
+        ],
+        [
+          144.526489,
+          67.194832
+        ],
+        [
+          150.198059,
+          66.724274
+        ],
+        [
+          151.325729,
+          68.33046
+        ]
+      ]
+    ],
+    "type": "Polygon"
+  },
+  "cloud_quality": "radar_not_optical",
+  "image_kind": "Обзор всей радарной сцены, не вырезка русла",
+  "ml_ready": false
+}

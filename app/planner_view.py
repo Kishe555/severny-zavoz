@@ -75,6 +75,8 @@ def river_tab(scenario, result, river):
         st.plotly_chart(_river_chart(river, d, scenario), width='stretch', key=f'river_chart_{river}')
         st.caption(f"Пункт расхода: {d['point']}. {d['basis']}. Прогноз 1–21 сут; далее в условиях задачи — "
                    'сезонный сценарий (10-й процентиль расхода дня за 1997–2025), он подписан в источнике строки.')
+    from app.river_satellite_view import render as satellite_panel
+    satellite_panel(river, as_of)
     st.markdown('**Календарь условий по участкам (то, что видит планировщик)**')
     if len(cond):
         st.plotly_chart(_calendar_chart(cond), width='stretch', key=f'river_cal_{river}')
@@ -83,8 +85,8 @@ def river_tab(scenario, result, river):
                    '. «Данных недостаточно» — нет подтверждения или глубины на весь период плеча, либо прибытие за горизонтом.')
     with st.expander('Гидропосты и точки данных'):
         st.dataframe(RV.gauges(river), hide_index=True, width='stretch')
-        st.caption('Исторические посты не обозначаются действующими. Спутниковый модуль проекта (М2) обучен на точках Лены; '
-                   'для Яны и Индигирки снимков в проекте нет. Снимок не заменяет глубину и допуск ледовой переправы.')
+        st.caption('Исторические посты не обозначаются действующими. Спутниковые снимки Яны и Индигирки показаны отдельным блоком выше; '
+                   'их даты и покрытие проверяются отдельно. Снимок не заменяет глубину и допуск ледовой переправы.')
     with st.expander('Качество и свежесть данных'):
         st.dataframe(RV.freshness(river, as_of), hide_index=True, width='stretch')
     st.divider()
