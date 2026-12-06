@@ -315,3 +315,16 @@ def _itinerary(data, chain, legs, owner, journey, points):
                         '. Это вариант для проверки, а не подтверждённый маршрут перевозчика.',
                 cargo='Вариант поиска', transitions=transitions, legs=out, ready_for_optimization=False,
                 operational_status='reference_only', checked_at=data.get('checked_at'))
+
+
+def reach(data, groups=None):
+    """Сколько вариантов есть для каждой пары населённых пунктов: {откуда: {куда: число}}.
+
+    Нужна, чтобы форма поиска заранее показывала, куда из пункта путь есть, а куда нет.
+    """
+    ids = [p['id'] for p in search_points(data)]
+    out = {}
+    for o in ids:
+        row = {d: find_paths(data, o, d, groups, limit=1)['total'] for d in ids if d != o}
+        out[o] = {d: n for d, n in row.items() if n}
+    return dict(groups=sorted(set(groups or GROUPS.values())), points=ids, reach=out)

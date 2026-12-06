@@ -185,3 +185,19 @@ def test_path_search_only_between_settlements_on_the_map(atlas):
         for d in ids - {o}:
             for p in find_paths(atlas, o, d)['paths']:
                 assert all(t['confirmed'] for t in p['transitions'] if t['at'] == 'lena_mouth')
+
+
+def test_reach_lists_exactly_the_pairs_search_can_answer(atlas, monkeypatch):
+    from okno.route_atlas import find_paths, reach
+    for groups in (None, ['rail', 'road'], ['air']):
+        r = reach(atlas, groups)
+        for o in r['points']:
+            for d in r['points']:
+                if o != d:
+                    assert r['reach'][o].get(d, 0) == find_paths(atlas, o, d, groups)['total']
+    assert 'tiksi' in reach(atlas)['points'] and not reach(atlas)['reach']['tiksi']   # no outgoing legs
+    monkeypatch.setenv('OKNO_MAP_WEATHER_AUTO_REFRESH', '0')
+    monkeypatch.setenv('OKNO_NAV_AUTO_REFRESH', '0')
+    with TestClient(create_app()) as client:
+        assert client.get('/api/atlas/reach', params=[('mode', 'air')]).json()['reach']['yakutsk']
+        assert client.get('/api/atlas/reach', params=[('mode', 'boat')]).status_code == 400

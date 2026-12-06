@@ -1473,3 +1473,6 @@ dialog {
 .path-card-check{display:block;margin-top:5px;font-size:10px;color:#9a6a2f}
 .path-card-check.ok{color:#2c7d69}
 @media(max-width:660px){.atlas-sidebar{height:auto}.atlas-list{flex:none;max-height:340px}.path-search{margin:0 13px 10px}.path-search-points select{font-size:14px;padding:9px 6px}.path-swap{height:38px}}
+.path-hint{margin:0 0 9px;padding:8px 9px;border-radius:6px;background:#fbf1e4;border:1px solid #efd3ad;color:#7a4f1d;font-size:11px;line-height:1.45}
+.path-hint.info{background:#eef5f3;border-color:#cfe2dc;color:#2f5f57}
+.path-search-actions .primary-button:disabled{cursor:not-allowed}

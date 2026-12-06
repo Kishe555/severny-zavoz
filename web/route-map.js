@@ -46,7 +46,7 @@ const MODES={road:{name:'Автомобиль',color:'#bb7043',icon:'road'},wint
 const EVIDENCE={documented:'Опубликованная схема',service:'Направление услуги',assembled:'Собрано по участкам'};
 let data,points,sources,basins,riversData,map,tileLayer,winterLayer,crossingLayer,forecastLayer;
 let riverLayer,riverLabels,nodeLayer,gaugeLayer,pathLayer,regionLayer;
-const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null,search:null,searchModes:['road','rail','river','air']};
+const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null,search:null,searchModes:['road','rail','river','air'],reach:null};
 const allJourneys=()=>[...data.journeys,...(state.search?.paths||[])];
 const selected=()=>allJourneys().find(r=>r.id===state.journeyId);
 const SEARCH_MODES=[['road','Авто'],['rail','Ж/д'],['river','Река'],['air','Авиация']];
@@ -238,20 +238,47 @@ function syncControls(){
  document.querySelectorAll('[data-search-mode]').forEach(b=>b.setAttribute('aria-pressed',String(state.searchModes.includes(b.dataset.searchMode))));
  if(state.search){$('path-from').value=state.search.origin;$('path-to').value=state.search.destination;}
 }
+function hint(message,kind='warn'){const h=$('path-hint');h.hidden=!message;h.textContent=message||'';h.className='path-hint'+(kind==='info'?' info':'');}
+const variants=n=>n+' '+(n%10===1&&n%100!==11?'вариант':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'варианта':'вариантов');
+function renderSearchOptions(preferTo){
+ const r=state.reach,from=$('path-from'),to=$('path-to');if(!r)return;
+ const name=id=>points[id].name,current=from.value,ids=r.points;
+ const origins=ids.filter(id=>Object.keys(r.reach[id]||{}).length),closed=ids.filter(id=>!origins.includes(id));
+ const opt=(id,label,disabled)=>`<option value="${esc(id)}"${disabled?' disabled':''}>${esc(label)}</option>`;
+ from.innerHTML=`<optgroup label="Есть пути отсюда">${origins.map(id=>opt(id,name(id))).join('')}</optgroup>`+(closed.length?`<optgroup label="Нет путей отсюда в справочнике">${closed.map(id=>opt(id,name(id),true)).join('')}</optgroup>`:'');
+ from.value=origins.includes(current)?current:(origins[0]||'');
+ const o=from.value,row=r.reach[o]||{},targets=ids.filter(id=>row[id]),rest=ids.filter(id=>id!==o&&!row[id]);
+ const want=preferTo||to.value;
+ to.innerHTML=targets.length?`<optgroup label="Есть путь">${targets.map(id=>opt(id,`${name(id)} · ${variants(row[id])}`)).join('')}</optgroup>`+(rest.length?`<optgroup label="Нет пути в справочнике">${rest.map(id=>opt(id,name(id),true)).join('')}</optgroup>`:''):'<option value="">Нет доступных пунктов</option>';
+ to.value=targets.includes(want)?want:(targets[0]||'');
+ $('path-find').disabled=!targets.length;
+ if(!state.searchModes.length)hint('Выберите хотя бы один вид транспорта.');
+ else if(!origins.length)hint('С выбранным транспортом в справочнике нет ни одного пути. Добавьте вид транспорта.');
+ else if(preferTo&&!targets.includes(preferTo))hint(`Из пункта «${name(o)}» в «${name(preferTo)}» пути в справочнике нет: участки идут только в направлении завоза. Выбран первый доступный пункт назначения.`);
+ else hint('');
+}
+let reachRequest=0;
+async function loadReach(){
+ const ticket=++reachRequest,q=new URLSearchParams();state.searchModes.forEach(m=>q.append('mode',m));
+ if(!state.searchModes.length){state.reach={points:state.reach?.points||[],reach:{}};renderSearchOptions();return;}
+ try{const response=await fetch('/api/atlas/reach?'+q);if(!response.ok)throw Error(response.status);const result=await response.json();if(ticket!==reachRequest)return;state.reach=result;renderSearchOptions();}
+ catch(error){if(ticket!==reachRequest)return;console.error(error);hint('Не удалось загрузить список доступных пунктов. Обновите страницу.');}
+}
 async function runSearch(origin,destination){
  const b=$('path-find');
- if(origin===destination){status('Выберите разные пункты отправления и назначения.');return;}
- if(!state.searchModes.length){status('Выберите хотя бы один вид транспорта.');return;}
- b.disabled=true;status('');
+ if(!origin||!destination){hint('Выберите пункт отправления и пункт назначения.');return;}
+ if(origin===destination){hint('Пункт отправления и пункт назначения совпадают. Выберите разные пункты.');return;}
+ if(!state.searchModes.length){hint('Выберите хотя бы один вид транспорта.');return;}
+ b.disabled=true;hint('Ищем пути…','info');
  try{
-  const response=await fetch(pathsUrl(origin,destination,state.searchModes));if(!response.ok)throw Error(response.status);
+  const response=await fetch(pathsUrl(origin,destination,state.searchModes));if(!response.ok)throw Object.assign(Error(response.status),{status:response.status});
   const result=await response.json();
   clearSelection();state.tab='routes';state.query='';state.search=result;
   if(result.paths.length){state.journeyId=result.paths[0].id;state.lastJourneyId=result.paths[0].id;}
   syncControls();update();
-  if(result.paths.length){fitSelected();mobileMap();}else fitOverview();
- }catch(error){console.error(error);status('Не удалось выполнить поиск пути. Повторите попытку.');}
- finally{b.disabled=false;}
+  if(result.paths.length){hint('');fitSelected();mobileMap();}else{hint(`Из пункта «${points[origin].name}» в «${points[destination].name}» пути в справочнике нет.`);fitOverview();}
+ }catch(error){console.error(error);hint(error.status===400?'Такой пункт нельзя выбрать для поиска.':'Не удалось выполнить поиск. Проверьте, что сервер карты запущен, и повторите.');}
+ finally{b.disabled=!$('path-to').value;}
 }
 function resetSearch(){clearSelection();state.search=null;syncControls();update();fitOverview();}
 function switchTab(tab){if(!['routes','points','gauges'].includes(tab))return;clearSelection();state.tab=tab;state.query='';syncControls();update();fitOverview();}
@@ -284,9 +311,15 @@ function installEvents(){
  });
  $('gauge-forecast-mode').addEventListener('change',()=>{forecastLayer.mode=$('gauge-forecast-mode').value;writeUrl();renderForecast();});
  $('path-search').addEventListener('submit',e=>{e.preventDefault();runSearch($('path-from').value,$('path-to').value);});
- $('path-swap').addEventListener('click',()=>{const a=$('path-from').value;$('path-from').value=$('path-to').value;$('path-to').value=a;});
+ $('path-swap').addEventListener('click',()=>{
+  const a=$('path-from').value,b=$('path-to').value;if(!a||!b)return;
+  if(!Object.keys(state.reach?.reach[b]||{}).length){hint(`Из пункта «${points[b].name}» в справочнике нет исходящих путей: участки идут только в направлении завоза.`);return;}
+  $('path-from').value=b;renderSearchOptions(a);
+ });
+ $('path-from').addEventListener('change',()=>{hint('');renderSearchOptions();});
+ $('path-to').addEventListener('change',()=>hint(''));
  $('path-reset').addEventListener('click',resetSearch);
- $('path-modes').addEventListener('click',e=>{const b=e.target.closest('[data-search-mode]');if(!b)return;const m=b.dataset.searchMode;state.searchModes=state.searchModes.includes(m)?state.searchModes.filter(x=>x!==m):[...state.searchModes,m];syncControls();});
+ $('path-modes').addEventListener('click',e=>{const b=e.target.closest('[data-search-mode]');if(!b)return;const m=b.dataset.searchMode;state.searchModes=state.searchModes.includes(m)?state.searchModes.filter(x=>x!==m):[...state.searchModes,m];syncControls();loadReach();});
  $('atlas-home').addEventListener('click',()=>{clearSelection();state.search=null;state.basin='all';state.query='';state.mode='all';state.transferOnly=false;syncControls();update();fitOverview();});
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
  $('atlas-basin').addEventListener('change',()=>{state.basin=$('atlas-basin').value;clearSelection();filterChanged();fitOverview();});
@@ -336,7 +369,6 @@ async function startAtlas(){
   $('atlas-source-list').innerHTML=sourceItems(data.sources.map(s=>s.id));
   const options=searchPoints(data).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
   $('path-from').innerHTML=options;$('path-to').innerHTML=options;
-  if(points.berkakit)$('path-from').value='berkakit';if(points.olenek)$('path-to').value='olenek';
   $('path-modes').innerHTML=SEARCH_MODES.map(([id,label])=>`<button type="button" data-search-mode="${id}" aria-pressed="true">${icon(id)}${label}</button>`).join('');
   installEvents();const query=new URLSearchParams(location.search);if(basins[query.get('basin')])state.basin=query.get('basin');syncControls();update();
   const results=await Promise.allSettled([fetch('/assets/land.geojson').then(r=>r.json()),fetch('/assets/yakutia-rivers.geojson').then(r=>r.json())]);
@@ -345,7 +377,8 @@ async function startAtlas(){
   renderRiverLayer();
   const r=query.get('route'),g=query.get('gauge'),p=query.get('point'),c=query.get('crossing'),from=query.get('from'),to=query.get('to');
   const via=(query.get('via')||'').split(',').filter(m=>SEARCH_MODES.some(([id])=>id===m));if(via.length)state.searchModes=via;
-  if(points[from]&&points[to]){$('path-from').value=from;$('path-to').value=to;await runSearch(from,to);}
+  await loadReach();if(!points[from]&&points.berkakit){$('path-from').value='berkakit';renderSearchOptions('olenek');}
+  if(points[from]&&points[to]){$('path-from').value=from;renderSearchOptions(to);if($('path-from').value===from&&$('path-to').value===to)await runSearch(from,to);}
   else if(data.journeys.some(x=>x.id===r))selectRoute(r);else if(data.gauges.some(x=>x.id===g))selectGauge(g);else if((data.crossings||[]).some(x=>x.id===c))selectCrossing(c);else if(points[p])selectPoint(p);else fitOverview();
   winterLayer.refresh();forecastLayer.refresh();setInterval(()=>{if(!document.hidden){winterLayer.refresh();forecastLayer.refresh();}},60000);
  }catch(error){console.error(error);$('atlas-list').innerHTML='<div class="empty"><strong>Не удалось загрузить пути</strong>Обновите страницу после запуска сервера карты.</div>';$('atlas-detail').innerHTML='<div class="empty">Каталог путей недоступен.</div>';status('Данные карты недоступны. Обновите страницу.');}
