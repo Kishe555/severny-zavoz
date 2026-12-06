@@ -37,8 +37,8 @@ function draw() {
     paths.clearLayers(); labels.clearLayers();
     for (const e of data.edges) {
         const curve=bend(e),inactive=e.status==='blocked'||e.status==='dropped';
-        const line=L.polyline(curve.points,{color:e.color,weight:e.status==='new'?7:inactive?3:5,
-            opacity:inactive?.65:.95,dashArray:inactive?'5 7':null,lineCap:'round'}).addTo(paths);
+        const line=L.polyline(curve.points,{color:e.color,weight:e.status==='new'?7:inactive?2:5,
+            opacity:inactive?.4:.95,dashArray:inactive?'5 7':null,lineCap:'round'}).addTo(paths);
         line.bindTooltip(e.tip,{sticky:true}).bindPopup(e.tip);
         if(!inactive){
             const p=curve.at(.82),next=curve.at(.84),angle=Math.atan2(next.y-p.y,next.x-p.x)*180/Math.PI;
@@ -46,8 +46,9 @@ function draw() {
                 html:`<svg width="20" height="20" viewBox="0 0 20 20" style="transform:rotate(${angle}deg)"><path d="M2 2L18 10L2 18L6 10Z" fill="${e.color}" stroke="white" stroke-width="1.3"/></svg>`});
             L.marker(map.layerPointToLatLng(p),{icon,interactive:false,keyboard:false}).addTo(paths);
         }
+        if(!e.show_label) continue;  // подписываем только изменения; остальное — во всплывающей подсказке линии
         const fraction=curve.count>1 ? .3+.4*curve.slot/Math.max(1,curve.count-1) : .48;
-        L.tooltip({permanent:true,direction:'center',className:'edge '+e.status,interactive:false})
+        L.tooltip({permanent:true,direction:'center',className:'edge '+e.status+(e.added?' new':''),interactive:false})
             .setLatLng(map.layerPointToLatLng(curve.at(fraction))).setContent(text(e.label)).addTo(labels);
     }
     for(const n of data.nodes){

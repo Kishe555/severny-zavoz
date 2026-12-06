@@ -281,10 +281,10 @@ def _maps(s, c, key):
         ui.caption('Плечи те же; на двух картах можно сравнить изменённую загрузку. Транспорт и объёмы подписаны на линиях.')
     left, right = st.columns(2)
     with left:
-        st.markdown('**Исходный план**  \nТранспорт и объём по каждому участку; стрелки — направление перевозки.')
+        st.markdown('**Исходный план**  \nСтрелки — направление перевозки; объём — при наведении на линию.')
         components.html(PM.html(s, c['baseline'], 'baseline', c['proposal']), height=520, scrolling=False)
     with right:
-        st.markdown('**Корректировка**  \nЗелёная подпись — добавленная перевозка: где, чем и сколько груза.')
+        st.markdown('**Корректировка**  \nНа карте подписано только добавленное: где, чем и сколько груза.')
         components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=520, scrolling=False)
 
 

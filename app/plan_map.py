@@ -42,28 +42,39 @@ def map_data(scenario, result, kind='proposal', other=None):
         elif kind == 'proposal' and other and old <= D.EPS and planned[rid] <= D.EPS:
             status = 'new'
         tr = r['transport_label']
+        changed = kind == 'proposal' and other and status == 'used' and abs(q-old) > max(.01, old*1e-7)
+        # Постоянная подпись — только у того, что важно на этой карте: на исходной — плечи с перевозками,
+        # на корректировке — добавленные и изменённые плечи. Остальное видно по наведению.
         label = f'{tr.capitalize()} · {D.W.t(q)}'
         if status == 'new':
-            label = f'ДОБАВЛЕНО: {tr}\n{D.W.t(q)}'
+            label = f'+ {tr} · {D.W.t(q)}'
         elif status in ('blocked', 'dropped'):
             label = f'{tr.capitalize()} · отправок нет'
-        elif kind == 'proposal' and other and abs(q-old) > max(.01, old*1e-7):
-            label += f'\nбыло {D.W.t(old)}'
+        elif changed:
+            label += f' (было {D.W.t(old)})'
+        added = kind == 'proposal' and other and q > D.EPS and old <= D.EPS  # плечо или отправки, которых не было
+        if added:
+            label = f'+ {tr} · {D.W.t(q)}'
+        show = bool(added)  # на карте подписано только добавленное; объёмы остальных плеч — в подсказке
         path = f"{nodes[r['origin']]['name']} → {nodes[r['destination']]['name']}"
-        tip = f'<b>{escape(path)}</b><br>{escape(r["name"])}<br>Транспорт: {escape(tr)}'
+        tip = f'<b>{escape(path)}</b><br>{escape(label)}<br>{escape(r["name"])}<br>Транспорт: {escape(tr)}'
         tip += f'<br>Исходный вариант: {escape(D.W.t(before[rid]))}<br>Корректировка: {escape(D.W.t(after[rid]))}'
         if status == 'blocked':
             tip += f'<br>В задании: {escape(D.W.t(planned[rid]))}. Отправок на этом плече в расчёте нет.'
         tip += '<br>Тонны на одном плече; перевалка не увеличивает объём поставки.'
         edges.append(dict(id=rid, a=r['origin'], b=r['destination'], transport=tr,
                           color='#929ca8' if status in ('blocked', 'dropped') else COLORS.get(tr, '#555'),
-                          status=status, label=label, tip=tip, quantity_t=q,
+                          status=status, label=label, show_label=show, added=bool(added), tip=tip, quantity_t=q,
                           before_t=before[rid], after_t=after[rid], air=r['mode']=='air'))
 
     notes = []
     if kind == 'proposal' and other:
         for edge in edges:
             if edge['status'] != 'new':
+                if edge['show_label']:
+                    route = escape(nodes[edge['a']]['name'])+' → '+escape(nodes[edge['b']]['name'])
+                    notes.append(f'<b>Добавлены отправки: {escape(edge["transport"])}</b> · {route} · '
+                                 f'<b>{escape(D.W.t(edge["quantity_t"]))}</b> (в исходном варианте 0 т).')
                 continue
             same = [r for rid, r in routes.items() if rid != edge['id'] and before[rid] > D.EPS
                     and r['origin']==edge['a'] and r['destination']==edge['b']]
@@ -79,8 +90,8 @@ def map_data(scenario, result, kind='proposal', other=None):
                 line += ' Пункты этого участка не изменились.'
             notes.append(line)
     if not notes:
-        notes = ['<b>Исходный вариант.</b> Подписи показывают транспорт и расчётный объём на каждом плече.'
-                 if kind=='baseline' else '<b>Корректировка.</b> Подписи показывают транспорт и объём; изменение — рядом с исходным значением.']
+        notes = ['<b>Исходный вариант.</b> Наведите на линию — транспорт и объём на плече.'
+                 if kind=='baseline' else '<b>Корректировка.</b> Новых плеч и отправок нет; изменения объёмов — по наведению на линию.']
     layout = [dict(id=r['id'], a=r['origin'], b=r['destination']) for r in routes.values()]
     return dict(nodes=list(nodes.values()), edges=edges, layout=layout, notes=notes, kind=kind)
 
@@ -110,11 +121,11 @@ body.proposal .summary{background:#edf8f4;border-left:4px solid #1f8a7a}
 #map{flex:1;min-height:0;background:#e3edf5}
 .lab{white-space:nowrap;border:0;background:#ffffffed;padding:3px 6px;font-size:12px;font-weight:600;color:#1f3864;box-shadow:none}
 .edge{white-space:pre;text-align:center;border:1px solid #dce5eb;padding:4px 7px;font-size:11px;font-weight:600;line-height:1.35;box-shadow:0 1px 5px #253c5520;background:#ffffffef}
-.edge.new{background:#e5f6ef;color:#116350;border:2px solid #1f8a7a}.edge.blocked,.edge.dropped{color:#626d79;background:#f5f6f7}
+.edge.new{background:#1f8a7a;color:#fff;border:0}.edge.changed{background:#fff7e8;color:#7a4d06;border-color:#e3b768}
 .arrow{background:none;border:0;pointer-events:none}.leaflet-tooltip{max-width:290px}
 .legend{flex-shrink:0;background:white;padding:7px 10px;font-size:10px;line-height:1.6;border-top:1px solid #dce5eb}
 .legend span{margin-right:9px;white-space:nowrap}.legend i{display:inline-block;width:15px;height:4px;margin-right:4px;vertical-align:middle}
 .note{color:#637589}.leaflet-control-attribution{font-size:9px}
 </style></head><body class="__KIND__"><div class="shell"><div class="summary">__NOTES__</div><div id="map" aria-label="Направление, транспорт и объём перевозки"></div>
-<div class="legend">__LEGEND__<span>➜ направление перевозки</span><br><span class="note">Пунктир — нет отправок. Схема связей, не фарватер. Тонны указаны на каждом плече.</span></div></div>
+<div class="legend">__LEGEND__<span>➜ направление перевозки</span><br><span class="note">Подписано только добавленное. Наведите на линию — транспорт и тонны до и после. Пунктир — нет отправок.</span></div></div>
 <script>__LEAFLET_JS__</script><script>const data=__PAYLOAD__;__RENDERER__</script></body></html>'''

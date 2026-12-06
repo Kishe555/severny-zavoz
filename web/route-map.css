@@ -1447,7 +1447,7 @@ dialog {
 .winter-map-tooltip{max-width:290px;padding:11px!important}
 .gauge-marker.has-forecast{background:#e8f3fa;border-color:#5193b2;color:#347999}
 .crossing-pin{display:grid;place-items:center;border:2px solid #83959d;background:#f2f5f6;border-radius:7px;box-shadow:0 2px 6px #193f4b22;color:#6a7f88}
-.crossing-pin.closed,.crossing-pin.overweight{background:#fff4ef;border-color:#ba6759;color:#b24f42}
+.crossing-pin.closed,.crossing-pin.overweight{background:#d32f2f;border-color:#a31515;color:#fff;box-shadow:0 2px 8px #a3151555}
 .crossing-pin.open{background:#effaf1;border-color:#4f9a69;color:#42895b}
 .gauge-archive{margin-top:24px!important}
 @media(max-width:1200px){.winter-toolbar{gap:9px;padding:9px 18px;font-size:11px}#winter-freshness{max-width:190px;font-size:9px}}
@@ -1476,3 +1476,5 @@ dialog {
 .path-hint{margin:0 0 9px;padding:8px 9px;border-radius:6px;background:#fbf1e4;border:1px solid #efd3ad;color:#7a4f1d;font-size:11px;line-height:1.45}
 .path-hint.info{background:#eef5f3;border-color:#cfe2dc;color:#2f5f57}
 .path-search-actions .primary-button:disabled{cursor:not-allowed}
+/* Список путей: прокручивается вся левая колонка, а не узкая полоска под формой поиска. */
+@media(min-width:661px){.atlas-sidebar{overflow-y:auto;scrollbar-width:thin}.atlas-list{flex:none;overflow:visible;min-height:auto}}
