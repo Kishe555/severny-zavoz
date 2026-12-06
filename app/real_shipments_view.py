@@ -4,6 +4,8 @@ import json
 import pandas as pd
 import streamlit as st
 
+from app import ui
+
 from okno import real_shipments as R
 from okno.northern_supply import compare, engine_fingerprint
 from app import planner_view as PV
@@ -23,9 +25,9 @@ def _evidence(case, data, source, scenario=None):
     with st.expander('Полные исходные данные, источники и допущения', expanded=False):
         st.markdown('**Что опубликовано, отдельно от результатов модели**')
         st.link_button('Открыть источник поставки', source['url'])
-        st.caption(f"{source['publisher']} · публикация {source['published_on']} · проверено {source['checked_on']}. {source['access']}")
+        ui.caption(f"{source['publisher']} · публикация {source['published_on']} · проверено {source['checked_on']}. {source['access']}")
         st.dataframe(R.fact_table(case), hide_index=True, width='stretch')
-        st.caption('Пусто = не опубликовано. Отгрузка и прибытие к причалу не засчитываются как подтверждённая доставка.')
+        ui.caption('Пусто = не опубликовано. Отгрузка и прибытие к причалу не засчитываются как подтверждённая доставка.')
         for note in case['notes']:
             st.write('• ' + note)
         balance=R.volume_balance(case)
@@ -34,7 +36,7 @@ def _evidence(case, data, source, scenario=None):
             st.dataframe(pd.DataFrame(balance).rename(columns=dict(destination='Получатель', planned_t='План, т',
                          delivered_t='Доставлено, т', uncovered_t='Разница до плана, т', overdelivery_t='Сверх плана, т')),
                          hide_index=True, width='stretch')
-            st.caption('Это арифметика среза; индивидуальные договорные сроки отдельно не восстановлены.')
+            ui.caption('Это арифметика среза; индивидуальные договорные сроки отдельно не восстановлены.')
         if scenario:
             st.markdown('**Откуда взят каждый параметр расчёта**')
             st.dataframe(R.provenance_table(scenario), hide_index=True, width='stretch')
@@ -46,7 +48,7 @@ def _evidence(case, data, source, scenario=None):
 
 def _sensitivity(case, cycle, rate):
     with st.expander('Дополнительно: сравнить нормальную воду, маловодье и закрытие', expanded=False):
-        st.caption('Одинаковые грузы, ставки и флот; меняется только состояние реки. '
+        ui.caption('Одинаковые грузы, ставки и флот; меняется только состояние реки. '
                    'Меньшие расходы при недоставке не считаются экономией.')
         context=(case['id'], cycle, rate, engine_fingerprint())
         if st.button('Сравнить три состояния реки', key='mixed_compare'):
@@ -66,7 +68,7 @@ def _sensitivity(case, cycle, rate):
 
 
 def _mixed(case, data, source):
-    st.caption('Реальные объёмы + сценарные даты, мощности и цены. Результат — условная проверка, '
+    ui.caption('Реальные объёмы + сценарные даты, мощности и цены. Результат — условная проверка, '
                'а не утверждённый план компании и не доказанная историческая экономия.')
     with st.form('mixed_parameters', border=True):
         st.markdown('**Что можно изменить в расчёте**')
@@ -99,7 +101,7 @@ def _manifest(case):
                       'yana_2024_operator_template.json', 'application/json', key='real_m3_template')
     with st.expander('Накладные: грузы и масса'):
         st.dataframe(pd.DataFrame(case['manifest'])[['waybill_id','cargo_name','quantity_t']], hide_index=True, width='stretch')
-        st.caption(f"{len(case['manifest'])} видимых строк; всего {sum(r['quantity_t'] for r in case['manifest']):.1f} т. Это перечисленная партия, не весь договор.")
+        ui.caption(f"{len(case['manifest'])} видимых строк; всего {sum(r['quantity_t'] for r in case['manifest']):.1f} т. Это перечисленная партия, не весь договор.")
     up=st.file_uploader('Дополненный сценарий JSON', type=['json'], key='real_m3_upload')
     ack=st.checkbox('Условия дополнены явно; результат модели не является доказанной исторической экономией', key='real_ack')
     if up and ack:
@@ -118,12 +120,12 @@ def _manifest(case):
 def render():
     data=R.catalog();sources={s['id']:s for s in data['sources']}
     st.subheader('Реальные поставки')
-    st.caption('Отдельные примеры. Выбор здесь не меняет сценарии вкладок «Яна», «Индигирка» и недельного плана.')
+    ui.caption('Отдельные примеры. Выбор здесь не меняет сценарии вкладок «Яна», «Индигирка» и недельного плана.')
     case=st.selectbox('Какую поставку разбираем', data['cases'], format_func=lambda c:c['title'], key='real_case')
     source=sources[case['source_id']]
     st.markdown('**'+case['title']+'**')
     st.write(case['organization'])
-    st.caption('Река: '+case['river']+' · срез источника: '+case['observed_on']+' · '+case['status'])
+    ui.caption('Река: '+case['river']+' · срез источника: '+case['observed_on']+' · '+case['status'])
     if case['id'] in ('yana_2015','indigirka_2015'):
         _mixed(case, data, source)
     else:

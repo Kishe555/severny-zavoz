@@ -77,7 +77,11 @@ html, body {{ -webkit-font-smoothing:antialiased; }}
 .block-container {{ padding-top:3.75rem; padding-bottom:3rem; max-width:1320px; }}
 h1, h2, h3, h4, h5 {{ letter-spacing:-0.01em; text-wrap-style:balance; color:var(--ink); }}
 [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"] {{ text-wrap-style:pretty; }}
-[data-testid="stCaptionContainer"] {{ color:var(--ink-3); }}
+[data-testid="stCaptionContainer"] {{ opacity:1 !important; }}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{ color:var(--ink-2) !important; }}
+[data-testid="stPopover"] button[kind="tertiary"] {{ color:var(--fairway); font-size:13px; min-height:0; padding:0; }}
+[data-testid="stPopover"] button[kind="tertiary"]:hover {{ text-decoration:underline; }}
+[data-testid="stPopoverBody"] {{ max-width:min(520px, 92vw); font-size:14px; line-height:1.55; color:var(--ink); }}
 /* Цифры не прыгают при пересчёте */
 [data-testid="stMetricValue"], [data-testid="stDataFrame"], .zv-num {{ font-variant-numeric:tabular-nums; }}
 
@@ -174,6 +178,24 @@ def stat(label, value):
 def group(label):
     """Подпись группы в боковой панели."""
     st.markdown(f'<div class="zv-group">{_html.escape(label)}</div>', unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- пояснения
+NOTE_MAX = 90  # длиннее — пояснение уходит под кнопку «Подробнее», короче — остаётся подписью на виду
+
+
+def caption(body, unsafe_allow_html=False, *, container=None, **kwargs):
+    """Подпись вместо st.caption: короткий факт видно сразу, длинное пояснение раскрывается по кнопке.
+
+    Длинные серые абзацы плохо читались и создавали шум; теперь на их месте компактная кнопка.
+    Короткие подписи (даты, объёмы, статусы) остаются на виду и набраны темнее.
+    """
+    place = container if container is not None else st
+    text = str(body)
+    if len(text) <= NOTE_MAX:
+        return place.caption(body, unsafe_allow_html=unsafe_allow_html, **kwargs)
+    with place.popover('Подробнее', icon=':material/info:', type='tertiary'):
+        st.markdown(text, unsafe_allow_html=unsafe_allow_html)
 
 
 # ---------------------------------------------------------------- экран загрузки

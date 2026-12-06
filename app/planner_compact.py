@@ -4,6 +4,8 @@ import json
 
 import pandas as pd
 import streamlit as st
+
+from app import ui
 import streamlit.components.v1 as components
 
 from okno import planner_presentation as P, planner_weekly as W, river_view as RV
@@ -21,12 +23,12 @@ def organization_tools(s,cmp):
         st.warning(f'В расчётном плане дефицит у {len(risky)} получателей; первая дата {earliest}. '
                    'Сравните сроки прибытия и доступные мощности.')
     st.dataframe(O.supply_table(s,cmp),hide_index=True,width='stretch')
-    st.caption('Дни без новых поставок рассчитаны по запасу на дату решения и постоянному введённому расходу. '
+    ui.caption('Дни без новых поставок рассчитаны по запасу на дату решения и постоянному введённому расходу. '
                'Это условный расчёт, не прогноз отключения. Дефицит учитывает прибытия, включая уже отправленные партии. '
                'Страховой запас — контрольный показатель; М3 не гарантирует его постоянное поддержание.')
     with st.expander('Договорные тарифы: что оплачивается отдельно'):
         st.dataframe(O.tariff_table(s),hide_index=True,width='stretch')
-        st.caption('Если обработка включена в базовый тариф, дополнительная обработка равна нулю. '
+        ui.caption('Если обработка включена в базовый тариф, дополнительная обработка равна нулю. '
                    'Фиксированные рейсы, хранение и простой учитываются отдельно. '
                    'Договор / закупка — справочная связь, не автоматический допуск изменения договора.')
 
@@ -63,7 +65,7 @@ def result_view(s,cmp,prefix='main'):
     chosen=st.selectbox('Показать груз',options,key=prefix+'_map_order',format_func=lambda oid:'Все поставки' if oid is None else
                         next(f"{o['id']} · {o.get('cargo_name',o['cargo'])} → {names[o['destination']]}" for o in s['orders'] if o['id']==oid))
     components.html(map_html(s,cmp['baseline'],p,order_id=chosen),height=470,scrolling=False)
-    st.caption('На карте можно выбрать неделю. В подсказке участка — тонны, даты и изменение загрузки. Линии схематичны.')
+    ui.caption('На карте можно выбрать неделю. В подсказке участка — тонны, даты и изменение загрузки. Линии схематичны.')
     changes=P.actions_table(s,cmp)
     if chosen is not None:changes=changes[changes['Заказ']==chosen]
     if len(changes):
@@ -80,12 +82,12 @@ def result_view(s,cmp,prefix='main'):
         st.subheader('График по неделям')
         weekly=P.weekly_compact(s,p,chosen)
         if len(weekly):st.dataframe(weekly,hide_index=True,width='stretch')
-        else:st.caption('Отправок и прибытий в периоде нет.')
-        st.caption('Тонны за выбранный период, включая прибытие уже отправленных партий. Перегрузки не увеличивают доставленный объём.')
+        else:ui.caption('Отправок и прибытий в периоде нет.')
+        ui.caption('Тонны за выбранный период, включая прибытие уже отправленных партий. Перегрузки не увеличивают доставленный объём.')
     with right:
         st.subheader('Состав расходов')
         st.dataframe(P.costs_table(cmp),hide_index=True,width='stretch')
-        st.caption('Стоимость только рассчитанных операций. Будущий незапланированный довоз сюда не добавляется.')
+        ui.caption('Стоимость только рассчитанных операций. Будущий незапланированный довоз сюда не добавляется.')
     saved=W.economics(s,cmp)['saved_rub']
     if saved is not None and saved>0:st.success('Расчётная экономия при одинаковом выполнении: '+W.rub(saved))
 
@@ -107,7 +109,7 @@ def choose_example(name,path):
 
 def examples_view(experiments):
     st.subheader('Три варианта условий для одних поставок')
-    st.caption('Объёмы, запасы и тарифы одинаковы. Меняются глубины, закрытия и погода. Это демонстрационные сценарии.')
+    ui.caption('Объёмы, запасы и тарифы одинаковы. Меняются глубины, закрытия и погода. Это демонстрационные сценарии.')
     rows=[]
     for name,path in experiments.items():
         with st.spinner('Проверяем '+name.split(': ')[-1]+'…'):
@@ -116,14 +118,14 @@ def examples_view(experiments):
     st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
     picked=st.selectbox('Открыть пример',list(experiments),format_func=lambda n:n.split(': ')[-1],key='compact_example')
     st.button('Загрузить в планировщик',type='primary',on_click=choose_example,args=(picked,experiments[picked]),key='compact_load_example')
-    st.caption('В хорошем сценарии изменения могут не требоваться: экономия 0 ₽ — нормальный результат. '
+    ui.caption('В хорошем сценарии изменения могут не требоваться: экономия 0 ₽ — нормальный результат. '
                 'При ограничениях важен доставленный объём; при закрытии всех подходящих путей недопоставка показывается явно.')
 
 
 def river_view(s,cmp):
     river=st.radio('Река',['Яна','Индигирка'],horizontal=True,key='compact_river')
     st.subheader('Условия, влияющие на план: '+river)
-    st.caption('Прогнозный индекс по расходу не является измеренной глубиной. Официальное закрытие действует независимо от прогноза.')
+    ui.caption('Прогнозный индекс по расходу не является измеренной глубиной. Официальное закрытие действует независимо от прогноза.')
     cond=RV.conditions(s,river,cmp['proposal']['capacity'] if cmp else None)
     if len(cond):
         group=cond.groupby(['Плечо','status'],dropna=False).agg(Дней=('date','size'),Причина=('reason','first')).reset_index()
@@ -135,4 +137,4 @@ def river_view(s,cmp):
         data=RV.daily(river,day(s['as_of']))
         st.plotly_chart(_river_chart(river,data,s),width='stretch',key='compact_river_plot')
     except (ValueError,KeyError,OSError) as exc:st.info('Прогноз для этой даты недоступен: '+str(exc))
-    st.caption('Подробный календарь, источники и аудит ограничений включены в полный файл отчёта внизу.')
+    ui.caption('Подробный календарь, источники и аудит ограничений включены в полный файл отчёта внизу.')

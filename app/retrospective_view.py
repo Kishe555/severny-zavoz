@@ -4,6 +4,8 @@ import json
 
 import streamlit as st
 
+from app import ui
+
 from okno.case_evidence import aviation_evidence, route_diagram_svg
 from okno.northern_supply import ROOT, engine_fingerprint
 from okno import planner_weekly as W
@@ -45,7 +47,7 @@ def render(embedded=False):
         if fresh:
             from app.northern_supply_view import retro_tab
             s, _ = PV._run_experiment(str(ROOT/'data/northern_supply/yana_2026.json'))
-            st.caption('Версия расчёта проверена. Пересчитано: '+meta['generated_at'])
+            ui.caption('Версия расчёта проверена. Пересчитано: '+meta['generated_at'])
             retro_tab(s)
         else:
             st.warning('Многолетний отчёт не подтверждён для текущей версии модели. '

@@ -82,7 +82,7 @@ def map_page():
         host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
         base = f'http://{host}:{MAP_PORT}'
     st.iframe(f'{base}/', height=880)
-    st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
+    ui.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
                f'прежняя карта погоды и навигации: {base}/conditions.html')
 
 

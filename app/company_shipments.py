@@ -4,6 +4,8 @@ import json
 import pandas as pd
 import streamlit as st
 
+from app import ui
+
 from okno import organizations as O
 from okno import plan_digest as D
 from okno.case_evidence import route_diagram_svg
@@ -29,7 +31,7 @@ def render(planner_page=None, embedded=False):
                      Источник=sources[r['source_id']]['url']) for r in p['procurements']]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch',
                      column_config={'Источник': st.column_config.LinkColumn('Источник')})
-        st.caption('Усть-Куйга → Батагай — подтверждённое направление запроса по Яне. '
+        ui.caption('Усть-Куйга → Батагай — подтверждённое направление запроса по Яне. '
                    'Закупка по трём рекам не раскрывает полный маршрут каждой партии. '
                    'Заказ Якутского УГМС в Чокурдах не объявляется заказом этой компании.')
         st.download_button('Скачать сведения о закупках', json.dumps(p['procurements'], ensure_ascii=False, indent=2),
@@ -59,5 +61,5 @@ def render(planner_page=None, embedded=False):
         st.download_button('Скачать схему (SVG)', svg, f'{oid}_routes.svg', 'image/svg+xml', key='ets_route_svg')
         with st.expander('Договоры и состав тарифов'):
             st.dataframe(O.tariff_table(s), hide_index=True, width='stretch')
-            st.caption('Признак включённой обработки исключает её повторное начисление. '
+            ui.caption('Признак включённой обработки исключает её повторное начисление. '
                        'Цена всего лота не превращается в тариф руб./т.')
