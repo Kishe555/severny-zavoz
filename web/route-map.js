@@ -288,7 +288,7 @@ function filterChanged(){
  renderList();renderDetail();renderMap();writeUrl();
 }
 function initMap(){
-  map=L.map('map',{zoomAnimation:false,zoomControl:false,minZoom:3,maxZoom:12,worldCopyJump:true}).setView([65,133],4);
+ map=L.map('map',{zoomAnimation:false,zoomControl:false,minZoom:2,maxZoom:12,zoomSnap:.25,worldCopyJump:true}).setView([65,133],4);
   map.createPane('base');map.getPane('base').style.zIndex=150;map.createPane('rivers');map.getPane('rivers').style.zIndex=220;
   map.createPane('boundary').style.zIndex=185;
   boundaryLayer=L.geoJSON(null,{pane:'boundary',interactive:false,style:{stroke:true,fill:false,color:'#78607c',weight:2,opacity:.9}});
