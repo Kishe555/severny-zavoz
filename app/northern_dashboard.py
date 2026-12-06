@@ -86,6 +86,7 @@ def map_page():
                f'прежняя карта погоды и навигации: {base}/conditions.html')
 
 
+ui.splash()
 planner_entry = st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
                         url_path='plan', default=True)
 organization_entry = st.Page(organization_page, title='Организация', icon=':material/apartment:',
@@ -95,3 +96,4 @@ page = st.navigation([planner_entry,
                       organization_entry],
                      position='top')
 page.run()
+ui.splash_done()

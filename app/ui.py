@@ -6,6 +6,7 @@
 семантические отступы 4/8/16/24) — по образцу deslop/primitives; шрифты оттуда не подключаются,
 остаётся Source Sans (кириллица, уже в интерфейсе Streamlit).
 """
+import base64
 import html as _html
 
 import plotly.graph_objects as go
@@ -173,3 +174,77 @@ def stat(label, value):
 def group(label):
     """Подпись группы в боковой панели."""
     st.markdown(f'<div class="zv-group">{_html.escape(label)}</div>', unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------- экран загрузки
+_SPLASH_STEPS = ('Загружаем прогноз уровня воды…', 'Считаем ледовые окна…', 'Собираем пути доставки…',
+                 'Готовим недельный план…')
+_SPLASH_STEP_S = 2.2
+
+_SPLASH_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>'
+    '.n{transform-origin:24px 24px;animation:n 3.2s cubic-bezier(.45,0,.2,1) infinite}'
+    '.r{transform-origin:24px 24px;animation:r 2.4s ease-out infinite}'
+    '@keyframes n{0%{transform:rotate(-38deg)}30%{transform:rotate(16deg)}50%{transform:rotate(-7deg)}'
+    '65%{transform:rotate(3deg)}80%,100%{transform:rotate(0)}}'
+    '@keyframes r{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}'
+    '@media (prefers-reduced-motion:reduce){.n,.r{animation:none}}'
+    '</style><rect width="48" height="48" rx="13" fill="#153d55"/>'
+    '<circle class="r" cx="24" cy="24" r="16" fill="none" stroke="#4ed1be" stroke-width="1"/>'
+    '<circle cx="24" cy="24" r="16" fill="none" stroke="#6395aa" stroke-width="1"/>'
+    '<g class="n"><path d="M24 7 28 20 41 24 28 28 24 41 20 28 7 24 20 20Z" fill="#fff"/>'
+    '<path d="m24 7 4 13-4 4-4-4Z" fill="#4ed1be"/></g><circle cx="24" cy="24" r="3" fill="#153d55"/></svg>')
+_SPLASH_MARK = 'data:image/svg+xml;base64,' + base64.b64encode(_SPLASH_SVG.encode()).decode()
+
+SPLASH = f"""
+<style>
+.zv-splash {{ position:fixed; inset:0; z-index:1000000; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%, #ffffff 0%, {CANVAS} 60%, #e6edf0 100%);
+  font-family:{FONT}; color:{INK};
+  transition:opacity .55s ease, visibility 0s linear .55s;
+  animation:zv-splash-giveup .5s ease 40s forwards; }}
+body:has(.zv-ready) .zv-splash {{ opacity:0; visibility:hidden; pointer-events:none; }}
+.zv-splash-card {{ display:flex; flex-direction:column; align-items:center; gap:18px; padding:24px;
+  animation:zv-splash-in .6s cubic-bezier(.2,.7,.2,1) both; }}
+.zv-splash-mark {{ width:76px; height:76px; filter:drop-shadow(0 10px 24px #153d5533); }}
+.zv-splash-title {{ font-size:15px; font-weight:700; letter-spacing:.32em; margin:4px 0 0; padding-left:.32em; }}
+.zv-splash-sub {{ font-size:13px; color:{INK_3}; margin-top:-12px; }}
+.zv-splash-bar {{ width:220px; height:3px; border-radius:3px; background:{LINE}; overflow:hidden; position:relative; }}
+.zv-splash-bar::after {{ content:''; position:absolute; inset:0 auto 0 0; width:38%; border-radius:3px;
+  background:linear-gradient(90deg, {FAIRWAY}00, {FAIRWAY}, #4ed1be);
+  animation:zv-bar 1.4s cubic-bezier(.5,0,.3,1) infinite; }}
+.zv-splash-steps {{ height:20px; overflow:hidden; font-size:13px; color:{INK_2}; text-align:center; }}
+.zv-splash-steps div {{ animation:zv-steps {_SPLASH_STEP_S * len(_SPLASH_STEPS):.1f}s steps(1, end) infinite; }}
+.zv-splash-steps span {{ display:block; height:20px; line-height:20px; animation:zv-step {_SPLASH_STEP_S}s ease infinite; }}
+@keyframes zv-splash-in {{ from {{ opacity:0; transform:translateY(8px) scale(.98); }} }}
+@keyframes zv-splash-giveup {{ to {{ opacity:0; visibility:hidden; pointer-events:none; }} }}
+@keyframes zv-bar {{ 0% {{ transform:translateX(-100%); }} 100% {{ transform:translateX(265%); }} }}
+@keyframes zv-steps {{ {' '.join(f'{100 * i / len(_SPLASH_STEPS):.2f}% {{ transform:translateY(-{20 * i}px); }}' for i in range(len(_SPLASH_STEPS)))} }}
+@keyframes zv-step {{ 0% {{ opacity:0; transform:translateY(6px); }} 15%, 85% {{ opacity:1; transform:none; }} 100% {{ opacity:0; transform:translateY(-6px); }} }}
+@media (prefers-reduced-motion:reduce) {{
+  .zv-splash-steps div, .zv-splash-steps span, .zv-splash-card {{ animation:none; }}
+  .zv-splash-bar::after {{ animation:none; width:100%; opacity:.5; }}
+}}
+</style>
+<div class="zv-splash" role="status" aria-live="polite" aria-label="Загружаем «Северный завоз»">
+  <div class="zv-splash-card">
+    <img class="zv-splash-mark" src="{_SPLASH_MARK}" alt="">
+    <div class="zv-splash-title">СЕВЕРНЫЙ ЗАВОЗ</div>
+    <div class="zv-splash-sub">Пути доставки · Яна и Индигирка</div>
+    <div class="zv-splash-bar"></div>
+    <div class="zv-splash-steps"><div>{''.join(f'<span>{_html.escape(s)}</span>' for s in _SPLASH_STEPS)}</div></div>
+  </div>
+</div>
+"""
+
+
+def splash():
+    """Экран загрузки при первом входе в сессию: исчезает сам, когда страница отрисована (см. splash_done)."""
+    if not st.session_state.get('_zv_splash_done'):
+        st.html(SPLASH)
+
+
+def splash_done():
+    """Метка «страница готова»: по ней CSS прячет экран загрузки. Вызывать в самом конце скрипта."""
+    st.html('<div class="zv-ready" hidden></div>')
+    st.session_state['_zv_splash_done'] = True
