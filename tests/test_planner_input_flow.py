@@ -1,8 +1,10 @@
 """Operator input must carry its own dates, reject bad files and keep truthful service."""
 from copy import deepcopy
+import csv
 import io
 import json
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -77,6 +79,59 @@ def test_partial_csv_changes_only_one_sheet_and_old_stock_heading_is_accepted():
     assert not errors and out['inventory'][0]['initial_t']==s['inventory'][0]['initial_t']
 
 
+@pytest.mark.parametrize(('filename', 'air_t', 'cost'), [
+    ('supplies_update_80t.csv', 0, 1_106_640),
+    ('supplies_air_only.csv', 80, 4_846_800),
+])
+def test_downloadable_csv_changes_calculated_route_and_cost(filename, air_t, cost):
+    base = example('01_save_money')
+    raw = (Path(__file__).resolve().parents[1] / 'data/planner_input_examples' / filename).read_bytes()
+    tables, _ = I.read_upload(raw, filename, 'Поставки')
+    scenario, errors, _ = I.build_scenario(base, tables)
+    assert not errors
+    for field in ('routes', 'calendar', 'inventory', 'execution', 'as_of', 'horizon_days'):
+        assert scenario[field] == base[field]
+    plan = compare(scenario)['proposal']
+    assert plan['delivered_t'] == pytest.approx(80)
+    assert plan['due_gap_t'] == pytest.approx(0, abs=1e-4)
+    assert plan['air_t'] == pytest.approx(air_t)
+    assert round(plan['total_cost_rub']) == cost
+
+
+@pytest.mark.parametrize('separator', [';', ','])
+def test_csv_accepts_bom_and_quoted_delimiters_and_line_breaks(separator):
+    frame = I.frames(example('01_save_money'))['Поставки']
+    basis = 'Тест; число, и пояснение\nВторая строка'
+    frame.loc[0, 'Основание'] = basis
+    raw = frame.to_csv(index=False, sep=separator).encode('utf-8-sig')
+    tables, _ = I.read_upload(raw, 'supplies.csv', 'Поставки')
+    assert tables['Поставки'].loc[0, 'Основание'] == basis
+
+
+@pytest.mark.parametrize('malformation', ['extra_first', 'extra_last', 'missing_last'])
+def test_csv_rejects_mismatched_row_width(malformation):
+    text = I.template_csv('Поставки', example('01_save_money')).decode('utf-8-sig')
+    header, row = csv.reader(io.StringIO(text), delimiter=';')
+    bad_row = {
+        'extra_first': ['extra', *row],
+        'extra_last': [*row, 'extra'],
+        'missing_last': row[:-1],
+    }[malformation]
+    output = io.StringIO()
+    csv.writer(output, delimiter=';').writerows([header, bad_row])
+    with pytest.raises(ValueError, match='Строка 2: число полей'):
+        I.read_upload(output.getvalue().encode('utf-8'), 'bad.csv', 'Поставки')
+
+
+def test_downloadable_csv_rejects_text_in_mass_field():
+    filename = 'invalid_supplies_mass.csv'
+    raw = (Path(__file__).resolve().parents[1] / 'data/planner_input_examples' / filename).read_bytes()
+    tables, _ = I.read_upload(raw, filename, 'Поставки')
+    scenario, errors, _ = I.build_scenario(example('01_save_money'), tables)
+    assert scenario is None
+    assert any('Поставки, строка 2, «Масса, т»: нужно число' in error for error in errors)
+
+
 @pytest.mark.parametrize('value',['inf','-inf','nan','1e309'])
 def test_nonfinite_integer_is_a_row_error_not_a_page_crash(value):
     s=example('01_save_money');f=I.frames(s)
@@ -102,7 +157,6 @@ def test_corrupt_workbook_becomes_readable_error():
 
 def test_edit_then_apply_changes_the_full_page_result_and_can_be_applied_again():
     # Exercise the real editor, shared state and full dashboard, not only the parser.
-    from pathlib import Path
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app/northern_dashboard.py'),default_timeout=120)
     app.session_state['planner_main_tab']='Ввод данных'
     app.session_state['planner_override']={'base':'yana_indigirka_2026_v1','scenario':example('01_save_money')}

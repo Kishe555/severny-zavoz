@@ -641,6 +641,15 @@ def data_tab(scenario, base_scenario=None):
         key=st.selectbox('Пример входного плана',list(CASES),format_func=CASES.get,key='input_example')
         st.caption('Все параметры учебные. Скачайте XLSX и загрузите его ниже; лист «План» перенесёт даты и горизонт.')
         st.download_button('Скачать пример XLSX',PIO.template_xlsx(example(key)),key+'.xlsx',key='input_example_download',on_click='ignore')
+        if key == '01_save_money':
+            st.caption('После применения этого XLSX загрузите один CSV ниже и выберите лист «Поставки».')
+            for label, filename in (
+                ('CSV: 80 т, разрешён водный маршрут', 'supplies_update_80t.csv'),
+                ('CSV: 80 т, только авиация', 'supplies_air_only.csv'),
+                ('CSV: ошибка в массе', 'invalid_supplies_mass.csv'),
+            ):
+                sample = ROOT / 'data/planner_input_examples' / filename
+                st.download_button(label, sample.read_bytes(), filename, 'text/csv', on_click='ignore')
     c1, c2 = st.columns(2)
     c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty',on_click='ignore')
     c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current',on_click='ignore')

@@ -316,8 +316,9 @@ def render():
         scenario['horizon_days']=st.slider('Горизонт, суток',1,MAX_HORIZON,key='case_horizon')
         st.caption('План считается по дням, показывается по неделям. Прогноз модели — на 21 сут, дальше — сезонный сценарий.')
         uploads={}
-        with st.expander('Заменить таблицы из CSV'):
-            st.caption('Файл заменяет одну таблицу сценария. Кодировка UTF-8, столбцы — как в шаблоне.')
+        with st.expander('Заменить таблицы из CSV (технические шаблоны)'):
+            st.caption('Здесь принимаются CSV из «Справка» → «Исходные данные и обновление». '
+                       'Для XLSX и CSV с русскими заголовками используйте вкладку «Ввод данных».')
             for kind,label in [('orders','План поставок'),('inventory','Запасы и потребление'),('execution','Исполнение'),('calendar','Допуски, глубины и мощности')]:
                 obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}_{st.session_state.get("case_csv_epoch",0)}')
                 if obj:uploads[kind]=obj.getvalue()

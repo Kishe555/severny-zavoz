@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import csv
 import io
 import math
 
@@ -126,6 +127,36 @@ def template_csv(sheet, scenario=None):
     return df.to_csv(index=False, sep=';').encode('utf-8-sig')
 
 
+def _read_csv(raw, sheet):
+    text = raw.decode('utf-8-sig')
+    expected = {title for title, _, _, _ in SHEETS[sheet][1]}
+    candidates = []
+    for delimiter in (';', ','):
+        reader = csv.reader(io.StringIO(text, newline=''), delimiter=delimiter, strict=True)
+        try:
+            columns = next((row for row in reader if row), [])
+        except csv.Error:
+            continue
+        if columns:
+            candidates.append((columns, reader))
+    if not candidates:
+        raise ValueError('Нет корректной строки заголовков CSV')
+    columns, reader = max(candidates, key=lambda candidate: (
+        len(expected.intersection(candidate[0])), len(candidate[0]),
+    ))
+    if len(set(columns)) != len(columns):
+        raise ValueError('В CSV повторяются названия столбцов')
+    records = []
+    for row in reader:
+        if not row or (len(row) == 1 and not row[0].strip()):
+            continue
+        if len(row) != len(columns):
+            raise ValueError(f'Строка {reader.line_num}: число полей не совпадает с заголовком '
+                             f'(ожидалось {len(columns)}, получено {len(row)})')
+        records.append(row)
+    return pd.DataFrame(records, columns=columns, dtype=str)
+
+
 def read_upload(raw, filename, sheet=None):
     """XLSX — все известные листы; CSV — один лист, имя которого передаётся явно."""
     if len(raw) > 5_000_000:
@@ -139,10 +170,8 @@ def read_upload(raw, filename, sheet=None):
             return {k: v for k, v in book.items() if k in SHEETS}, sorted(unknown)
         if sheet not in SHEETS:
             raise ValueError('Для CSV выберите, какой это лист')
-        text = raw.decode('utf-8-sig')
-        sep = ';' if text.split('\n', 1)[0].count(';') >= text.split('\n', 1)[0].count(',') else ','
-        return {sheet: pd.read_csv(io.StringIO(text), sep=sep, dtype=str)}, []
-    except (ValueError, OSError, UnicodeError) as exc:
+        return {sheet: _read_csv(raw, sheet)}, []
+    except (ValueError, OSError, UnicodeError, csv.Error) as exc:
         raise ValueError(f'Не удалось прочитать файл: {exc}') from exc
     except Exception as exc:
         # Invalid XLSX containers must become a field error, not crash the page.
