@@ -12,7 +12,7 @@ from streamlit.testing.v1 import AppTest
 
 from app import planner_input_state as S
 from app.lena_case_map import map_payload
-from okno import planner_io as I,plan_comparison as PC
+from okno import northern_supply_io as legacy_io,planner_io as I,plan_comparison as PC
 from okno.input_examples import CASES,example
 from okno.northern_supply import load_scenario,compare
 
@@ -130,6 +130,24 @@ def test_downloadable_csv_rejects_text_in_mass_field():
     scenario, errors, _ = I.build_scenario(example('01_save_money'), tables)
     assert scenario is None
     assert any('Поставки, строка 2, «Масса, т»: нужно число' in error for error in errors)
+
+
+def test_csv_size_limits_match_streamlit_upload_limits():
+    base = example('01_save_money')
+    raw = I.template_csv('Поставки', base)
+    limit = I.MAX_UPLOAD_MB * 1024**2
+    boundary = raw.ljust(limit, b'\n')
+    tables, _ = I.read_upload(boundary, 'supplies.csv', 'Поставки')
+    assert len(tables['Поставки']) == 1
+    with pytest.raises(ValueError, match='Файл больше 5 МБ'):
+        I.read_upload(boundary + b'\n', 'supplies.csv', 'Поставки')
+
+    raw = legacy_io.csv_bytes(base['orders'], legacy_io.TABLE_FIELDS['orders'])
+    limit = legacy_io.MAX_CSV_UPLOAD_MB * 1024**2
+    boundary = raw.ljust(limit, b'\n')
+    assert len(legacy_io.parse_table(boundary, 'orders')) == 1
+    with pytest.raises(ValueError, match='Размер CSV ограничен 2 МБ'):
+        legacy_io.parse_table(boundary + b'\n', 'orders')
 
 
 @pytest.mark.parametrize('value',['inf','-inf','nan','1e309'])

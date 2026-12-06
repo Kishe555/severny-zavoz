@@ -11,6 +11,7 @@ import uuid
 from .flood_store import atomic_json
 from .northern_supply import ROOT, validate, engine_fingerprint
 
+MAX_CSV_UPLOAD_MB = 2
 TABLE_FIELDS={
  'orders':['id','cargo','cargo_name','quantity_t','origin','destination','release_on','due_on','priority','planned_departure','planned_route','emergency_routes','change_rub_t'],
  'inventory':['node','cargo','initial_t','daily_consumption_t','priority','safety_stock_t'],
@@ -26,7 +27,8 @@ OPTIONAL_FIELDS={
 
 def parse_table(raw,kind):
     if kind not in TABLE_FIELDS:raise ValueError('Неизвестный тип таблицы')
-    if len(raw)>2_000_000:raise ValueError('Размер CSV ограничен 2 МБ')
+    if len(raw)>MAX_CSV_UPLOAD_MB * 1024**2:
+        raise ValueError(f'Размер CSV ограничен {MAX_CSV_UPLOAD_MB} МБ')
     try:text=raw.decode('utf-8-sig')
     except UnicodeError as exc:raise ValueError('CSV должен быть в UTF-8') from exc
     try:delimiter=csv.Sniffer().sniff(text[:4096],delimiters=',;\t').delimiter

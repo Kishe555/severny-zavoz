@@ -121,7 +121,16 @@ def test_atlas_api_and_legacy_map_remain_available(monkeypatch, atlas):
         for url in ('/', '/route-map.js', '/route-map.css', '/assets/yakutia-rivers.geojson',
                     '/conditions.html', '/app.js', '/weather.js', '/navigation.js'):
             assert client.get(url).status_code == 200
-        assert '/route-map.js' in client.get('/').text
+        atlas_html = client.get('/').text
+        assert '/route-map.js' in atlas_html and 'id="layer-boundary"' in atlas_html
+        boundary = client.get('/assets/yakutia-boundary.geojson')
+        assert boundary.status_code == 200
+        region = boundary.json()
+        assert region['properties']['shapeISO'] == 'RU-SA'
+        assert region['geometry']['type'] == 'MultiPolygon'
+        polygons = region['geometry']['coordinates']
+        assert len(polygons) > 1
+        assert all(ring[0] == ring[-1] for polygon in polygons for ring in polygon)
         assert '/navigation.js' in client.get('/conditions.html').text
 
 

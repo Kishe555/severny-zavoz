@@ -653,7 +653,8 @@ def data_tab(scenario, base_scenario=None):
     c1, c2 = st.columns(2)
     c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty',on_click='ignore')
     c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current',on_click='ignore')
-    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key=f'planner_upload_{seed}')
+    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key=f'planner_upload_{seed}',
+                          max_upload_size=PIO.MAX_UPLOAD_MB)
     sheet = st.selectbox('Лист для CSV', list(PIO.SHEETS), index=list(PIO.SHEETS).index('Поставки'), key='planner_csv_sheet')
     tables = {}; upload_error=False
     if up is not None:

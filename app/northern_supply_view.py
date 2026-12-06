@@ -12,7 +12,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from okno.northern_supply import load_scenario,validate,compare,ROOT,engine_fingerprint,day
-from okno.northern_supply_io import merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
+from okno.northern_supply_io import MAX_CSV_UPLOAD_MB, merge_tables,csv_bytes,decision_report,save_decision,TABLE_FIELDS
 from okno import northern_conditions as conditions
 from okno import recommendations
 from okno import navigation_view as nav
@@ -27,6 +27,7 @@ from okno.supply_economics import cost_audit
 from app.lena_case_map import html as map_html
 from app import ui
 
+MAX_SCENARIO_UPLOAD_MB = 2
 COST_LABELS={'transport':'Перевозка','transfer':'Перегрузка','storage':'Хранение','idle':'Ожидание / простой','revision':'Изменение плана'}
 COLORS=[ui.FAIRWAY,'#1f8a7a','#9aa3ad','#d9822b','#8a5a2b']
 CARGO_LABELS={'food':'Продовольствие','diesel':'Дизельное топливо','medicine':'Медицинские грузы','coal':'Уголь','build':'Стройматериалы'}
@@ -292,12 +293,15 @@ def render():
                 st.session_state['case_horizon']=int(restored['horizon_days'])
         bundled=st.selectbox('Сценарий',options,key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
         file=None
-        if not use_demo:file=st.file_uploader('Файл сценария (JSON, до 2 МБ)',type=['json'],key=f'case_scenario_{seed}')
+        if not use_demo:
+            file=st.file_uploader('Файл сценария (JSON)',type=['json'],key=f'case_scenario_{seed}',
+                                  max_upload_size=MAX_SCENARIO_UPLOAD_MB)
         try:
             if not use_demo and file is None:
                 st.info('Загрузите файл сценария: заявки, запасы, маршруты и календарь условий. Пример формата — в готовом сценарии, вкладка «Справка» → «Скачать полный сценарий JSON».');st.stop()
             if file is not None:
-                if file.size>2_000_000:raise ValueError('JSON ограничен 2 МБ')
+                if file.size>MAX_SCENARIO_UPLOAD_MB * 1024**2:
+                    raise ValueError(f'JSON ограничен {MAX_SCENARIO_UPLOAD_MB} МБ')
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
             else:scenario=load_scenario(BUNDLED[bundled])
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Не удалось прочитать сценарий: {exc}. Проверьте файл и загрузите его снова.');st.stop()
@@ -320,7 +324,8 @@ def render():
             st.caption('Здесь принимаются CSV из «Справка» → «Исходные данные и обновление». '
                        'Для XLSX и CSV с русскими заголовками используйте вкладку «Ввод данных».')
             for kind,label in [('orders','План поставок'),('inventory','Запасы и потребление'),('execution','Исполнение'),('calendar','Допуски, глубины и мощности')]:
-                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}_{st.session_state.get("case_csv_epoch",0)}')
+                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}_{st.session_state.get("case_csv_epoch",0)}',
+                                     max_upload_size=MAX_CSV_UPLOAD_MB)
                 if obj:uploads[kind]=obj.getvalue()
         try:scenario=merge_tables(scenario,uploads)
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Не удалось загрузить CSV: {exc}');st.stop()

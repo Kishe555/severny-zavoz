@@ -12,6 +12,15 @@
 Добавлены русские названия и связь с бассейном; геометрия границ водосборов
 не строилась. Лицензия Natural Earth — public domain.
 
+`yakutia-boundary.geojson` — регион `RU-SA` из упрощённого слоя
+[geoBoundaries gbOpen RUS ADM1](https://www.geoboundaries.org/api/current/gbOpen/RUS/ADM1/).
+Граница соответствует исходным данным 2017 года; использован снимок geoBoundaries
+от 06.11.2026. Сохранены все части геометрии Республики Саха (Якутия), включая острова.
+Источник: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+и Wambacher, лицензия [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Точная ссылка на снимок и SHA-256 исходника записаны в GeoJSON.
+Контур обзорный и не используется как транспортное ограничение.
+
 Координаты пунктов: GeoNames через Open-Meteo Geocoding API
 (https://open-meteo.com/en/docs/geocoding-api), GeoNames CC BY 4.0.
 Тополиное: https://www.openstreetmap.org/way/1308274889,

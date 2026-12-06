@@ -176,11 +176,14 @@ select {
   accent-color:#287e77;
   margin:0
 }
-.river-swatch {
+.river-swatch,.boundary-swatch {
   display:block;
   width:17px;
   border-top:2px solid #5b9fb5;
   border-radius:5px
+}
+.boundary-swatch {
+  border-top:2px solid #78607c
 }
 .node-swatch {
   width:7px;

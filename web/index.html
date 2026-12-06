@@ -17,6 +17,7 @@
   <section class="atlas-toolbar" aria-label="Бассейны и слои карты">
     <label class="basin-control"><span>Бассейн</span><select id="atlas-basin"><option value="all">Вся Якутия</option></select></label>
     <div class="toolbar-divider"></div>
+    <label class="layer-control"><input type="checkbox" id="layer-boundary" checked disabled><span class="boundary-swatch"></span> Граница Якутии</label>
     <label class="layer-control"><input type="checkbox" id="layer-rivers" checked><span class="river-swatch"></span> Реки</label>
     <label class="layer-control"><input type="checkbox" id="layer-points" checked><span class="node-swatch"></span> Основные точки</label>
     <label class="layer-control"><input type="checkbox" id="layer-gauges" checked><span class="gauge-swatch"></span> Гидропосты</label>
@@ -61,7 +62,10 @@
     </section>
     <aside class="atlas-detail" id="atlas-detail" aria-label="Подробности выбранного пути" aria-live="polite"></aside>
   </main>
-  <dialog id="atlas-source-dialog" aria-labelledby="atlas-source-title"><div class="dialog-top"><div><div class="eyebrow">ОТКУДА ВЗЯТЫ ПУТИ И ТОЧКИ</div><h2 id="atlas-source-title">Источники и география</h2></div><button id="atlas-close-dialog" class="close-button" aria-label="Закрыть источники">×</button></div><p>Карта показывает опубликованные направления и собранные из них справочные цепочки. Она не является планом конкретного оператора и не подтверждает наличие рейса сегодня.</p><p>Точки обозначают центры населённых пунктов и подписанные ориентиры. Точные причалы, склады и аэропортовые терминалы в этой версии не размечены. Морские, автомобильные и железнодорожные участки показаны схематично.</p><div id="atlas-source-list"></div></dialog>
+  <dialog id="atlas-source-dialog" aria-labelledby="atlas-source-title"><div class="dialog-top"><div><div class="eyebrow">ОТКУДА ВЗЯТЫ ПУТИ И ТОЧКИ</div><h2 id="atlas-source-title">Источники и география</h2></div><button id="atlas-close-dialog" class="close-button" aria-label="Закрыть источники">×</button></div><p>Карта показывает опубликованные направления и собранные из них справочные цепочки. Она не является планом конкретного оператора и не подтверждает наличие рейса сегодня.</p><p>Точки обозначают центры населённых пунктов и подписанные ориентиры. Точные причалы, склады и аэропортовые терминалы в этой версии не размечены. Морские, автомобильные и железнодорожные участки показаны схематично.</p>
+    <p>Граница Якутии — обзорная административная граница из <a href="https://www.geoboundaries.org/api/current/gbOpen/RUS/ADM1/">geoBoundaries</a> (© OpenStreetMap contributors, ODbL 1.0).</p>
+    <div id="atlas-source-list"></div>
+  </dialog>
   <noscript><p class="empty">Для интерактивной карты включите JavaScript. Каталог путей: data/routes/atlas.json.</p></noscript>
 </body>
 </html>

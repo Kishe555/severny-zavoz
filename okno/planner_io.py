@@ -18,6 +18,7 @@ import pandas as pd
 
 from .northern_supply import validate
 
+MAX_UPLOAD_MB = 5
 LIST = 'list'
 # лист: (часть сценария, [(заголовок, поле, тип, обязательное)])
 SHEETS = {
@@ -159,8 +160,8 @@ def _read_csv(raw, sheet):
 
 def read_upload(raw, filename, sheet=None):
     """XLSX — все известные листы; CSV — один лист, имя которого передаётся явно."""
-    if len(raw) > 5_000_000:
-        raise ValueError('Файл больше 5 МБ')
+    if len(raw) > MAX_UPLOAD_MB * 1024**2:
+        raise ValueError(f'Файл больше {MAX_UPLOAD_MB} МБ')
     try:
         if filename.lower().endswith(('.xlsx', '.xlsm')):
             book = pd.read_excel(io.BytesIO(raw), sheet_name=None, dtype=str)

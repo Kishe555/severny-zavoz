@@ -45,7 +45,7 @@ const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[
 const MODES={road:{name:'Автомобиль',color:'#bb7043',icon:'road'},winter:{name:'Зимник',color:'#9b7940',icon:'winter'},road_ferry:{name:'Авто + паром',color:'#bb7043',icon:'road'},rail:{name:'Железная дорога',color:'#68718f',icon:'rail'},river:{name:'Река',color:'#318eab',icon:'river'},sea:{name:'Морской участок',color:'#457caf',icon:'river'},river_sea:{name:'Река и море',color:'#457caf',icon:'river'},air:{name:'Авиация',color:'#9673a9',icon:'air'}};
 const EVIDENCE={documented:'Опубликованная схема',service:'Направление услуги',assembled:'Собрано по участкам'};
 let data,points,sources,basins,riversData,map,tileLayer,winterLayer,crossingLayer,forecastLayer;
-let riverLayer,riverLabels,nodeLayer,gaugeLayer,pathLayer,regionLayer;
+let riverLayer,riverLabels,nodeLayer,gaugeLayer,pathLayer,regionLayer,boundaryLayer;
 const state={tab:'routes',query:'',basin:'all',mode:'all',transferOnly:false,journeyId:null,gaugeId:null,pointId:null,crossingId:null,leg:null,lastJourneyId:null,search:null,searchModes:['road','rail','river','air'],reach:null};
 const allJourneys=()=>[...data.journeys,...(state.search?.paths||[])];
 const selected=()=>allJourneys().find(r=>r.id===state.journeyId);
@@ -214,9 +214,11 @@ function renderMap(){renderRiverLayer();renderPointLayer();renderGaugeLayer();re
 function update(){renderTabs();renderList();renderDetail();renderMap();writeUrl();}
 function fitBounds(values){map.stop();if(values.length)map.fitBounds(values,{padding:[70,65],maxZoom:9,animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});}
 function fitOverview(){
- const fs=riversData?.features.filter(f=>state.basin==='all'||f.properties.basin_id===state.basin)||[];
- const all=fs.flatMap(f=>(f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates]).flat()).map(c=>[c[1],c[0]]);
- const ps=state.basin==='all'?data.points:visiblePoints();fitBounds([...all,...ps.map(p=>[p.lat,p.lon])]);
+  const fs=riversData?.features.filter(f=>state.basin==='all'||f.properties.basin_id===state.basin)||[];
+  const all=fs.flatMap(f=>(f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates]).flat()).map(c=>[c[1],c[0]]);
+  const boundary=boundaryLayer.getBounds();
+  if(state.basin==='all'&&boundary.isValid())all.push(boundary.getSouthWest(),boundary.getNorthEast());
+  const ps=state.basin==='all'?data.points:visiblePoints();fitBounds([...all,...ps.map(p=>[p.lat,p.lon])]);
 }
 function fitSelected(){const r=selected();if(r){const legs=state.leg===null?r.legs:[r.legs[state.leg]];fitBounds(legs.flatMap(l=>l.geometry.coordinates.map(c=>[c[1],c[0]])));}else fitOverview();}
 function mobileMap(){if(innerWidth<=660)$('map').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
@@ -286,8 +288,10 @@ function filterChanged(){
  renderList();renderDetail();renderMap();writeUrl();
 }
 function initMap(){
- map=L.map('map',{zoomAnimation:false,zoomControl:false,minZoom:3,maxZoom:12,worldCopyJump:true}).setView([65,133],4);
- map.createPane('base');map.getPane('base').style.zIndex=150;map.createPane('rivers');map.getPane('rivers').style.zIndex=220;
+  map=L.map('map',{zoomAnimation:false,zoomControl:false,minZoom:3,maxZoom:12,worldCopyJump:true}).setView([65,133],4);
+  map.createPane('base');map.getPane('base').style.zIndex=150;map.createPane('rivers');map.getPane('rivers').style.zIndex=220;
+  map.createPane('boundary').style.zIndex=185;
+  boundaryLayer=L.geoJSON(null,{pane:'boundary',interactive:false,style:{stroke:true,fill:false,color:'#78607c',weight:2,opacity:.9}});
  L.control.zoom({position:'topright'}).addTo(map);map.attributionControl.setPrefix(false);
  map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://www.openstreetmap.org/copyright">OSM contributors</a>');
  riverLayer=L.layerGroup().addTo(map);riverLabels=L.layerGroup().addTo(map);nodeLayer=L.layerGroup().addTo(map);gaugeLayer=L.layerGroup().addTo(map);pathLayer=L.layerGroup().addTo(map);crossingLayer=L.layerGroup().addTo(map);regionLayer=L.layerGroup().addTo(map);
@@ -338,7 +342,10 @@ function installEvents(){
   }
  });
  $('atlas-fit').addEventListener('click',()=>{state.leg=null;renderDetail();renderPathLayer();fitSelected();});
- $('atlas-overview').addEventListener('click',()=>{clearSelection();update();fitOverview();});
+  $('atlas-overview').addEventListener('click',()=>{clearSelection();update();fitOverview();});
+  $('layer-boundary').addEventListener('change',e=>{
+   if(e.target.checked)boundaryLayer.addTo(map);else boundaryLayer.remove();
+  });
  for(const id of ['layer-rivers','layer-points','layer-gauges','layer-winter'])$(id).addEventListener('change',renderMap);
  $('atlas-tiles').addEventListener('click',()=>{
   const b=$('atlas-tiles');if(tileLayer){map.removeLayer(tileLayer);tileLayer=null;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Включить подробную карту OpenStreetMap');status('');return;}
@@ -370,9 +377,20 @@ async function startAtlas(){
   $('path-from').innerHTML=options;$('path-to').innerHTML=options;
   $('path-modes').innerHTML=SEARCH_MODES.map(([id,label])=>`<button type="button" data-search-mode="${id}" aria-pressed="true">${icon(id)}${label}</button>`).join('');
   installEvents();const query=new URLSearchParams(location.search);if(basins[query.get('basin')])state.basin=query.get('basin');syncControls();update();
-  const results=await Promise.allSettled([fetch('/assets/land.geojson').then(r=>r.json()),fetch('/assets/yakutia-rivers.geojson').then(r=>r.json())]);
-  if(results[0].status==='fulfilled')L.geoJSON(results[0].value,{pane:'base',interactive:false,style:{fillColor:'#f2f5e9',fillOpacity:1,color:'#b9cbb9',weight:1}}).addTo(map);
-  if(results[1].status==='fulfilled')riversData=results[1].value;else status('Речная основа временно недоступна. Схемы путей сохранены.');
+   const [land,rivers,boundary]=await Promise.allSettled([
+    fetch('/assets/land.geojson').then(r=>r.json()),
+    fetch('/assets/yakutia-rivers.geojson').then(r=>r.json()),
+    fetch('/assets/yakutia-boundary.geojson').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+   ]);
+   if(land.status==='fulfilled')L.geoJSON(land.value,{pane:'base',interactive:false,style:{fillColor:'#f2f5e9',fillOpacity:1,color:'#b9cbb9',weight:1}}).addTo(map);
+   if(rivers.status==='fulfilled')riversData=rivers.value;
+   if(boundary.status==='fulfilled'){
+    boundaryLayer.addData(boundary.value);
+    $('layer-boundary').disabled=false;
+    if($('layer-boundary').checked)boundaryLayer.addTo(map);
+   }
+   const missing=[rivers.status==='rejected'?'реки':null,boundary.status==='rejected'?'граница Якутии':null].filter(Boolean);
+   if(missing.length)status(`Не загрузились слои: ${missing.join(', ')}. Схемы путей доступны.`);
   renderRiverLayer();
   const r=query.get('route'),g=query.get('gauge'),p=query.get('point'),c=query.get('crossing'),from=query.get('from'),to=query.get('to');
   const via=(query.get('via')||'').split(',').filter(m=>SEARCH_MODES.some(([id])=>id===m));if(via.length)state.searchModes=via;
