@@ -239,7 +239,6 @@ function syncControls(){
  if(state.search){$('path-from').value=state.search.origin;$('path-to').value=state.search.destination;}
 }
 function hint(message,kind='warn'){const h=$('path-hint');h.hidden=!message;h.textContent=message||'';h.className='path-hint'+(kind==='info'?' info':'');}
-const variants=n=>n+' '+(n%10===1&&n%100!==11?'вариант':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'варианта':'вариантов');
 function renderSearchOptions(preferTo){
  const r=state.reach,from=$('path-from'),to=$('path-to');if(!r)return;
  const name=id=>points[id].name,current=from.value,ids=r.points;
@@ -249,7 +248,7 @@ function renderSearchOptions(preferTo){
  from.value=origins.includes(current)?current:(origins[0]||'');
  const o=from.value,row=r.reach[o]||{},targets=ids.filter(id=>row[id]),rest=ids.filter(id=>id!==o&&!row[id]);
  const want=preferTo||to.value;
- to.innerHTML=targets.length?`<optgroup label="Есть путь">${targets.map(id=>opt(id,`${name(id)} · ${variants(row[id])}`)).join('')}</optgroup>`+(rest.length?`<optgroup label="Нет пути в справочнике">${rest.map(id=>opt(id,name(id),true)).join('')}</optgroup>`:''):'<option value="">Нет доступных пунктов</option>';
+ to.innerHTML=targets.length?`<optgroup label="Есть путь">${targets.map(id=>opt(id,`${name(id)} (${row[id]})`)).join('')}</optgroup>`+(rest.length?`<optgroup label="Нет пути в справочнике">${rest.map(id=>opt(id,name(id),true)).join('')}</optgroup>`:''):'<option value="">Нет доступных пунктов</option>';
  to.value=targets.includes(want)?want:(targets[0]||'');
  $('path-find').disabled=!targets.length;
  if(!state.searchModes.length)hint('Выберите хотя бы один вид транспорта.');
