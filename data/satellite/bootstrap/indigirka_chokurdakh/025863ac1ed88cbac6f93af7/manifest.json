@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "point_id": "indigirka_chokurdakh",
+  "point_name": "Индигирка у Чокурдаха",
+  "river": "Индигирка",
+  "lat": 70.62,
+  "lon": 147.88,
+  "source": "optical",
+  "item_id": "S2C_55WEU_20261020_0_L2A",
+  "acquired_at": "2026-10-20T02:07:32.435000Z",
+  "first_seen_at": "2026-12-06T09:33:10.437075+00:00",
+  "processed_at": "2026-12-06T09:33:10.437075+00:00",
+  "platform": "sentinel-2c",
+  "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_55WEU_20261020_0_L2A",
+  "preview_sha256": "bec6db52da1fccb30c95d9110de0234ae29b521dba2fd182c1d8911b8ffa7147",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "local_3km",
+  "grid": {
+    "crs": "EPSG:32655",
+    "transform": [
+      10,
+      0,
+      531090,
+      0,
+      -10,
+      7836750
+    ],
+    "width": 300,
+    "height": 300,
+    "resolution_m": 10
+  },
+  "coverage_fraction": 1.0,
+  "cloud_fraction": 0.9943888888888889,
+  "snow_ice_scl_fraction": 0.0,
+  "cloud_quality": "Sentinel-2 SCL, whole window",
+  "image_kind": "Цветная вырезка 3 × 3 км, 10 м/пиксель",
+  "ml_ready": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "point_id": "indigirka_belaya",
+  "point_name": "Индигирка у Белой Горы",
+  "river": "Индигирка",
+  "lat": 68.54,
+  "lon": 146.16,
+  "source": "optical",
+  "item_id": "S2C_55WDS_20261026_0_L2A",
+  "acquired_at": "2026-10-26T02:28:04.719000Z",
+  "first_seen_at": "2026-12-06T09:33:01.912824+00:00",
+  "processed_at": "2026-12-06T09:33:01.912824+00:00",
+  "platform": "sentinel-2c",
+  "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_55WDS_20261026_0_L2A",
+  "preview_sha256": "40221de840697b8cff44c715652f4c14a23656896210dd29f3f6a7fbdb03cbf6",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "local_3km",
+  "grid": {
+    "crs": "EPSG:32655",
+    "transform": [
+      10,
+      0,
+      464200,
+      0,
+      -10,
+      7604810
+    ],
+    "width": 300,
+    "height": 300,
+    "resolution_m": 10
+  },
+  "coverage_fraction": 1.0,
+  "cloud_fraction": 1.0,
+  "snow_ice_scl_fraction": 0.0,
+  "cloud_quality": "Sentinel-2 SCL, whole window",
+  "image_kind": "Цветная вырезка 3 × 3 км, 10 м/пиксель",
+  "ml_ready": false
+}

@@ -76,6 +76,8 @@ def river_tab(scenario, result, river):
         st.plotly_chart(_river_chart(river, d, scenario), width='stretch', key=f'river_chart_{river}')
         ui.caption(f"Пункт расхода: {d['point']}. {d['basis']}. Прогноз 1–21 сут; далее в условиях задачи — "
                    'сезонный сценарий (10-й процентиль расхода дня за 1997–2025), он подписан в источнике строки.')
+    from app.river_satellite_view import render as satellite_panel
+    satellite_panel(river, as_of)
     st.markdown('**Календарь условий по участкам**')
     if len(cond):
         st.plotly_chart(_calendar_chart(cond), width='stretch', key=f'river_cal_{river}')
@@ -84,8 +86,8 @@ def river_tab(scenario, result, river):
                    '. «Данных недостаточно» — нет подтверждения или глубины на весь путь по плечу, либо прибытие за горизонтом.')
     with st.expander('Гидропосты и точки данных'):
         st.dataframe(RV.gauges(river), hide_index=True, width='stretch')
-        ui.caption('Исторические посты не обозначаются действующими. Спутниковый модуль проекта (М2) обучен на точках Лены; '
-                   'для Яны и Индигирки снимков в проекте нет. Снимок не заменяет глубину и допуск ледовой переправы.')
+        ui.caption('Исторические посты не обозначаются действующими. Спутниковые снимки Яны и Индигирки показаны отдельным блоком выше; '
+                   'их даты и покрытие проверяются отдельно. Снимок не заменяет глубину и допуск ледовой переправы.')
     with st.expander('Качество и свежесть данных'):
         st.dataframe(RV.freshness(river, as_of), hide_index=True, width='stretch')
     st.divider()
@@ -273,19 +275,17 @@ def _maps(s, c, key):
     if not D.routes_changed(c) and not different_loads:
         st.info('**Пути не изменились** — корректировка идёт теми же плечами, что и исходный план '
                 '(меняются только даты или объёмы партий). Поэтому карта одна.')
-        components.html(PM.html(s, c['proposal'], 'baseline'), height=430, scrolling=False)
+        components.html(PM.html(s, c['proposal'], 'baseline'), height=520, scrolling=False)
         return
     if not D.routes_changed(c):
-        ui.caption('Плечи те же; на двух картах можно сравнить изменённую загрузку. Тонны и транспорт — в подсказках.')
+        ui.caption('Плечи те же; на двух картах можно сравнить изменённую загрузку. Транспорт и объёмы подписаны на линиях.')
     left, right = st.columns(2)
     with left:
-        st.markdown('**Исходный план**  \n<span style="color:#c0392b">красный пунктир</span> — путь, по которому груз не прошёл',
-                    unsafe_allow_html=True)
-        components.html(PM.html(s, c['baseline'], 'baseline'), height=430, scrolling=False)
+        st.markdown('**Исходный план**  \nТранспорт и объём по каждому участку; стрелки — направление перевозки.')
+        components.html(PM.html(s, c['baseline'], 'baseline', c['proposal']), height=520, scrolling=False)
     with right:
-        st.markdown('**Корректировка**  \n<span style="color:#d9822b">★ новое</span> — путь, которого не было в плане; '
-                    'серый пунктир — от чего отказались', unsafe_allow_html=True)
-        components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=430, scrolling=False)
+        st.markdown('**Корректировка**  \nЗелёная подпись — добавленная перевозка: где, чем и сколько груза.')
+        components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=520, scrolling=False)
 
 
 

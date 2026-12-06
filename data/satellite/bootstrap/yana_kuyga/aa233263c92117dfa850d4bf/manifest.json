@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "point_id": "yana_kuyga",
+  "point_name": "Яна у Усть-Куйги",
+  "river": "Яна",
+  "lat": 70.01,
+  "lon": 135.54,
+  "source": "radar",
+  "item_id": "S1C_IW_GRDH_1SDV_20261202T214709_20261202T214734_010601_015339_A00E",
+  "acquired_at": "2026-12-02T21:47:09Z",
+  "first_seen_at": "2026-12-06T09:32:51.941840+00:00",
+  "processed_at": "2026-12-06T09:32:51.941840+00:00",
+  "platform": "Sentinel-1C",
+  "source_url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%28135.54+70.01%29&maxResults=12&output=geojson&start=2026-09-07T09%3A32%3A49.174053%2B00%3A00&end=2026-12-06T09%3A32%3A49.174053%2B00%3A00",
+  "preview_sha256": "41af6972ba879a056306a8246cb5186ea1a50a3febab5e014245330c84b7cfa1",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "whole_scene",
+  "geometry": {
+    "coordinates": [
+      [
+        [
+          136.473831,
+          70.016724
+        ],
+        [
+          129.617081,
+          70.561821
+        ],
+        [
+          128.863113,
+          69.080589
+        ],
+        [
+          135.279465,
+          68.559883
+        ],
+        [
+          136.473831,
+          70.016724
+        ]
+      ]
+    ],
+    "type": "Polygon"
+  },
+  "cloud_quality": "radar_not_optical",
+  "image_kind": "Обзор всей радарной сцены, не вырезка русла",
+  "ml_ready": false
+}

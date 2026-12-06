@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "point_id": "indigirka_chokurdakh",
+  "point_name": "Индигирка у Чокурдаха",
+  "river": "Индигирка",
+  "lat": 70.62,
+  "lon": 147.88,
+  "source": "radar",
+  "item_id": "S1C_IW_GRDH_1SDV_20261128T204059_20261128T204124_010542_015140_D703",
+  "acquired_at": "2026-11-28T20:40:59Z",
+  "first_seen_at": "2026-12-06T09:33:13.923505+00:00",
+  "processed_at": "2026-12-06T09:33:13.923505+00:00",
+  "platform": "Sentinel-1C",
+  "source_url": "https://api.daac.asf.alaska.edu/services/search/param?platform=Sentinel-1&processingLevel=GRD_HD&intersectsWith=POINT%28147.88+70.62%29&maxResults=12&output=geojson&start=2026-09-07T09%3A33%3A11.540901%2B00%3A00&end=2026-12-06T09%3A33%3A11.540901%2B00%3A00",
+  "preview_sha256": "a404f41468d76c90bbc137628751649dded997e8aa9f636348213d3cf23b11f3",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "whole_scene",
+  "geometry": {
+    "coordinates": [
+      [
+        [
+          153.791656,
+          71.241714
+        ],
+        [
+          146.836594,
+          71.782272
+        ],
+        [
+          145.999588,
+          70.303368
+        ],
+        [
+          152.481033,
+          69.789948
+        ],
+        [
+          153.791656,
+          71.241714
+        ]
+      ]
+    ],
+    "type": "Polygon"
+  },
+  "cloud_quality": "radar_not_optical",
+  "image_kind": "Обзор всей радарной сцены, не вырезка русла",
+  "ml_ready": false
+}

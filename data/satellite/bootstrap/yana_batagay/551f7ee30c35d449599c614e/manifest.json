@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "point_id": "yana_batagay",
+  "point_name": "Яна у Батагая",
+  "river": "Яна",
+  "lat": 67.65,
+  "lon": 134.61,
+  "source": "optical",
+  "item_id": "S2B_53WMR_20261030_0_L2A",
+  "acquired_at": "2026-10-30T02:58:41.894000Z",
+  "first_seen_at": "2026-12-06T09:32:55.495751+00:00",
+  "processed_at": "2026-12-06T09:32:55.495751+00:00",
+  "platform": "sentinel-2b",
+  "source_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_53WMR_20261030_0_L2A",
+  "preview_sha256": "40221de840697b8cff44c715652f4c14a23656896210dd29f3f6a7fbdb03cbf6",
+  "algorithm": "visual-review-v1",
+  "usage": "visual_review_only",
+  "ice_classification": null,
+  "attribution": "Contains modified Copernicus Sentinel data (2026); ASF DAAC / Element 84 Earth Search",
+  "scope": "local_3km",
+  "grid": {
+    "crs": "EPSG:32653",
+    "transform": [
+      10,
+      0,
+      481950,
+      0,
+      -10,
+      7505400
+    ],
+    "width": 300,
+    "height": 300,
+    "resolution_m": 10
+  },
+  "coverage_fraction": 1.0,
+  "cloud_fraction": 1.0,
+  "snow_ice_scl_fraction": 0.0,
+  "cloud_quality": "Sentinel-2 SCL, whole window",
+  "image_kind": "Цветная вырезка 3 × 3 км, 10 м/пиксель",
+  "ml_ready": false
+}
