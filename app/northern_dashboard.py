@@ -20,6 +20,7 @@ from app import ui  # noqa: E402
 from app.northern_supply_view import render  # noqa: E402
 
 MAP_PORT = int(os.environ.get('MAP_PORT', '3017'))
+MOBILE_MAX = 767  # ширина экрана, ниже которой Streamlit сворачивает верхнее меню разделов в боковую панель
 
 
 def _listening(port):
@@ -54,10 +55,19 @@ def organization_page():
 def map_page():
     st.set_page_config(page_title='Северный завоз · карта путей доставки', page_icon='🗺️', layout='wide')
     ui.inject()
-    # На карте боковая панель не нужна: прячем и её, и стрелку «»» слева сверху (только на этой странице).
-    st.markdown('<style>.block-container{padding-bottom:0;max-width:100%}'
-                '[data-testid="stExpandSidebarButton"],[data-testid="stSidebarCollapsedControl"],'
-                'section[data-testid="stSidebar"]{display:none !important}</style>', unsafe_allow_html=True)
+    # На широком экране боковая панель карте не нужна: прячем её и стрелку «»» (только на этой странице).
+    # На телефоне Streamlit убирает верхнее меню разделов в боковую панель, поэтому там её не трогаем,
+    # даём свои ссылки на разделы над картой и уменьшаем карту, чтобы страницу можно было пролистать.
+    st.markdown(f'<style>.block-container{{padding-bottom:0;max-width:100%}}'
+                f'.st-key-zv_map_nav{{display:none}}'
+                f'@media (min-width:{MOBILE_MAX + 1}px){{[data-testid="stExpandSidebarButton"],'
+                f'[data-testid="stSidebarCollapsedControl"],section[data-testid="stSidebar"]{{display:none !important}}}}'
+                f'@media (max-width:{MOBILE_MAX}px){{.st-key-zv_map_nav{{display:flex}}'
+                f'.stIFrame iframe,iframe[title="st.iframe"]{{height:70vh !important}}}}</style>',
+                unsafe_allow_html=True)
+    with st.container(key='zv_map_nav', horizontal=True):
+        st.page_link(planner_entry, label='Планирование', icon=':material/local_shipping:')
+        st.page_link(organization_entry, label='Организация', icon=':material/apartment:')
     try:
         with st.spinner('Запускаем карту…'):
             map_server()
@@ -78,8 +88,10 @@ def map_page():
 
 planner_entry = st.Page(planner_page, title='Планирование и корректировка', icon=':material/local_shipping:',
                         url_path='plan', default=True)
+organization_entry = st.Page(organization_page, title='Организация', icon=':material/apartment:',
+                             url_path='organization')
 page = st.navigation([planner_entry,
                       st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map'),
-                      st.Page(organization_page, title='Организация', icon=':material/apartment:', url_path='organization')],
+                      organization_entry],
                      position='top')
 page.run()
