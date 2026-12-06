@@ -2,11 +2,15 @@
 # Установка и запуск «Северного завоза» на чистом Ubuntu 22.04/24.04 (от root).
 # Повторный запуск обновляет код до последней версии ветки и перезапускает службы.
 #   curl -fsSL https://raw.githubusercontent.com/Kishe555/severny-zavoz/kir-merge/deploy/setup.sh | bash
+# С доменом (HTTPS через Caddy; A-записи домена, www и map должны указывать на сервер):
+#   curl -fsSL .../deploy/setup.sh | DOMAIN=example.ru bash
 set -euo pipefail
 BRANCH=${BRANCH:-kir-merge}
 DIR=/opt/severny-zavoz
-APP_PORT=${APP_PORT:-80}
+DOMAIN=${DOMAIN:-}
 MAP_PORT=${MAP_PORT:-3017}
+if [ -n "$DOMAIN" ]; then APP_PORT=${APP_PORT:-8501}; BIND=127.0.0.1; MAP_URL=https://map.$DOMAIN
+else APP_PORT=${APP_PORT:-80}; BIND=0.0.0.0; MAP_URL=; fi
 export DEBIAN_FRONTEND=noninteractive
 
 echo "== 1/5 Пакеты системы"
@@ -34,7 +38,7 @@ Description=Severny zavoz: map server
 After=network-online.target
 [Service]
 WorkingDirectory=$DIR
-ExecStart=$DIR/.venv/bin/python map_server.py --host 0.0.0.0 --port $MAP_PORT
+ExecStart=$DIR/.venv/bin/python map_server.py --host $BIND --port $MAP_PORT
 Restart=always
 [Install]
 WantedBy=multi-user.target
@@ -46,7 +50,8 @@ After=network-online.target severny-map.service
 [Service]
 WorkingDirectory=$DIR
 Environment=MAP_PORT=$MAP_PORT
-ExecStart=$DIR/.venv/bin/streamlit run app/northern_dashboard.py --server.address 0.0.0.0 --server.port $APP_PORT --server.headless true --browser.gatherUsageStats false
+Environment=MAP_URL=$MAP_URL
+ExecStart=$DIR/.venv/bin/streamlit run app/northern_dashboard.py --server.address $BIND --server.port $APP_PORT --server.headless true --browser.gatherUsageStats false
 Restart=always
 [Install]
 WantedBy=multi-user.target
@@ -54,7 +59,23 @@ UNIT
 systemctl daemon-reload
 systemctl enable -q severny-map severny-app
 systemctl restart severny-map severny-app
-if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow "$APP_PORT"/tcp; ufw allow "$MAP_PORT"/tcp; fi
+if [ -n "$DOMAIN" ]; then
+  apt-get install -y -q caddy >/dev/null
+  cat >/etc/caddy/Caddyfile <<CADDY
+$DOMAIN, www.$DOMAIN {
+	reverse_proxy 127.0.0.1:$APP_PORT
+}
+map.$DOMAIN {
+	reverse_proxy 127.0.0.1:$MAP_PORT
+}
+http://$(curl -s -4 --max-time 5 ifconfig.me || echo 127.0.0.1) {
+	redir https://$DOMAIN{uri}
+}
+CADDY
+  systemctl enable -q caddy; systemctl restart caddy
+  OPEN="80 443"
+else OPEN="$APP_PORT $MAP_PORT"; fi
+if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then for p in $OPEN; do ufw allow "$p"/tcp; done; fi
 
 echo "== 5/5 Проверка"
 ok=1
@@ -65,8 +86,17 @@ for i in $(seq 60); do
   sleep 2
 done
 if [ $ok = 0 ]; then
-  IP=$(curl -s -4 --max-time 5 ifconfig.me || hostname -I | awk '{print $1}')
-  echo "ГОТОВО: приложение http://$IP$( [ "$APP_PORT" = 80 ] || echo ":$APP_PORT" )  · карта http://$IP:$MAP_PORT"
+  if [ -n "$DOMAIN" ]; then
+    sleep 5
+    for u in "https://$DOMAIN/" "https://map.$DOMAIN/api/atlas/reach"; do
+      echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$u" || echo нет)"
+    done
+    echo "ГОТОВО: приложение https://$DOMAIN · карта https://map.$DOMAIN"
+    echo "(если выше не 200 — сертификат ещё выпускается или DNS не обновился; повторите через пару минут)"
+  else
+    IP=$(curl -s -4 --max-time 5 ifconfig.me || hostname -I | awk '{print $1}')
+    echo "ГОТОВО: приложение http://$IP$( [ "$APP_PORT" = 80 ] || echo ":$APP_PORT" )  · карта http://$IP:$MAP_PORT"
+  fi
 else
   echo "ОШИБКА: приложение=$a карта=$m"
   journalctl -u severny-map -u severny-app -n 40 --no-pager

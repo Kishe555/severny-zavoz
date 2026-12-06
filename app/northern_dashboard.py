@@ -66,8 +66,11 @@ def map_page():
                  f'`.venv/bin/python map_server.py --port {MAP_PORT}` и обновите страницу.')
         return
     # Карта открывается с того же адреса, что и приложение: с телефона в той же сети это IP ноутбука, а не localhost.
-    host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
-    base = f'http://{host}:{MAP_PORT}'
+    # На сервере с доменом карта живёт по своему адресу (MAP_URL, например https://map.example.ru).
+    base = os.environ.get('MAP_URL', '').rstrip('/')
+    if not base:
+        host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
+        base = f'http://{host}:{MAP_PORT}'
     st.iframe(f'{base}/', height=880)
     st.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
                f'прежняя карта погоды и навигации: {base}/conditions.html')
