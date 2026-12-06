@@ -1478,3 +1478,10 @@ dialog {
 .path-search-actions .primary-button:disabled{cursor:not-allowed}
 /* Список путей: прокручивается вся левая колонка, а не узкая полоска под формой поиска. */
 @media(min-width:661px){.atlas-sidebar{overflow-y:auto;scrollbar-width:thin}.atlas-list{flex:none;overflow:visible;min-height:auto}}
+/* Поиск А→Б свёрнут в одну строку, чтобы список путей был сразу виден; раскрывается по нажатию. */
+.path-search-box>summary{list-style:none;cursor:pointer;position:relative;padding-right:22px;margin-bottom:0}
+.path-search-box>summary::-webkit-details-marker{display:none}
+.path-search-box>summary::after{content:'';position:absolute;right:4px;top:6px;width:7px;height:7px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg);transition:transform .15s}
+.path-search-box[open]>summary{margin-bottom:9px}
+.path-search-box[open]>summary::after{transform:rotate(-135deg);top:9px}
+.path-search-box>summary:hover strong{color:var(--teal)}

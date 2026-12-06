@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#183c49"><title>Пути доставки — Северный завоз</title>
   <meta name="description" content="Пути доставки в Якутии: автомобиль и зимники, железная дорога, река и авиация. Участки, перегрузки, гидропосты и источники.">
   <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/route-map.css?v=2">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/route-map.css?v=3">
   <script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/winter.js"></script><script defer src="/gauge-forecast.js"></script><script defer src="/route-map.js"></script>
 </head>
 <body>
@@ -39,11 +39,13 @@
     <aside class="atlas-sidebar" aria-label="Выбор пути или точки">
       <div class="sidebar-heading"><div class="eyebrow" id="list-eyebrow">ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ</div><div class="sidebar-title"><h1 id="list-title">Пути доставки</h1><span id="atlas-visible" class="count">—</span></div><p id="list-description">Нажмите на путь: увидите начало, конец, участки и смену транспорта.</p></div>
       <form id="path-search" class="path-search" aria-label="Поиск пути из пункта А в пункт Б">
-        <div class="path-search-title"><strong>Из пункта А в пункт Б</strong><small>Соберём цепочку из участков справочника</small></div>
+        <details id="path-search-box" class="path-search-box">
+        <summary class="path-search-title"><strong>Из пункта А в пункт Б</strong><small>Соберём цепочку из участков справочника</small></summary>
         <div class="path-search-points"><label><span>Откуда</span><select id="path-from" required></select></label><button type="button" id="path-swap" class="path-swap" aria-label="Поменять пункты местами" title="Поменять местами">⇅</button><label><span>Куда</span><select id="path-to" required></select></label></div>
         <div id="path-modes" class="transport-filters path-modes" role="group" aria-label="Какой транспорт можно использовать"></div>
         <p id="path-hint" class="path-hint" role="alert" hidden></p>
         <div class="path-search-actions"><button type="submit" id="path-find" class="primary-button"><span data-icon="search"></span>Найти пути</button><button type="button" id="path-reset" class="quiet-button" hidden>К списку путей</button></div>
+        </details>
       </form>
       <div class="sidebar-controls" id="catalogue-controls"><label class="atlas-search"><span data-icon="search"></span><input id="atlas-search" type="search" placeholder="Откуда, куда или через какой пункт" aria-label="Поиск по путям и точкам"></label>
       <div id="transport-filters" class="transport-filters" role="group" aria-label="Вид доставки"></div>
