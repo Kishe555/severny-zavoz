@@ -2,14 +2,14 @@
 # Установка и запуск «Северного завоза» на чистом Ubuntu 22.04/24.04 (от root).
 # Повторный запуск обновляет код до последней версии ветки и перезапускает службы.
 #   curl -fsSL https://raw.githubusercontent.com/Kishe555/severny-zavoz/main/deploy/setup.sh | bash
-# С доменом (HTTPS через Caddy; A-записи домена, www и map должны указывать на сервер):
+# С доменом (HTTPS через Caddy; A-записи домена и www должны указывать на сервер, карта — на /atlas/):
 #   curl -fsSL .../deploy/setup.sh | DOMAIN=example.ru bash
 set -euo pipefail
 BRANCH=${BRANCH:-main}
 DIR=/opt/severny-zavoz
 DOMAIN=${DOMAIN:-}
 MAP_PORT=${MAP_PORT:-3017}
-if [ -n "$DOMAIN" ]; then APP_PORT=${APP_PORT:-8501}; BIND=127.0.0.1; MAP_URL=https://map.$DOMAIN
+if [ -n "$DOMAIN" ]; then APP_PORT=${APP_PORT:-8501}; BIND=127.0.0.1; MAP_URL=https://$DOMAIN/atlas
 else APP_PORT=${APP_PORT:-80}; BIND=0.0.0.0; MAP_URL=; fi
 export DEBIAN_FRONTEND=noninteractive
 
@@ -63,10 +63,18 @@ if [ -n "$DOMAIN" ]; then
   apt-get install -y -q caddy >/dev/null
   cat >/etc/caddy/Caddyfile <<CADDY
 $DOMAIN, www.$DOMAIN {
-	reverse_proxy 127.0.0.1:$APP_PORT
-}
-map.$DOMAIN {
-	reverse_proxy 127.0.0.1:$MAP_PORT
+	# Карта на том же домене и сертификате: /atlas/ — её страница, остальные пути — её файлы и API.
+	redir /atlas /atlas/
+	handle_path /atlas/* {
+		reverse_proxy 127.0.0.1:$MAP_PORT
+	}
+	@mapfiles path /api/* /assets/* /vendor/* /app.js /styles.css /route-map.js /route-map.css /winter.js /gauge-forecast.js /navigation.js /navigation.css /weather.js /weather.css /conditions.html
+	handle @mapfiles {
+		reverse_proxy 127.0.0.1:$MAP_PORT
+	}
+	handle {
+		reverse_proxy 127.0.0.1:$APP_PORT
+	}
 }
 http://$(curl -s -4 --max-time 5 ifconfig.me || echo 127.0.0.1) {
 	redir https://$DOMAIN{uri}
@@ -88,10 +96,10 @@ done
 if [ $ok = 0 ]; then
   if [ -n "$DOMAIN" ]; then
     sleep 5
-    for u in "https://$DOMAIN/" "https://map.$DOMAIN/api/atlas/reach"; do
+    for u in "https://$DOMAIN/" "https://$DOMAIN/atlas/" "https://$DOMAIN/api/atlas/reach"; do
       echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$u" || echo нет)"
     done
-    echo "ГОТОВО: приложение https://$DOMAIN · карта https://map.$DOMAIN"
+    echo "ГОТОВО: приложение https://$DOMAIN · карта https://$DOMAIN/atlas/"
     echo "(если выше не 200 — сертификат ещё выпускается или DNS не обновился; повторите через пару минут)"
   else
     IP=$(curl -s -4 --max-time 5 ifconfig.me || hostname -I | awk '{print $1}')
