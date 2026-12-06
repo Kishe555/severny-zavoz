@@ -65,7 +65,8 @@ def render(river,plan_date=None):
             st.warning('Облака и тени закрывают большую часть окна; состояние русла может быть неразличимо.')
         if source=='optical' and obs['item_id']!=records[0]['item_id']:
             st.caption('Показан более ранний кадр. Более новые съёмки, в том числе облачные, доступны в списке выше.')
-        st.image(obs['preview_path'],caption=obs['image_kind']+' · '+obs['platform']+' · '+when(obs['acquired_at']),width='stretch')
+        st.image(obs['preview_path'],caption=obs['image_kind']+' · '+obs['platform']+' · '+when(obs['acquired_at']),
+                 width=600 if source=='optical' else 'stretch')
         if source=='optical':
             st.caption(f"Облака и тени по SCL в окне: {obs.get('cloud_fraction',0):.0%}; "
                        f"покрытие: {obs.get('coverage_fraction',0):.0%}. "
