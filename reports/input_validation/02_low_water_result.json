@@ -1,0 +1,1651 @@
+{
+  "baseline": {
+    "policy": "baseline_reactive",
+    "synthetic": true,
+    "as_of": "2026-08-01",
+    "horizon_days": 21,
+    "costs": {
+      "transport": 1199999.9980000001,
+      "transfer": 149999.99975000002,
+      "storage": 10700.000002,
+      "idle": 5350.000001,
+      "revision": 29999.999949999998,
+      "trip_fixed": 0.0
+    },
+    "remaining_cost_rub": 1396049.9977030002,
+    "sunk_cost_rub": 0.0,
+    "total_cost_rub": 1396049.9977030002,
+    "service": {
+      "critical_due_gap_t": 300.0,
+      "critical_shortage_ton_days": 280.0,
+      "remaining_due_priority_1_t": 0.0,
+      "other_due_gap_t": 0.0,
+      "other_shortage_ton_days": 0.0
+    },
+    "status": "optimal_with_unavoidable_shortfall",
+    "horizon_end": "2026-08-22",
+    "orders_outside_horizon": [],
+    "movements": [
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_main",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-15",
+        "arrival": "2026-08-17",
+        "quantity_t": 150.0,
+        "cost_rub": 690000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_main",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-16",
+        "arrival": "2026-08-18",
+        "quantity_t": 149.9999995,
+        "cost_rub": 689999.9977,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [],
+    "orders": [
+      {
+        "order_id": "FUEL-INPUT",
+        "cargo": "diesel",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 300.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 299.9999995,
+        "on_time_t": 0.0,
+        "due_gap_t": 300.0,
+        "deadline_assessed": true,
+        "remaining_t": 4.999999987376214e-07,
+        "first_arrival": "2026-08-17",
+        "complete_on": "2026-08-18",
+        "due_on": "2026-08-12",
+        "priority": 1
+      }
+    ],
+    "trips": [],
+    "formulation": "LP: делимые тонны, без фиксированной стоимости рейса",
+    "inventory": [
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-02",
+        "stock_t": 70.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-03",
+        "stock_t": 60.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-04",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-05",
+        "stock_t": 40.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-06",
+        "stock_t": 30.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-07",
+        "stock_t": 20.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-08",
+        "stock_t": 10.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-09",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-10",
+        "stock_t": 0.0,
+        "backlog_t": 10.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-11",
+        "stock_t": 0.0,
+        "backlog_t": 20.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-12",
+        "stock_t": 0.0,
+        "backlog_t": 30.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-13",
+        "stock_t": 0.0,
+        "backlog_t": 40.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-14",
+        "stock_t": 0.0,
+        "backlog_t": 50.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-15",
+        "stock_t": 0.0,
+        "backlog_t": 60.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-16",
+        "stock_t": 0.0,
+        "backlog_t": 70.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": true
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-17",
+        "stock_t": 70.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-18",
+        "stock_t": 209.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-19",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-20",
+        "stock_t": 189.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-21",
+        "stock_t": 179.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-22",
+        "stock_t": 169.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-02",
+        "arrival": "2026-08-04",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-03",
+        "arrival": "2026-08-05",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-04",
+        "arrival": "2026-08-06",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-05",
+        "arrival": "2026-08-07",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-06",
+        "arrival": "2026-08-08",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-07",
+        "arrival": "2026-08-09",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-08",
+        "arrival": "2026-08-10",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-09",
+        "arrival": "2026-08-11",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-10",
+        "arrival": "2026-08-12",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-11",
+        "arrival": "2026-08-13",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-12",
+        "arrival": "2026-08-14",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-13",
+        "arrival": "2026-08-15",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-14",
+        "arrival": "2026-08-16",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-15",
+        "arrival": "2026-08-17",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-16",
+        "arrival": "2026-08-18",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-17",
+        "arrival": "2026-08-19",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-18",
+        "arrival": "2026-08-20",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-19",
+        "arrival": "2026-08-21",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-20",
+        "arrival": "2026-08-22",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-21",
+        "arrival": "2026-08-23",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-22",
+        "arrival": "2026-08-24",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-02",
+        "arrival": "2026-08-05",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-03",
+        "arrival": "2026-08-06",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-04",
+        "arrival": "2026-08-07",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-05",
+        "arrival": "2026-08-08",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-06",
+        "arrival": "2026-08-09",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-07",
+        "arrival": "2026-08-10",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-08",
+        "arrival": "2026-08-11",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-09",
+        "arrival": "2026-08-12",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-10",
+        "arrival": "2026-08-13",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-11",
+        "arrival": "2026-08-14",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-12",
+        "arrival": "2026-08-15",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-13",
+        "arrival": "2026-08-16",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-14",
+        "arrival": "2026-08-17",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-15",
+        "arrival": "2026-08-18",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-16",
+        "arrival": "2026-08-19",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-17",
+        "arrival": "2026-08-20",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-18",
+        "arrival": "2026-08-21",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-19",
+        "arrival": "2026-08-22",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-20",
+        "arrival": "2026-08-23",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-21",
+        "arrival": "2026-08-24",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-22",
+        "arrival": "2026-08-25",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      }
+    ],
+    "delivered_t": 299.9999995,
+    "due_gap_t": 300.0,
+    "shortage_ton_days": 280.0,
+    "air_t": 0,
+    "remaining_t": 4.999999987376214e-07,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "d51a6538383d1f3daef2c9d0146b7453b4573cace6779aae303cccf8d880663d"
+  },
+  "proposal": {
+    "policy": "optimized",
+    "synthetic": true,
+    "as_of": "2026-08-01",
+    "horizon_days": 21,
+    "costs": {
+      "transport": 2699999.9955,
+      "transfer": 149999.99975000002,
+      "storage": 9540.000002999996,
+      "idle": 4770.000001499998,
+      "revision": 29999.99995,
+      "trip_fixed": 0.0
+    },
+    "remaining_cost_rub": 2894309.9952045,
+    "sunk_cost_rub": 0.0,
+    "total_cost_rub": 2894309.9952045,
+    "service": {
+      "critical_due_gap_t": 0.0,
+      "critical_shortage_ton_days": 0.0,
+      "remaining_due_priority_1_t": 0.0,
+      "other_due_gap_t": 0.0,
+      "other_shortage_ton_days": 0.0
+    },
+    "status": "optimal",
+    "horizon_end": "2026-08-22",
+    "orders_outside_horizon": [],
+    "movements": [
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-02",
+        "arrival": "2026-08-05",
+        "quantity_t": 49.9999995,
+        "cost_rub": 479999.9952,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-03",
+        "arrival": "2026-08-06",
+        "quantity_t": 50.0,
+        "cost_rub": 480000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-04",
+        "arrival": "2026-08-07",
+        "quantity_t": 50.0,
+        "cost_rub": 480000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-05",
+        "arrival": "2026-08-08",
+        "quantity_t": 50.0,
+        "cost_rub": 480000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-06",
+        "arrival": "2026-08-09",
+        "quantity_t": 50.0,
+        "cost_rub": 480000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "FUEL-INPUT",
+        "route_id": "yana_lighter",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-07",
+        "arrival": "2026-08-10",
+        "quantity_t": 50.0,
+        "cost_rub": 480000.0,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [],
+    "orders": [
+      {
+        "order_id": "FUEL-INPUT",
+        "cargo": "diesel",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 300.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 299.9999995,
+        "on_time_t": 299.9999995,
+        "due_gap_t": 4.999999987376214e-07,
+        "deadline_assessed": true,
+        "remaining_t": 4.999999987376214e-07,
+        "first_arrival": "2026-08-05",
+        "complete_on": "2026-08-10",
+        "due_on": "2026-08-12",
+        "priority": 1
+      }
+    ],
+    "trips": [],
+    "formulation": "LP: делимые тонны, без фиксированной стоимости рейса",
+    "inventory": [
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-02",
+        "stock_t": 70.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-03",
+        "stock_t": 60.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-04",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-05",
+        "stock_t": 89.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-06",
+        "stock_t": 129.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-07",
+        "stock_t": 169.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-08",
+        "stock_t": 209.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-09",
+        "stock_t": 249.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-10",
+        "stock_t": 289.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-11",
+        "stock_t": 279.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-12",
+        "stock_t": 269.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-13",
+        "stock_t": 259.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-14",
+        "stock_t": 249.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-15",
+        "stock_t": 239.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-16",
+        "stock_t": 229.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-17",
+        "stock_t": 219.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-18",
+        "stock_t": 209.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-19",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-20",
+        "stock_t": 189.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-21",
+        "stock_t": 179.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-22",
+        "stock_t": 169.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 20.0,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-02",
+        "arrival": "2026-08-04",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-03",
+        "arrival": "2026-08-05",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-04",
+        "arrival": "2026-08-06",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-05",
+        "arrival": "2026-08-07",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-06",
+        "arrival": "2026-08-08",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-07",
+        "arrival": "2026-08-09",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-08",
+        "arrival": "2026-08-10",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-09",
+        "arrival": "2026-08-11",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-10",
+        "arrival": "2026-08-12",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-11",
+        "arrival": "2026-08-13",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-12",
+        "arrival": "2026-08-14",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-13",
+        "arrival": "2026-08-15",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-14",
+        "arrival": "2026-08-16",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Уменьшение загрузки по глубине и осадке",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-15",
+        "arrival": "2026-08-17",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-16",
+        "arrival": "2026-08-18",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-17",
+        "arrival": "2026-08-19",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-18",
+        "arrival": "2026-08-20",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-19",
+        "arrival": "2026-08-21",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-20",
+        "arrival": "2026-08-22",
+        "duration_days": 2,
+        "capacity_t": 150.0,
+        "full_capacity_t": 150.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-21",
+        "arrival": "2026-08-23",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_main",
+        "date": "2026-08-22",
+        "arrival": "2026-08-24",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 150.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-02",
+        "arrival": "2026-08-05",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-03",
+        "arrival": "2026-08-06",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-04",
+        "arrival": "2026-08-07",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-05",
+        "arrival": "2026-08-08",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-06",
+        "arrival": "2026-08-09",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-07",
+        "arrival": "2026-08-10",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-08",
+        "arrival": "2026-08-11",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-09",
+        "arrival": "2026-08-12",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-10",
+        "arrival": "2026-08-13",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-11",
+        "arrival": "2026-08-14",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-12",
+        "arrival": "2026-08-15",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-13",
+        "arrival": "2026-08-16",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-14",
+        "arrival": "2026-08-17",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-15",
+        "arrival": "2026-08-18",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-16",
+        "arrival": "2026-08-19",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-17",
+        "arrival": "2026-08-20",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-18",
+        "arrival": "2026-08-21",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-19",
+        "arrival": "2026-08-22",
+        "duration_days": 3,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-20",
+        "arrival": "2026-08-23",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-21",
+        "arrival": "2026-08-24",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "yana_lighter",
+        "date": "2026-08-22",
+        "arrival": "2026-08-25",
+        "duration_days": 3,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      }
+    ],
+    "delivered_t": 299.9999995,
+    "due_gap_t": 4.999999987376214e-07,
+    "shortage_ton_days": 0.0,
+    "air_t": 0,
+    "remaining_t": 4.999999987376214e-07,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "d51a6538383d1f3daef2c9d0146b7453b4573cace6779aae303cccf8d880663d"
+  },
+  "same_service": false,
+  "kept_original_plan": false,
+  "cost_tolerance_rub": 2.8943099952045,
+  "evaluation": {
+    "baseline": {
+      "name": "Исходный план",
+      "orders": [
+        {
+          "order_id": "FUEL-INPUT",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Дизельное топливо",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-12",
+          "due_in_horizon": true,
+          "required_t": 300.0,
+          "delivered_t": 299.9999995,
+          "counted_t": 0.0,
+          "missing_t": 300.0
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 300.0,
+          "covered_t": 0.0,
+          "missing_t": 300.0,
+          "share": 0.0,
+          "closed": false,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 0,
+          "covered_t": 0,
+          "missing_t": 0.0,
+          "share": null,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 1396049.9977030002,
+        "movement_rub": 1349999.99775,
+        "other_rub": 46049.999953,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "proposal": {
+      "name": "Корректировка",
+      "orders": [
+        {
+          "order_id": "FUEL-INPUT",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Дизельное топливо",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-12",
+          "due_in_horizon": true,
+          "required_t": 300.0,
+          "delivered_t": 299.9999995,
+          "counted_t": 299.9999995,
+          "missing_t": 4.999999987376214e-07
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 300.0,
+          "covered_t": 299.9999995,
+          "missing_t": 4.999999987376214e-07,
+          "share": 0.9999999983333333,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 0,
+          "covered_t": 0,
+          "missing_t": 0.0,
+          "share": null,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 2894309.9952045,
+        "movement_rub": 2849999.99525,
+        "other_rub": 44309.999954499996,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "chosen": "Корректировка",
+    "reason": "больше покрытие 1-й категории: 300 т против 0 т из 300 т",
+    "saving_note": "объём или состав поставки различается — разница расходов не экономия",
+    "service_complete": false,
+    "shortfalls": []
+  },
+  "savings_eligible": false,
+  "conditions": {
+    "engine_sha256": "75e01816e07bd887b692314749f0fb3b72eca4aa6c44e74717fd8e1d4c9b81e5",
+    "level_policy": null,
+    "weather_enabled": false,
+    "weather_capacity": [],
+    "provenance": {}
+  },
+  "calculation_hash": "6c74e282bca72db7ce503cff423ba5d8f6bf0a601cc31a413aec802122693e09",
+  "cost_difference_rub": -1498259.9975014997,
+  "savings_rub": null,
+  "savings_percent": null,
+  "changes": [
+    {
+      "order_id": "FUEL-INPUT",
+      "changed": true,
+      "reason": "Нижнеянск → Усть-Куйга: Уменьшение загрузки по глубине и осадке; мощность 0 т",
+      "requires_approval": true
+    }
+  ],
+  "notice": "Синтетический сценарий, не фактическая экономия"
+}

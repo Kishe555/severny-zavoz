@@ -299,6 +299,13 @@ def render():
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
             else:scenario=load_scenario(BUNDLED[bundled])
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Сценарий: {exc}');st.stop()
+        base_scenario=deepcopy(scenario)
+        from app.planner_input_state import consume_settings
+        consume_settings(st.session_state,base_scenario.get('id'))
+        override=st.session_state.get('planner_override')
+        if override and override['base']==base_scenario.get('id'):
+            scenario=deepcopy(override['scenario'])
+            st.info('Используются данные со вкладки «Ввод данных».')
         st.caption(' · '.join(n['name'] for n in scenario['nodes']))
         st.session_state.setdefault('case_as_of',pd.Timestamp(scenario['as_of']).date())
         st.session_state.setdefault('case_horizon',int(scenario['horizon_days']))
@@ -309,14 +316,10 @@ def render():
         with st.expander('План и факт: импорт CSV'):
             st.caption('Заменяет выбранную таблицу сценария. Кодировка UTF-8; порядок столбцов — по шаблону.')
             for kind,label in [('orders','План поставок'),('inventory','Запасы и потребление'),('execution','Исполнение'),('calendar','Допуски, глубины и мощности')]:
-                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}')
+                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}_{st.session_state.get("case_csv_epoch",0)}')
                 if obj:uploads[kind]=obj.getvalue()
         try:scenario=merge_tables(scenario,uploads)
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Импорт: {exc}');st.stop()
-        override=st.session_state.get('planner_override')
-        if override and override['base']==scenario.get('id'):
-            keep=scenario['as_of'],scenario['horizon_days'];scenario=dict(override['scenario']);scenario['as_of'],scenario['horizon_days']=keep
-            st.info('Используются данные со вкладки «Ввод данных».')
         has_rifts=any(r['id'] in sum(RV.RIFTS.values(),()) for r in scenario['routes'])
         use_model=st.checkbox('Подставить прогноз модели в условия перекатов',False,key='case_model_forecast',disabled=not has_rifts,
                               help='Глубина перекатов Яны и Индигирки на дату решения: 1–21 сут — нижняя граница прогноза, '
@@ -457,6 +460,16 @@ def render():
                 action.error(str(exc));result=None
         current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
         if result and not current:action.info('Входные данные изменились. Пересчитайте корректировку; прежний результат скрыт.')
+        if main[4].open:
+            # Keep the actual calculation, but do not render every hidden scenario/chart while editing.
+            with main[4]:
+                PV.data_tab(scenario,base_scenario=base_scenario)
+            return
+        if main[2].open:
+            with main[2]:
+                PV.weekly_tab(scenario,result if current else None)
+                PV.versions_section()
+            return
         if current:
             a,b=result['baseline'],result['proposal']
             columns=st.columns(4)
@@ -597,7 +610,7 @@ def render():
     with tabs[4]:
         PV.experiments_tab()
     with tabs[5]:
-        PV.data_tab(scenario)
+        PV.data_tab(scenario,base_scenario=base_scenario)
     if main[6].open:
         with main[6]:
             from app.retrospective_view import render as show_retrospective

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    "01_save_money.xlsx",
+    "02_low_water.xlsx",
+    "03_closed.xlsx",
+    "04_priority.xlsx"
+  ],
+  "partial_csv": true,
+  "repeat_apply": true,
+  "corrupt_file_blocked": true,
+  "page_errors": []
+}

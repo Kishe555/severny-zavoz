@@ -1,0 +1,94 @@
+{
+  "engine_sha256": "75e01816e07bd887b692314749f0fb3b72eca4aa6c44e74717fd8e1d4c9b81e5",
+  "examples": [
+    {
+      "example": "01_save_money",
+      "xlsx_sha256": "a6c3e41076edf69c228b99a6a2d58575fa61d3f575217a5d2647507093c704f3",
+      "title": "Продовольствие: река вместо избыточно дорогой авиации",
+      "required_t": 60.0,
+      "baseline_on_time_t": 59.9999995,
+      "proposal_on_time_t": 59.9999995,
+      "delivered_t": 59.9999995,
+      "remaining_t": 4.999999987376214e-07,
+      "baseline_cost_rub": 3633599.9697515,
+      "proposal_cost_rub": 829979.993115,
+      "savings_rub": 2803619.9766365,
+      "savings_eligible": true,
+      "mass_balance_error_t": 0.0,
+      "input_hash": "c9ef99d6e75f5c8130571964e895ac4e2ac726bd47daeb9aeedce1d6b1b3cfa8",
+      "calculation_hash": "f8bcb31335693bcb0191bc443504a4f6db339fa5b39e9d7591a6729503e5129d"
+    },
+    {
+      "example": "02_low_water",
+      "xlsx_sha256": "13c6d4397f5ef90b1ef9a5d0de3e8ea92a630a868e033f9783e9a56e7f7bd7dc",
+      "title": "Топливо: лихтеровка вместо опоздания при маловодье",
+      "required_t": 300.0,
+      "baseline_on_time_t": 0.0,
+      "proposal_on_time_t": 299.9999995,
+      "delivered_t": 299.9999995,
+      "remaining_t": 4.999999987376214e-07,
+      "baseline_cost_rub": 1396049.9977030002,
+      "proposal_cost_rub": 2894309.9952045,
+      "savings_rub": null,
+      "savings_eligible": false,
+      "mass_balance_error_t": 0.0,
+      "input_hash": "d51a6538383d1f3daef2c9d0146b7453b4573cace6779aae303cccf8d880663d",
+      "calculation_hash": "6c74e282bca72db7ce503cff423ba5d8f6bf0a601cc31a413aec802122693e09"
+    },
+    {
+      "example": "03_closed",
+      "xlsx_sha256": "dd1ad684e978a021c09bb08e57a59e1a97ba03e4b0eb5b45b7e86ba7fba80a40",
+      "title": "Топливо: проход закрыт, выполнимого обхода нет",
+      "required_t": 300.0,
+      "baseline_on_time_t": 0.0,
+      "proposal_on_time_t": 0.0,
+      "delivered_t": 0.0,
+      "remaining_t": 300.0,
+      "baseline_cost_rub": 19740.0,
+      "proposal_cost_rub": 19740.0,
+      "savings_rub": null,
+      "savings_eligible": false,
+      "mass_balance_error_t": 0.0,
+      "input_hash": "e87bd183ac16a3cc7fd98f38bd86175ce14b2d1e132e41ba8b8e6b47b68a8377",
+      "calculation_hash": "5f24ef7caa5398173031e1f8eed5f272699d720ac51fb6250a672f13361aaae8"
+    },
+    {
+      "example": "04_priority",
+      "xlsx_sha256": "8d8796f66685ce1cc7dbf923365291056dda87e3f86176c53f862bb2affa859e",
+      "title": "Общая мощность: сначала груз первой необходимости",
+      "required_t": 500.0,
+      "baseline_on_time_t": 250.0,
+      "proposal_on_time_t": 250.0,
+      "delivered_t": 299.9999995,
+      "remaining_t": 200.0000005,
+      "baseline_cost_rub": 1404699.995403,
+      "proposal_cost_rub": 1404699.995403,
+      "savings_rub": null,
+      "savings_eligible": false,
+      "mass_balance_error_t": 0.0,
+      "input_hash": "4f03fd4e61d2a4de552123472d37e83929d8607fa1f4c2c508a1bbd7bd05bda2",
+      "calculation_hash": "34cf8490361b32bcfff994e9fe61a707a0b64db3dfe8e14bceec3869a95201f7"
+    }
+  ],
+  "negative_checks": [
+    {
+      "file": "invalid_negative_mass.xlsx",
+      "errors": [
+        "Проверка сценария: Объём: значение должно быть положительным"
+      ]
+    },
+    {
+      "file": "invalid_double_tariff.xlsx",
+      "errors": [
+        "Плечи, строка 2: перевозка задана и в руб./т, и в руб./т·км — одна услуга посчиталась бы дважды"
+      ]
+    },
+    {
+      "file": "invalid_corrupt.xlsx",
+      "errors": [
+        "Не удалось прочитать XLSX: файл повреждён или имеет неверный формат"
+      ]
+    }
+  ],
+  "method": "XLSX generated, parsed by read_upload, built on a different base, validated and compared by M3; UI evidence is separate."
+}

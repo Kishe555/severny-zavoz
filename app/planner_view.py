@@ -619,43 +619,54 @@ def experiments_tab():
 
 
 # ------------------------------------------------------------------ ввод данных
-def data_tab(scenario):
+def data_tab(scenario, base_scenario=None):
+    from app.planner_input_state import apply_plan, reset_plan
+    base_scenario=base_scenario or scenario
+    seed=st.session_state.get('planner_editor_seed',0)
     st.subheader('Ввод данных: шаблоны, загрузка, редактирование')
+    notice=st.session_state.pop('planner_input_notice',None)
+    if notice:st.success(notice)
+    st.info('Лист «План» задаёт название, дату исходных запасов, дату решения и горизонт. Остатки в листе «Получатели» относятся к начальной дате, не к сегодняшнему дню. XLSX заменяет загруженные листы, CSV — один выбранный лист; остальные данные сохраняются.')
     st.caption('Заполните шаблон XLSX (все листы) или CSV по одному листу, либо отредактируйте таблицы ниже. '
                'У каждой стоимости — единица в заголовке. Перевозку задайте в руб./т или в руб./т·км с расстоянием, '
                'но не обоими способами. Неизвестное можно задать вручную или синтетически — с пометкой в «Основании».')
+    with st.expander('Готовые примеры для проверки ввода'):
+        from okno.input_examples import CASES, example
+        key=st.selectbox('Пример входного плана',list(CASES),format_func=CASES.get,key='input_example')
+        st.caption('Все параметры учебные. Скачайте XLSX и загрузите его ниже; лист «План» перенесёт даты и горизонт.')
+        st.download_button('Скачать пример XLSX',PIO.template_xlsx(example(key)),key+'.xlsx',key='input_example_download',on_click='ignore')
     c1, c2 = st.columns(2)
-    c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty')
-    c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current')
-    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key='planner_upload')
-    sheet = st.selectbox('Лист для CSV', list(PIO.SHEETS), key='planner_csv_sheet')
-    tables = {}
+    c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty',on_click='ignore')
+    c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current',on_click='ignore')
+    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key=f'planner_upload_{seed}')
+    sheet = st.selectbox('Лист для CSV', list(PIO.SHEETS), index=list(PIO.SHEETS).index('Поставки'), key='planner_csv_sheet')
+    tables = {}; upload_error=False
     if up is not None:
         try:
             tables, unknown = PIO.read_upload(up.getvalue(), up.name, sheet)
             if unknown:
                 st.warning('Пропущены неизвестные листы: ' + ', '.join(unknown))
         except (ValueError, OSError) as exc:
-            st.error(str(exc))
+            st.error(str(exc));upload_error=True
+    source=up.getvalue()+sheet.encode() if up is not None else json.dumps(scenario,sort_keys=True,ensure_ascii=False).encode()
+    editor_context=hashlib.sha256(source).hexdigest()[:12]
+    st.caption('Замена файла или применение данных очищает неприменённые правки таблиц. После применения файл заново загружать не нужно.')
     frames = PIO.frames(scenario)
     edited = {}
     for name in PIO.SHEETS:
         base = tables.get(name, frames[name])
-        with st.expander(f'{name} ({len(base)} строк)', expanded=name == 'Поставки'):
-            edited[name] = st.data_editor(base, num_rows='dynamic', hide_index=True, width='stretch', key=f'edit_{name}')
-    if st.button('Проверить и применить', type='primary', key='planner_apply'):
+        with st.expander(f'{name} ({len(base)} строк)', expanded=name in ('План','Поставки')):
+            edited[name] = st.data_editor(base, num_rows='dynamic', hide_index=True, width='stretch', key=f'edit_{name}_{seed}_{editor_context}')
+    if st.button('Проверить и применить', type='primary', key='planner_apply',disabled=upload_error):
         s, errors, warnings = PIO.build_scenario(scenario, edited)
         for w in warnings:
             st.warning(w)
         if errors:
             st.error('Исправьте ошибки — план не пересчитан:\n' + '\n'.join(f'- {e}' for e in errors[:40]))
         else:
-            st.session_state['planner_override'] = dict(base=scenario.get('id'), scenario=s)
-            st.session_state.pop('case_result', None)
-            st.success('Данные приняты. Пересчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
+            apply_plan(st.session_state,base_scenario.get('id'),s)
             st.rerun()
     if st.session_state.get('planner_override'):
         if st.button('Вернуть исходные данные сценария', key='planner_reset'):
-            st.session_state.pop('planner_override', None)
-            st.session_state.pop('case_result', None)
+            reset_plan(st.session_state,base_scenario)
             st.rerun()
