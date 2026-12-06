@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Установка и запуск «Северного завоза» на чистом Ubuntu 22.04/24.04 (от root).
 # Повторный запуск обновляет код до последней версии ветки и перезапускает службы.
-#   curl -fsSL https://raw.githubusercontent.com/Kishe555/severny-zavoz/kir-merge/deploy/setup.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Kishe555/severny-zavoz/main/deploy/setup.sh | bash
 # С доменом (HTTPS через Caddy; A-записи домена, www и map должны указывать на сервер):
 #   curl -fsSL .../deploy/setup.sh | DOMAIN=example.ru bash
 set -euo pipefail
-BRANCH=${BRANCH:-kir-merge}
+BRANCH=${BRANCH:-main}
 DIR=/opt/severny-zavoz
 DOMAIN=${DOMAIN:-}
 MAP_PORT=${MAP_PORT:-3017}
