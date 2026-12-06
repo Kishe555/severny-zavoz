@@ -5,12 +5,12 @@
   <meta name="theme-color" content="#183c49"><title>Пути доставки — Северный завоз</title>
   <meta name="description" content="Пути доставки в Якутии: автомобиль и зимники, железная дорога, река и авиация. Участки, перегрузки, гидропосты и источники.">
   <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/route-map.css">
-  <script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/winter.js"></script><script defer src="/gauge-forecast.js"></script><script defer src="/route-map.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&display=swap"><link rel="stylesheet" href="/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/route-map.css?v=loc1">
+  <script defer src="/vendor/leaflet/leaflet.js"></script><script defer src="/winter.js"></script><script defer src="/gauge-forecast.js"></script><script defer src="/route-map.js?v=loc1"></script>
 </head>
 <body>
   <header class="atlas-header">
-    <button class="atlas-brand" id="atlas-home" aria-label="Вся карта Якутии"><img src="/assets/compass.svg" width="34" height="34" alt=""><span>СЕВЕРНЫЙ ЗАВОЗ<small>Пути доставки · Якутия</small></span></button>
+    <button class="atlas-brand" id="atlas-home" aria-label="Вся карта Якутии"><img src="/assets/compass.svg" width="34" height="34" alt=""><span>Северный завоз<small>Пути доставки · Якутия</small></span></button>
     <nav class="atlas-tabs" aria-label="Что показать на карте"><button id="tab-routes" data-tab="routes" aria-pressed="true">Пути <span id="routes-total">—</span></button><button id="tab-points" data-tab="points" aria-pressed="false">Точки <span id="points-total">—</span></button><button id="tab-gauges" data-tab="gauges" aria-pressed="false">Гидропосты <span id="gauges-total">—</span></button></nav>
     <button id="atlas-sources" class="quiet-button" aria-label="Открыть источники и пояснения"><span data-icon="book"></span><span class="sources-label">Источники</span></button>
   </header>
@@ -37,7 +37,7 @@
   </section>
   <main class="atlas-layout" id="atlas-layout">
     <aside class="atlas-sidebar" aria-label="Выбор пути или точки">
-      <div class="sidebar-heading"><div class="eyebrow" id="list-eyebrow">ВЫБЕРИТЕ ЦЕПОЧКУ ДОСТАВКИ</div><div class="sidebar-title"><h1 id="list-title">Пути доставки</h1><span id="atlas-visible" class="count">—</span></div><p id="list-description">Нажмите на путь: увидите начало, конец, участки и смену транспорта.</p></div>
+      <div class="sidebar-heading"><div class="eyebrow" id="list-eyebrow">Выберите цепочку доставки</div><div class="sidebar-title"><h1 id="list-title">Пути доставки</h1><span id="atlas-visible" class="count">—</span></div><p id="list-description">Нажмите на путь: увидите начало, конец, участки и смену транспорта.</p></div>
       <form id="path-search" class="path-search" aria-label="Поиск пути из пункта А в пункт Б">
         <div class="path-search-title"><strong>Из пункта А в пункт Б</strong><small>Соберём цепочку из участков справочника</small></div>
         <div class="path-search-points"><label><span>Откуда</span><select id="path-from" required></select></label><button type="button" id="path-swap" class="path-swap" aria-label="Поменять пункты местами" title="Поменять местами">⇅</button><label><span>Куда</span><select id="path-to" required></select></label></div>
@@ -61,7 +61,7 @@
     </section>
     <aside class="atlas-detail" id="atlas-detail" aria-label="Подробности выбранного пути" aria-live="polite"></aside>
   </main>
-  <dialog id="atlas-source-dialog" aria-labelledby="atlas-source-title"><div class="dialog-top"><div><div class="eyebrow">ОТКУДА ВЗЯТЫ ПУТИ И ТОЧКИ</div><h2 id="atlas-source-title">Источники и география</h2></div><button id="atlas-close-dialog" class="close-button" aria-label="Закрыть источники">×</button></div><p>Карта показывает опубликованные направления и собранные из них справочные цепочки. Она не является планом конкретного оператора и не подтверждает наличие рейса сегодня.</p><p>Точки обозначают центры населённых пунктов и подписанные ориентиры. Точные причалы, склады и аэропортовые терминалы в этой версии не размечены. Морские, автомобильные и железнодорожные участки показаны схематично.</p><div id="atlas-source-list"></div></dialog>
+  <dialog id="atlas-source-dialog" aria-labelledby="atlas-source-title"><div class="dialog-top"><div><div class="eyebrow">Откуда взяты пути и точки</div><h2 id="atlas-source-title">Источники и география</h2></div><button id="atlas-close-dialog" class="close-button" aria-label="Закрыть источники">×</button></div><p>Карта показывает опубликованные направления и собранные из них справочные цепочки. Она не является планом конкретного оператора и не подтверждает наличие рейса сегодня.</p><p>Точки обозначают центры населённых пунктов и подписанные ориентиры. Точные причалы, склады и аэропортовые терминалы в этой версии не размечены. Морские, автомобильные и железнодорожные участки показаны схематично.</p><div id="atlas-source-list"></div></dialog>
   <noscript><p class="empty">Для интерактивной карты включите JavaScript. Каталог путей: data/routes/atlas.json.</p></noscript>
 </body>
 </html>

@@ -1,9 +1,13 @@
 :root {
-  --ink:#193f4b;
-  --muted:#6d8289;
-  --line:#e1e9e9;
-  --teal:#277d78;
-  --bg:#f4f7f6;
+  --ink:#0f2a36;
+  --muted:#5f747c;
+  --line:#dde7e9;
+  --teal:#a1246f;
+  --magenta:#a1246f;
+  --magenta-bg:#f6e7f0;
+  --water:#1d5f78;
+  --isobath:#7fb0c2;
+  --bg:#f5f8f8;
   --road:#c67b4a;
   --winter:#a27f46;
   --rail:#697291;
@@ -17,7 +21,7 @@ body {
   margin:0;
   color:var(--ink);
   background:var(--bg);
-  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+  font:14px/1.5 "Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
 }
 button,input,select {
   font:inherit
@@ -1476,3 +1480,32 @@ dialog {
 .path-hint{margin:0 0 9px;padding:8px 9px;border-radius:6px;background:#fbf1e4;border:1px solid #efd3ad;color:#7a4f1d;font-size:11px;line-height:1.45}
 .path-hint.info{background:#eef5f3;border-color:#cfe2dc;color:#2f5f57}
 .path-search-actions .primary-button:disabled{cursor:not-allowed}
+
+/* ---- Тема «Лоция»: пурпур надпечатки — действие и выбор, вода — ссылки; цвета видов транспорта не меняются ---- */
+a{color:var(--water)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.atlas-header{border-bottom:1px solid var(--isobath);box-shadow:0 4px 0 -2px var(--bg),0 5px 0 -2px var(--isobath)}
+.atlas-brand{letter-spacing:0;font-size:14px;font-weight:700}
+.atlas-brand img{background:var(--ink)}
+.atlas-tabs button[aria-pressed=true]{background:var(--magenta-bg);color:var(--magenta);font-weight:650}
+.atlas-tabs button:hover{background:#eef3f4}
+.transport-filters button[aria-pressed=true]{background:var(--magenta-bg);border-color:#d9a9c4;color:var(--magenta)}
+.path-card.selected,.point-card.selected{background:#fbf3f7;border-color:#e3bfd2;box-shadow:inset 3px 0 var(--magenta)}
+.map-tool:hover,.map-tool[aria-pressed=true]{background:var(--magenta-bg);color:var(--magenta)}
+.primary-button{background:var(--magenta);border-color:var(--magenta)}
+.primary-button:hover:not(:disabled){background:#8a1d5e;border-color:#8a1d5e}
+.winter-toolbar input[type=checkbox]{accent-color:var(--magenta)}
+.path-swap{color:var(--magenta)}
+.path-search-points label{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
+.gauge-forecast-card a,.ice-card a{color:var(--water)}
+.eyebrow,.detail-step-label,.path-card-number,.list-heading,.map-caption{letter-spacing:0!important;text-transform:none!important;font-size:12px!important;font-weight:500!important;color:var(--water)!important}
+.transport-filters button[aria-pressed=true],.path-modes button[aria-pressed=true]{background:#e3eff3;border-color:#a9c9d5;color:var(--ink)}
+.welcome-mark{color:var(--water)!important;background:#e3eff3!important}
+.welcome-stat strong,.welcome strong{color:var(--ink)}
+.welcome p{color:var(--muted)}
+.welcome-example{background:#f5f8f8;border-color:var(--line);color:var(--ink)}
+.welcome-example:hover{border-color:var(--isobath)}
+.welcome-counts strong{color:var(--ink);font-weight:650}
+.welcome-counts span{color:var(--muted)}
+.gauge-metadata dt{color:var(--muted)}
+.gauge-metadata dd{color:var(--ink)}
