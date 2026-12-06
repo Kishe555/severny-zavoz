@@ -9,12 +9,18 @@ from app import ui
 from app.scenario_selection import choose_example
 
 
+def _ru_date(value):
+    """2026-12-05 → 05.12.2026, как в остальном интерфейсе; нераспознанное значение оставляем как есть."""
+    parts=str(value).split('-')
+    return '.'.join(reversed(parts)) if len(parts)==3 and all(x.isdigit() for x in parts) else value
+
+
 def render(planner_page=None):
     p=O.profile();sources={s['id']:s for s in p['sources']}
     st.set_page_config(page_title='Северный завоз · Энерготрансснаб',page_icon='🏢',layout='wide')
     ui.inject()
     ui.header('Северный завоз · организация', p['name'],
-              f"ИНН {p['inn']} · {p['location']} · источники проверены {p['checked_at']}")
+              f"ИНН {p['inn']} · {p['location']} · источники проверены {_ru_date(p['checked_at'])}")
     st.info(p['pilot_status'])
     st.write(p['purpose'])
     left,right=st.columns([1.3,1])

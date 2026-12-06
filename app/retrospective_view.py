@@ -12,11 +12,21 @@ from okno import planner_weekly as W
 from app import planner_view as PV
 
 
+def _when(stamp):
+    """ISO-время расчёта → «06.12.2026 01:57 UTC»; нераспознанное значение показываем как есть."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(str(stamp)).strftime('%d.%m.%Y %H:%M UTC')
+    except ValueError:
+        return str(stamp)
+
+
 def render(embedded=False):
     if not embedded:
         st.set_page_config(page_title='Северный завоз · ретроспектива', page_icon='📊', layout='wide')
     st.subheader('Ретроспектива и проверка эффекта')
-    first, second = st.tabs(['Лена: доставка без авиации', 'Яна и Индигирка: сезоны 2005–2026'])
+    # Яна и Индигирка — основной кейс, поэтому их вкладка первая; Лена — дополнительная проверка метода.
+    second, first = st.tabs(['Яна и Индигирка: сезоны 2005–2026', 'Лена: доставка без авиации'])
     with first:
         s, c = PV._run_experiment(str(ROOT/'data/northern_supply/lena_demo.json'))
         ev = aviation_evidence(s, c)
@@ -47,7 +57,7 @@ def render(embedded=False):
         if fresh:
             from app.northern_supply_view import retro_tab
             s, _ = PV._run_experiment(str(ROOT/'data/northern_supply/yana_2026.json'))
-            ui.caption('Версия расчёта проверена. Пересчитано: '+meta['generated_at'])
+            ui.caption('Версия расчёта проверена. Пересчитано: '+_when(meta['generated_at']))
             retro_tab(s)
         else:
             st.warning('Многолетний отчёт не подтверждён для текущей версии модели. '

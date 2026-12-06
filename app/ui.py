@@ -206,11 +206,11 @@ _SPLASH_STEP_S = 2.2
 
 _SPLASH_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>'
-    '.n{transform-origin:24px 24px;animation:n 3.2s cubic-bezier(.45,0,.2,1) infinite}'
-    '.r{transform-origin:24px 24px;animation:r 2.4s ease-out infinite}'
-    '@keyframes n{0%{transform:rotate(-38deg)}30%{transform:rotate(16deg)}50%{transform:rotate(-7deg)}'
-    '65%{transform:rotate(3deg)}80%,100%{transform:rotate(0)}}'
-    '@keyframes r{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.35)}}'
+    '.n{transform-origin:24px 24px;animation:n 1.6s ease-in-out infinite alternate;will-change:transform}'
+    '.r{transform-origin:24px 24px;animation:r 2.4s cubic-bezier(.2,.6,.3,1) infinite}'
+    # Плавное покачивание стрелки туда-обратно (alternate): без перескока в начале нового круга.
+    '@keyframes n{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}'
+    '@keyframes r{0%{opacity:0;transform:scale(.75)}20%{opacity:.8}100%{opacity:0;transform:scale(1.35)}}'
     '@media (prefers-reduced-motion:reduce){.n,.r{animation:none}}'
     '</style><rect width="48" height="48" rx="13" fill="#153d55"/>'
     '<circle class="r" cx="24" cy="24" r="16" fill="none" stroke="#4ed1be" stroke-width="1"/>'

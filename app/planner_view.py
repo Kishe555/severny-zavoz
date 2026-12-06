@@ -78,6 +78,10 @@ def river_tab(scenario, result, river):
                    'сезонный сценарий (10-й процентиль расхода дня за 1997–2025), он подписан в источнике строки.')
     st.markdown('**Календарь условий по участкам**')
     if len(cond):
+        # Своя легенда в строку над календарём: переносится на телефоне и не наезжает на даты.
+        st.html('<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--ink-2,#555)">' + ''.join(
+            f'<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;'
+            f'background:{CALENDAR_COLORS.get(s, RV.STATUS[s])};display:inline-block"></i>{s}</span>' for s in RV.STATUS) + '</div>')
         st.plotly_chart(_calendar_chart(cond), width='stretch', key=f'river_cal_{river}')
         kinds = cond.groupby('kind').size().to_dict()
         ui.caption('Именно эти условия видит расчёт. Основание дней: ' + '; '.join(f'{k} — {v}' for k, v in kinds.items()) +
@@ -152,9 +156,9 @@ def _calendar_chart(cond):
     fig = go.Figure(go.Heatmap(z=z.values, x=[f'{day(c):%d.%m}' for c in pivot.columns], y=pivot.index, zmin=-0.5,
                                zmax=n - 0.5, colorscale=scale, xgap=3, ygap=3, text=hover.values,
                                hovertemplate='%{y}<br>%{x}: %{text}<extra></extra>',
-                               colorbar=dict(tickvals=list(range(n)), ticktext=order, title='', thickness=12, outlinewidth=0)))
-    fig.update_layout(height=80 + 34 * len(pivot), margin=dict(l=5, r=5, t=10, b=5),
-                      xaxis=dict(type='category', tickangle=-60, showgrid=False), yaxis=dict(showgrid=False))
+                               showscale=False))
+    fig.update_layout(height=90 + 34 * len(pivot), margin=dict(l=5, r=5, t=10, b=5),
+                      xaxis=dict(type='category', tickangle=-60, showgrid=False), yaxis=dict(showgrid=False, automargin=True))
     return fig
 
 
@@ -607,12 +611,13 @@ def experiments_tab():
             ui.caption(f"Недовоз к сроку: {W.t(h['gap_plan'])} → **{W.t(h['gap_prop'])}**  \n"
                        f"Пути: {'**изменены**' if h['routes_changed'] else 'те же, что в плане'}")
     fig = go.Figure()
-    fig.add_bar(x=list(short.values()), y=[heads[n]['gap_plan'] for n in EXPERIMENTS], name='Исходный план', marker_color=PLAN_GREY,
+    cats = [v.replace(' ', '<br>', 1) for v in short.values()]  # в две строки: на телефоне подписи не наезжают
+    fig.add_bar(x=cats, y=[heads[n]['gap_plan'] for n in EXPERIMENTS], name='Исходный план', marker_color=PLAN_GREY,
                 text=[W.t(heads[n]['gap_plan']) for n in EXPERIMENTS], textposition='outside')
-    fig.add_bar(x=list(short.values()), y=[heads[n]['gap_prop'] for n in EXPERIMENTS], name='Корректировка', marker_color=CORR_GREEN,
+    fig.add_bar(x=cats, y=[heads[n]['gap_prop'] for n in EXPERIMENTS], name='Корректировка', marker_color=CORR_GREEN,
                 text=[W.t(heads[n]['gap_prop']) for n in EXPERIMENTS], textposition='outside')
     fig.update_layout(barmode='group', height=300, margin=dict(l=5, r=5, t=40, b=5), yaxis_title='т',
-                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', yanchor='top', y=-0.12, x=0, title=None),
+                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', yanchor='top', y=-0.2, x=0, title=None),
                       xaxis=dict(tickangle=0))
     st.plotly_chart(fig, width='stretch', key='exp_overview')
     tabs = st.tabs([f'{i + 1}. {short[n]}' for i, n in enumerate(EXPERIMENTS)])

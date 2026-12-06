@@ -65,7 +65,7 @@ def map_page():
                 f'@media (max-width:{MOBILE_MAX}px){{.st-key-zv_map_nav{{display:flex}}'
                 # Без белых полос: страница начинается сразу под шапкой, карта тянется до низа экрана.
                 f'.block-container{{padding-top:.9rem !important;padding-left:.4rem !important;padding-right:.4rem !important}}'
-                f'.st-key-zv_map_nav{{margin-left:3rem;position:relative;z-index:1000000}}'
+                f'.st-key-zv_map_nav{{margin-left:3rem;width:calc(100% - 3rem) !important;position:relative;z-index:1000000}}'
                 f'[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{{gap:.4rem}}'
                 f'.st-key-zv_map_caption{{display:none}}'
                 f'.stIFrame iframe,iframe[title="st.iframe"]{{height:calc(100dvh - 3.9rem) !important}}}}</style>',
