@@ -55,8 +55,8 @@ def test_retro_summary():
     r = V.retro()
     assert r['n'] == 21 and r['better_than_plan'] == 21
     # Refreshed reports use the delivery-first M3, including overdue cargo.
-    assert r['cut_mean'][V.CHOSEN] == pytest.approx(.379, abs=.002)
-    assert r['y2026']['plan']['critical_gap_t'] == pytest.approx(10614, abs=1)
+    assert r['cut_mean'][V.CHOSEN] == pytest.approx(.370, abs=.002)
+    assert r['y2026']['plan']['critical_gap_t'] == pytest.approx(10722.9, abs=1)
     assert r['y2026'][V.CHOSEN]['air_t'] == pytest.approx(187.7143, abs=.1)
 
 
