@@ -1,0 +1,42 @@
+[
+  {
+    "file": "01_save_money.xlsx",
+    "quantity_t": 60,
+    "delivered_t": 59.9999995,
+    "on_time_t": 59.9999995,
+    "cost_rub": 829979.993115,
+    "savings_rub": 2803619.9766365
+  },
+  {
+    "file": "supplies_update_80t.xlsx",
+    "quantity_t": 80,
+    "delivered_t": 79.9999995,
+    "on_time_t": 79.9999995,
+    "cost_rub": 1106639.9931150002,
+    "savings_rub": 3740159.976586501
+  },
+  {
+    "file": "02_low_water.xlsx",
+    "quantity_t": 300,
+    "delivered_t": 299.9999995,
+    "on_time_t": 299.9999995,
+    "cost_rub": 2894309.9952045,
+    "savings_rub": null
+  },
+  {
+    "file": "03_closed.xlsx",
+    "quantity_t": 300,
+    "delivered_t": 0.0,
+    "on_time_t": 0.0,
+    "cost_rub": 19740.0,
+    "savings_rub": null
+  },
+  {
+    "file": "04_priority.xlsx",
+    "quantity_t": 500,
+    "delivered_t": 299.9999995,
+    "on_time_t": 250.0,
+    "cost_rub": 1404699.995403,
+    "savings_rub": null
+  }
+]

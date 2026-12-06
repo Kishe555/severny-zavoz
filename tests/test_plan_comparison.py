@@ -85,3 +85,21 @@ def test_main_order_picker_preserves_calculation_and_shows_named_scope():
     assert not app.exception
     assert app.session_state['case_result']['calculation_hash']==before
     assert any(f'Заявка {oid} из общего плана' in item.value for item in app.markdown)
+
+
+def test_per_delivery_map_and_legs_do_not_mix_other_orders_or_lose_locked_cargo():
+    from app.lena_case_map import map_payload
+    s=chain();s['orders'].append(dict(s['orders'][0],id='B'))
+    empty=dict(movements=[],locked_movements=[])
+    rows=dict(movements=[dict(order_id='B',route_id='first',quantity_t=5,departure='2023-08-16',arrival='2023-08-18')],
+              locked_movements=[dict(order_id='A',route_id='last',quantity_t=30,departed_on='2023-08-15',expected_arrival_on='2023-08-17')])
+    data=map_payload(s,empty,rows,'A')
+    assert [m['order_id'] for m in data['proposal']]==['A']
+    assert data['proposal'][0]['departure']=='2023-08-15'
+    assert data['proposal'][0]['arrival']=='2023-08-17'
+    legs=P.route_legs(s,rows,'A')
+    assert legs['Объём на плече, т'].tolist()==[30]
+    assert legs['Первая отправка'].tolist()==['2023-08-15']
+    data=map_payload(s,empty,empty,'A')
+    assert data['assigned'] and data['proposal']==[]
+    assert len(data['routes'])==2

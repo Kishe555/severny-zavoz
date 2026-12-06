@@ -20,6 +20,11 @@ from .northern_supply import validate
 LIST = 'list'
 # лист: (часть сценария, [(заголовок, поле, тип, обязательное)])
 SHEETS = {
+    'План': ('_plan', [
+        ('Код плана', 'id', str, True), ('Название плана', 'title', str, True),
+        ('Дата исходных запасов', 'base_date', 'date', True), ('Дата решения', 'as_of', 'date', True),
+        ('Горизонт, сут', 'horizon_days', int, True), ('Синтетические данные (да/нет)', 'synthetic', bool, True),
+        ('Описание и допущения', 'description', str, False)]),
     'Поставки': ('orders', [
         ('Заказ', 'id', str, True), ('Груз (код)', 'cargo', str, True), ('Груз', 'cargo_name', str, False),
         ('Ограничения груза', 'cargo_constraints', str, False),
@@ -34,7 +39,7 @@ SHEETS = {
         ('Договор / закупка (справка)', 'contract_ref', str, False),
         ('Основание', 'basis', str, False)]),
     'Получатели': ('inventory', [
-        ('Узел', 'node', str, True), ('Груз (код)', 'cargo', str, True), ('Текущий запас, т', 'initial_t', float, True),
+        ('Узел', 'node', str, True), ('Груз (код)', 'cargo', str, True), ('Запас на начальную дату, т', 'initial_t', float, True),
         ('Потребление, т/сут', 'daily_consumption_t', float, False), ('Потребление, т/нед', 'weekly_consumption_t', float, False),
         ('Страховой запас, т', 'safety_stock_t', float, True), ('Приоритет (1/2)', 'priority', int, True),
         ('Объект (код)', 'facility_id', str, False), ('Объект снабжения', 'facility_name', str, False),
@@ -81,6 +86,8 @@ FALSE = {'нет', 'false', '0', 'no', ''}
 
 
 def _rows_of(part, scenario):
+    if part == '_plan':
+        return [scenario]
     if part == 'price_sources':
         return scenario.get('price_sources', [])
     return scenario.get(part, [])
@@ -123,17 +130,27 @@ def read_upload(raw, filename, sheet=None):
     """XLSX — все известные листы; CSV — один лист, имя которого передаётся явно."""
     if len(raw) > 5_000_000:
         raise ValueError('Файл больше 5 МБ')
-    if filename.lower().endswith(('.xlsx', '.xlsm')):
-        book = pd.read_excel(io.BytesIO(raw), sheet_name=None, dtype=str)
-        unknown = set(book) - set(SHEETS)
-        if not set(book) & set(SHEETS):
-            raise ValueError(f"В книге нет листов {', '.join(SHEETS)}")
-        return {k: v for k, v in book.items() if k in SHEETS}, sorted(unknown)
-    if sheet not in SHEETS:
-        raise ValueError('Для CSV выберите, какой это лист')
-    text = raw.decode('utf-8-sig')
-    sep = ';' if text.split('\n', 1)[0].count(';') >= text.split('\n', 1)[0].count(',') else ','
-    return {sheet: pd.read_csv(io.StringIO(text), sep=sep, dtype=str)}, []
+    try:
+        if filename.lower().endswith(('.xlsx', '.xlsm')):
+            book = pd.read_excel(io.BytesIO(raw), sheet_name=None, dtype=str)
+            unknown = set(book) - set(SHEETS)
+            if not set(book) & set(SHEETS):
+                raise ValueError(f"В книге нет листов {', '.join(SHEETS)}")
+            return {k: v for k, v in book.items() if k in SHEETS}, sorted(unknown)
+        if sheet not in SHEETS:
+            raise ValueError('Для CSV выберите, какой это лист')
+        text = raw.decode('utf-8-sig')
+        sep = ';' if text.split('\n', 1)[0].count(';') >= text.split('\n', 1)[0].count(',') else ','
+        return {sheet: pd.read_csv(io.StringIO(text), sep=sep, dtype=str)}, []
+    except (ValueError, OSError, UnicodeError) as exc:
+        raise ValueError(f'Не удалось прочитать файл: {exc}') from exc
+    except Exception as exc:
+        # Invalid XLSX containers must become a field error, not crash the page.
+        from zipfile import BadZipFile
+        from xml.etree.ElementTree import ParseError
+        if isinstance(exc, (BadZipFile, ParseError, KeyError, EOFError)):
+            raise ValueError('Не удалось прочитать XLSX: файл повреждён или имеет неверный формат') from exc
+        raise
 
 
 def _value(v, kind):
@@ -142,12 +159,15 @@ def _value(v, kind):
     v = str(v).strip()
     if kind is float:
         try:
-            return float(v.replace('\u00a0', '').replace(' ', '').replace(',', '.'))
+            number = float(v.replace('\u00a0', '').replace(' ', '').replace(',', '.'))
+            if not math.isfinite(number):
+                raise ValueError('нужно конечное число')
+            return number
         except ValueError:
             raise ValueError(f'нужно число, а не «{v}»') from None
     if kind is int:
         f = float(v.replace(',', '.'))
-        if f != int(f):
+        if not math.isfinite(f) or f != int(f):
             raise ValueError('нужно целое число')
         return int(f)
     if kind is bool:
@@ -158,7 +178,10 @@ def _value(v, kind):
         raise ValueError('нужно «да» или «нет»')
     if kind == 'date':
         try:
-            return pd.Timestamp(v).date().isoformat()
+            stamp = pd.Timestamp(v)
+            if pd.isna(stamp):
+                raise ValueError('пустая дата')
+            return stamp.date().isoformat()
         except ValueError:
             raise ValueError(f'нужна дата ГГГГ-ММ-ДД, а не «{v}»') from None
     if kind == LIST:
@@ -168,6 +191,8 @@ def _value(v, kind):
 
 def parse_sheet(sheet, df):
     part, cols = SHEETS[sheet]
+    if sheet == 'Получатели' and 'Текущий запас, т' in df.columns and 'Запас на начальную дату, т' not in df.columns:
+        df = df.rename(columns={'Текущий запас, т':'Запас на начальную дату, т'})
     errors, rows = [], []
     heads = {c[0] for c in cols}
     missing = [c[0] for c in cols if c[3] and c[0] not in df.columns]
@@ -213,7 +238,10 @@ def _normalize(part, rows, errors):
             per_t, per_tkm, km = r.get('transport_rub_t'), r.pop('rate_rub_tkm', None), r.pop('distance_km', None)
             if per_t is not None and per_tkm is not None:
                 errors.append(f"Плечи, строка {i}: перевозка задана и в руб./т, и в руб./т·км — одна услуга посчиталась бы дважды")
-            elif per_t is None:
+            for value, label in ((per_tkm,'Ставка руб./т·км'), (km,'Расстояние, км')):
+                if value is not None and (not math.isfinite(value) or value < 0 or (label=='Расстояние, км' and value==0)):
+                    errors.append(f'Плечи, строка {i}: {label} должно быть конечным положительным числом (ставка может быть нулевой)')
+            if per_t is None:
                 if per_tkm is None or km is None:
                     errors.append(f"Плечи, строка {i}: нужна перевозка в руб./т или руб./т·км с расстоянием")
                 else:
@@ -245,7 +273,13 @@ def build_scenario(base, tables):
         hard = [e for e in errs if 'пропущены' not in e]
         warnings += [e for e in errs if 'пропущены' in e]
         errors += hard
-        s[part] = _normalize(part, rows, errors)
+        if part == '_plan':
+            if len(rows) != 1:
+                errors.append('План: заполните ровно одну строку с настройками')
+            else:
+                s.update(rows[0])
+        else:
+            s[part] = _normalize(part, rows, errors)
     for r in s.get('price_sources', []):
         if str(r.get('price_kind', '')).lower() == 'итог закупки':
             warnings.append(f"Цены: «{r['item']}» — итог закупки; в тариф за тонну не пересчитывается")

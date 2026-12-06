@@ -14,7 +14,8 @@ from . import planner_weekly as W
 from .northern_supply import EPS, day, row_kind
 
 SHORT_CARGO = {'coal': 'Уголь', 'diesel': 'Дизтопливо', 'food': 'Продовольствие', 'containers': 'Контейнеры',
-               'build': 'Стройматериалы', 'medicine': 'Медицина'}
+               'build': 'Стройматериалы', 'medicine': 'Медицина', 'boiler_fuel': 'Котельное топливо',
+               'condensate': 'Газоконденсат', 'light_oil': 'Светлые нефтепродукты'}
 GEN = {'суда': 'судов', 'лихтеры': 'лихтеров', 'авиация': 'авиации', 'зимник': 'зимника', 'автомобиль': 'автомобиля'}
 MODE_ICON = {'river': '🚢', 'road': '🚚', 'road_ferry': '🚚', 'air': '✈️', 'rail': '🚆'}
 
@@ -155,8 +156,9 @@ def conditions(s):
         what = source.split(':', 1)[-1].split('(сценарий)')[0].strip(' —')
         closed = all(c.get('closed') for c in cs)
         rows.append({'Участок': routes[rid]['name'], 'Период': f'{ds[0]:%d.%m}–{ds[-1]:%d.%m}',
-                     'Состояние': 'закрыт' if closed else 'ограничен',
-                     'Основание': 'официально' if row_kind(cs[0]) == 'official' else 'прогноз',
+                     'Состояние': ('сценарное закрытие' if closed else 'сценарные условия') if s.get('data_mode')=='evidence_based_reconstruction' else ('закрыт' if closed else 'ограничен'),
+                     'Основание': {'official':'официально','observed':'наблюдение','forecast':'прогноз',
+                                   'synthetic':'СИНТЕТИЧЕСКОЕ'}.get(row_kind(cs[0]), 'неизвестно'),
                      'Что случилось': what})
     return pd.DataFrame(rows).sort_values('Период') if rows else pd.DataFrame()
 
@@ -220,11 +222,15 @@ def report_md(s, cmp, title=None):
     h = headline(s, cmp)
     L = [f"# {title or s.get('title', 'Сценарий')}: полный разбор", '',
          f"Дата решения {day(s['as_of']):%d.%m.%Y}, горизонт {s['horizon_days']} сут. "
-         + ('Заявки и расчётные параметры синтетические; проверяйте происхождение каждой ставки в источниках сценария.' if s.get('synthetic') else ''), '',
+         + ('Реальные опубликованные объёмы; дополнительные параметры — явно указанные допущения. Это условная реконструкция.' if s.get('data_mode')=='evidence_based_reconstruction' else
+            'Заявки и расчётные параметры синтетические; проверяйте происхождение каждой ставки в источниках сценария.' if s.get('synthetic') else ''), '',
          f"**Итог:** {W.verdict(s, cmp)}", '',
          '## Что изменилось в условиях', '', s.get('conditions_changed', ''), '', _md_table(conditions(s)), '',
          '## Что поменяли по каждой заявке', '', _md_table(order_changes(s, cmp)), '',
          '## Стоимость и сервис', '', _md_table(W.compare_table(cmp, s)), '']
+    if s.get('parameter_provenance'):
+        from .real_shipments import provenance_table
+        L += ['## Происхождение данных и допущения', '', _md_table(provenance_table(s)), '']
     sf = W.shortfall(s, cmp)
     if sf:
         L += ['## Чего выполнить нельзя', '', sf['status'] + '. ' + sf['delivered'] + '.', '']

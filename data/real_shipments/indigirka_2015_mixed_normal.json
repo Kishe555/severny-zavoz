@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "id": "indigirka_2015_mixed_normal",
+  "title": "Индигирка 2015: реальные объёмы + допущения · Нормальные условия",
+  "synthetic": true,
+  "data_mode": "evidence_based_reconstruction",
+  "evidence_case_id": "indigirka_2015",
+  "base_date": "2015-07-17",
+  "as_of": "2015-07-17",
+  "horizon_days": 28,
+  "nodes": [
+    {
+      "id": "belaya_gora",
+      "name": "Белая Гора",
+      "lat": 68.54,
+      "lon": 146.19,
+      "storage_capacity_t": 20000,
+      "handling_capacity_t_day": 1000,
+      "holding_rub_t_day": 2,
+      "idle_rub_t_day": 5,
+      "coordinate_kind": "approximate_settlement_centre",
+      "basis": "СИНТЕТИЧЕСКОЕ: склад и обработка; координаты округлены, это не причал"
+    },
+    {
+      "id": "khonuu",
+      "name": "Хонуу",
+      "lat": 66.46,
+      "lon": 143.22,
+      "storage_capacity_t": 20000,
+      "handling_capacity_t_day": 1000,
+      "holding_rub_t_day": 2,
+      "idle_rub_t_day": 5,
+      "coordinate_kind": "approximate_settlement_centre",
+      "basis": "СИНТЕТИЧЕСКОЕ: склад и обработка; координаты округлены, это не причал"
+    }
+  ],
+  "routes": [
+    {
+      "id": "mixed_khonuu",
+      "name": "Белая Гора → Хонуу",
+      "origin": "belaya_gora",
+      "destination": "khonuu",
+      "mode": "river",
+      "duration_days": 6,
+      "capacity_t_day": 300.0,
+      "transport_rub_t": 7500.0,
+      "transfer_rub_t": 1000.0,
+      "empty_draft_m": 0.8,
+      "loaded_draft_m": 1.55,
+      "under_keel_m": 0.2,
+      "allowed_cargo": [
+        "diesel",
+        "boiler_fuel",
+        "condensate",
+        "light_oil"
+      ],
+      "geometry_kind": "schematic",
+      "basis": "600 т и 1,55 м — аналог СПН; флот/оборот/тариф/порожняя осадка/запас под килем — допущения"
+    }
+  ],
+  "orders": [
+    {
+      "id": "MIX-1",
+      "cargo": "boiler_fuel",
+      "cargo_name": "Нефтяное котельное топливо",
+      "quantity_t": 2200,
+      "origin": "belaya_gora",
+      "destination": "khonuu",
+      "release_on": "2015-07-17",
+      "due_on": "2015-08-14",
+      "priority": 1,
+      "planned_departure": "2015-07-18",
+      "planned_route": [
+        "mixed_khonuu"
+      ],
+      "emergency_routes": [],
+      "allowed_modes": [
+        "river"
+      ],
+      "change_rub_t": 300,
+      "basis": "Опубликованный объём; даты, приоритет и исходное расписание СИНТЕТИЧЕСКИЕ"
+    },
+    {
+      "id": "MIX-2",
+      "cargo": "condensate",
+      "cargo_name": "Газоконденсат",
+      "quantity_t": 600,
+      "origin": "belaya_gora",
+      "destination": "khonuu",
+      "release_on": "2015-07-17",
+      "due_on": "2015-08-14",
+      "priority": 1,
+      "planned_departure": "2015-07-18",
+      "planned_route": [
+        "mixed_khonuu"
+      ],
+      "emergency_routes": [],
+      "allowed_modes": [
+        "river"
+      ],
+      "change_rub_t": 300,
+      "basis": "Опубликованный объём; даты, приоритет и исходное расписание СИНТЕТИЧЕСКИЕ"
+    },
+    {
+      "id": "MIX-3",
+      "cargo": "light_oil",
+      "cargo_name": "Светлые нефтепродукты",
+      "quantity_t": 300,
+      "origin": "belaya_gora",
+      "destination": "khonuu",
+      "release_on": "2015-07-17",
+      "due_on": "2015-08-14",
+      "priority": 1,
+      "planned_departure": "2015-07-18",
+      "planned_route": [
+        "mixed_khonuu"
+      ],
+      "emergency_routes": [],
+      "allowed_modes": [
+        "river"
+      ],
+      "change_rub_t": 300,
+      "basis": "Опубликованный объём; даты, приоритет и исходное расписание СИНТЕТИЧЕСКИЕ"
+    },
+    {
+      "id": "MIX-4",
+      "cargo": "diesel",
+      "cargo_name": "Дизельное топливо",
+      "quantity_t": 2000,
+      "origin": "belaya_gora",
+      "destination": "khonuu",
+      "release_on": "2015-07-17",
+      "due_on": "2015-08-14",
+      "priority": 1,
+      "planned_departure": "2015-07-18",
+      "planned_route": [
+        "mixed_khonuu"
+      ],
+      "emergency_routes": [],
+      "allowed_modes": [
+        "river"
+      ],
+      "change_rub_t": 300,
+      "basis": "Опубликованный объём; даты, приоритет и исходное расписание СИНТЕТИЧЕСКИЕ"
+    }
+  ],
+  "inventory": [
+    {
+      "node": "khonuu",
+      "cargo": "boiler_fuel",
+      "initial_t": 0,
+      "daily_consumption_t": 0,
+      "safety_stock_t": 0,
+      "priority": 1
+    },
+    {
+      "node": "khonuu",
+      "cargo": "condensate",
+      "initial_t": 0,
+      "daily_consumption_t": 0,
+      "safety_stock_t": 0,
+      "priority": 1
+    },
+    {
+      "node": "khonuu",
+      "cargo": "light_oil",
+      "initial_t": 0,
+      "daily_consumption_t": 0,
+      "safety_stock_t": 0,
+      "priority": 1
+    },
+    {
+      "node": "khonuu",
+      "cargo": "diesel",
+      "initial_t": 0,
+      "daily_consumption_t": 0,
+      "safety_stock_t": 0,
+      "priority": 1
+    }
+  ],
+  "calendar": [
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-18",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-19",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-20",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-21",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-22",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-23",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-24",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-25",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-26",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-27",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-28",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-29",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-30",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-07-31",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-01",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-02",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-03",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-04",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-05",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-06",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-07",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-08",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-09",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-10",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-11",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-12",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-13",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    },
+    {
+      "route_id": "mixed_khonuu",
+      "date": "2015-08-14",
+      "published_on": "2015-07-17",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 300.0,
+      "depth_m": 2.0,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ: Нормальные условия; не замер 2015 года, не официальное разрешение"
+    }
+  ],
+  "execution": [],
+  "sources": [
+    {
+      "id": "ind_2015",
+      "title": "Танкеры ОАО «ЛОРП» прибыли на Белую Гору",
+      "url": "https://old.sakhaparliament.ru/ekonomika/2015/08/tankeryi-oao-lorp-pribyili-na-beluyu-go/",
+      "published_on": "2015-08-14",
+      "publisher": "Ил Тумэн, сообщение пресс-службы ОАО «ЛОРП»",
+      "access": "Полный текст доступен через индекс поиска; прямой сайт сейчас возвращает ошибку базы данных.",
+      "checked_on": "2026-12-06"
+    }
+  ],
+  "price_sources": [],
+  "parameter_provenance": [
+    {
+      "parameter": "Объём",
+      "value": "5 100 т (опубликованный факт)",
+      "kind": "Факт источника",
+      "basis": "2 200 + 600 + 300 + 2 000; превращены в заявки для проверки модели",
+      "source": "https://old.sakhaparliament.ru/ekonomika/2015/08/tankeryi-oao-lorp-pribyili-na-beluyu-go/"
+    },
+    {
+      "parameter": "Флот",
+      "value": "5 × 600 т",
+      "kind": "Аналог + допущение",
+      "basis": "На Яне опубликованы 6 СПН по 600 т; распределение 5+1 придумано. Для Индигирки число 5 тоже придумано.",
+      "source": "https://www.yakutskenergo.ru/press/news/news-company/18382/"
+    },
+    {
+      "parameter": "Осадка СПН в грузу",
+      "value": "1,55 м",
+      "kind": "Аналог",
+      "basis": "Презентация по логистике АСММ Якутии, слайд 14; текст проверен в индексе поиска 06.12.2026. Дата документа не подтверждена; это не паспорт судов рейсов 2015.",
+      "source": "https://ase-yakutiya.ru/pdf/7_Almazova_Organizaciya_dostavki_materialov_i_oborudovaniya_dlya_nuzhd_sooruzheniya_ASMM_YAkutiya.pdf#page=14"
+    },
+    {
+      "parameter": "Оборот и суточная мощность",
+      "value": "10 суток; 300.0 т/сут",
+      "kind": "Расчёт из допущений",
+      "basis": "Выделенные суда × 600 / оборот. Оборот включает путь назад и обработку, не измерен. При маловодье М3 уменьшает эту мощность по допустимой загрузке.",
+      "source": ""
+    },
+    {
+      "parameter": "Длительность плеча",
+      "value": "6 суток",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "Проверять отдельно; оборот 8–14 суток — упрощённая оценка средней мощности, не детальный график флота.",
+      "source": ""
+    },
+    {
+      "parameter": "Глубина и допуск",
+      "value": "2.00 м; Нормальные условия",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "2,0 м / 1,4 м / закрытие — стресс-проверки. Порожняя осадка 0,8 м; запас 0,2 м — допущения, не нормы. confirmed=true только внутри учебного календаря.",
+      "source": ""
+    },
+    {
+      "parameter": "Перевозка и перегрузка",
+      "value": "7500 + 1000 руб./т",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "Ставки для указанных плеч, разгрузка отдельно. Условные полные рубли без отдельного расчёта НДС; не коммерческое предложение и не историческая цена. Коэффициент чувствительности 1.0",
+      "source": ""
+    },
+    {
+      "parameter": "Склад / простой / изменение",
+      "value": "2 / 5 руб./(т·сут); 300 руб./т изменения",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "Склад 20 000 т, обработка 1 000 т/сут в каждом пункте; не сведения о реальных терминалах.",
+      "source": ""
+    },
+    {
+      "parameter": "Даты и исходный план",
+      "value": "2015-07-17 → 2015-08-14",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "Вся партия уже на складе в дату решения; со следующего дня сразу подаётся на отправку. Нет искусственной задержки ради экономии. Конец окна привязан к дате отчёта, но не является договорным сроком.",
+      "source": ""
+    },
+    {
+      "parameter": "Точка отправления",
+      "value": "Белая Гора",
+      "kind": "СИНТЕТИЧЕСКОЕ",
+      "basis": "Яна: вся партия условно сосредоточена в Усть-Куйге, доли двух реальных нефтебаз не раскрыты. Индигирка: Белая Гора принята как база для Хонуу, источник этого не доказывает.",
+      "source": ""
+    },
+    {
+      "parameter": "Запасы и потребление",
+      "value": "0; отдельная проверка поставок",
+      "kind": "Граница модели",
+      "basis": "Начальный запас, расход и страховой запас условно нулевые. Модель проверяет доставку тонн к сроку, не доказывает достаточность топлива для населения.",
+      "source": ""
+    },
+    {
+      "parameter": "Обходной путь",
+      "value": "Не задан",
+      "kind": "Граница модели",
+      "basis": "Подтверждённой альтернативы и её мощности нет; авиация для наливного топлива не придумана. При закрытии модель обязана показать недопоставку.",
+      "source": ""
+    }
+  ],
+  "conditions_changed": "Смешанная реконструкция: Нормальные условия. Фактические итоги из публикации не подменяют исходный план и не подаются в оптимизатор как будущие знания.",
+  "description": "Реальные агрегированные объёмы; сценарные даты, пункты отправления и условия. Факт и оба модельных плана — три разных объекта. Выигрыш модели не равен доказанной экономии 2015 года."
+}

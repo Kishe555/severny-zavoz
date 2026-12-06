@@ -282,7 +282,14 @@ def render():
         use_demo=st.checkbox('Взять готовый сценарий',True,key='case_use_demo',help='Снимите, чтобы загрузить свой сценарий в JSON.')
         show_archive=st.checkbox('Показывать архив: Лена, 2023',False,key='case_show_archive')
         options=list(BUNDLED) if show_archive else list(FOCUS)
-        if st.session_state.get('case_bundled') not in options:st.session_state.pop('case_bundled',None)
+        previous=st.session_state.get('case_bundled')
+        if previous not in options:
+            st.session_state.pop('case_bundled',None)
+            if previous is not None:
+                # A retired real-data example must not leave its 2015 dates in the restored demo.
+                restored=load_scenario(BUNDLED[options[0]])
+                st.session_state['case_as_of']=pd.Timestamp(restored['as_of']).date()
+                st.session_state['case_horizon']=int(restored['horizon_days'])
         bundled=st.selectbox('Сценарий',options,key='case_bundled',disabled=not use_demo,on_change=_reset_dates)
         file=None
         if not use_demo:file=st.file_uploader('Файл сценария (JSON, до 2 МБ)',type=['json'],key=f'case_scenario_{seed}')
@@ -294,6 +301,13 @@ def render():
                 scenario=validate(json.loads(file.getvalue().decode('utf-8-sig')))
             else:scenario=load_scenario(BUNDLED[bundled])
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Не удалось прочитать сценарий: {exc}. Проверьте файл и загрузите его снова.');st.stop()
+        base_scenario=deepcopy(scenario)
+        from app.planner_input_state import consume_settings
+        consume_settings(st.session_state,base_scenario.get('id'))
+        override=st.session_state.get('planner_override')
+        if override and override['base']==base_scenario.get('id'):
+            scenario=deepcopy(override['scenario'])
+            st.info('Используются данные со вкладки «Ввод данных».')
         st.caption('Пункты: '+' · '.join(n['name'] for n in scenario['nodes']))
         ui.group('Дата и горизонт')
         st.session_state.setdefault('case_as_of',pd.Timestamp(scenario['as_of']).date())
@@ -305,14 +319,10 @@ def render():
         with st.expander('Заменить таблицы из CSV'):
             st.caption('Файл заменяет одну таблицу сценария. Кодировка UTF-8, столбцы — как в шаблоне.')
             for kind,label in [('orders','План поставок'),('inventory','Запасы и потребление'),('execution','Исполнение'),('calendar','Допуски, глубины и мощности')]:
-                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}')
+                obj=st.file_uploader(label,type=['csv'],key=f'case_csv_{kind}_{seed}_{st.session_state.get("case_csv_epoch",0)}')
                 if obj:uploads[kind]=obj.getvalue()
         try:scenario=merge_tables(scenario,uploads)
         except (ValueError,KeyError,TypeError) as exc:st.error(f'Не удалось загрузить CSV: {exc}');st.stop()
-        override=st.session_state.get('planner_override')
-        if override and override['base']==scenario.get('id'):
-            keep=scenario['as_of'],scenario['horizon_days'];scenario=dict(override['scenario']);scenario['as_of'],scenario['horizon_days']=keep
-            st.info('Используются данные со вкладки «Ввод данных».')
         has_rifts=any(r['id'] in sum(RV.RIFTS.values(),()) for r in scenario['routes'])
         ui.group('Условия')
         use_model=st.checkbox('Учитывать прогноз глубины перекатов',False,key='case_model_forecast',disabled=not has_rifts,
@@ -332,25 +342,36 @@ def render():
             st.caption('12/18 м/с — только допущения примера. Рабочие пределы берутся из документов техники.')
         st.caption('Потенциальный заказчик — АО «Энерготрансснаб», ежедневный пользователь — логист или диспетчер. '
                    'Профиль, закупки и пример снабжения вынесены в отдельные страницы. Пилот и оплата не подтверждены.')
-    ui.header('Северный завоз · '+scenario.get('title','сценарий оператора'),'Поставки, запасы и корректировка плана',
-              'Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.',
-              chips=[('демо-данные','warn')] if scenario['synthetic'] else [('данные оператора','info')])
-    passport=PC.identity(scenario)
-    with st.container(border=True):
-        st.markdown('**Выбранный план: '+passport['title']+'**')
-        st.caption(f"Решение на {day(scenario['as_of']):%d.%m.%Y} · период {passport['start']:%d.%m.%Y}–"
-                   f"{passport['end']:%d.%m.%Y} · заявок {len(passport['order_ids'])} · {W.t(passport['quantity_t'])}")
-        st.write(passport['basis'])
-        st.caption('Этот выбор слева относится к вкладкам «Яна», «Индигирка» и «Недельный план и объяснения». '
-                   'Во вкладках «Сценарии», «Ретроспектива» и «Перевозки организации» есть отдельные подписанные примеры.')
-    if scenario['synthetic']:
-        st.warning('Демонстрация: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
-                   'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
-    else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
+    real_view=st.session_state.get('planner_main_tab')=='Реальные поставки'
+    if real_view:
+        ui.header('Северный завоз · реальные поставки','Реальные поставки',
+                  'Документированные факты отделены от учебных сценариев. Параметры этой вкладки меняются в центре страницы; '
+                  'настройки слева относятся к учебному плану. Реальные объёмы дополнены явно указанными допущениями.',
+                  chips=[('факты + допущения','info')])
+    else:
+        ui.header('Северный завоз · '+scenario.get('title','сценарий оператора'),'Поставки, запасы и корректировка плана',
+                  'Оцените оставшийся план, сравните стоимость и снабжение получателей, сохраните решение для согласования.',
+                  chips=[('демо-данные','warn')] if scenario['synthetic'] else [('данные оператора','info')])
+        passport=PC.identity(scenario)
+        with st.container(border=True):
+            st.markdown('**Выбранный план: '+passport['title']+'**')
+            st.caption(f"Решение на {day(scenario['as_of']):%d.%m.%Y} · период {passport['start']:%d.%m.%Y}–"
+                       f"{passport['end']:%d.%m.%Y} · заявок {len(passport['order_ids'])} · {W.t(passport['quantity_t'])}")
+            st.write(passport['basis'])
+            st.caption('Этот выбор слева относится к вкладкам «Яна», «Индигирка» и «Недельный план и объяснения». '
+                       'Во вкладках «Реальные поставки», «Сценарии», «Ретроспектива» и «Перевозки организации» есть отдельные подписанные примеры.')
+        if scenario.get('data_mode')=='evidence_based_reconstruction':
+            st.warning('Смешанный пример: опубликованные объёмы сохранены, даты, стоимость и условия — явно указанные допущения. '
+                       'Это не утверждённый план и не доказанная историческая экономия.')
+        elif scenario['synthetic']:
+            st.warning('Демонстрация: заявки, запасы, тарифы, мощности и навигационные допуски синтетические. '
+                       'Реальные источники — «Справка» → «Отчёт по решению». Это не утверждённый план компании и не доказанная экономия.')
+        else:st.info('Расчёт по введённым данным оператора. Подтвердите применимость тарифов, мощностей и разрешений.')
     nodes={n['id']:n for n in scenario['nodes']};routes={r['id']:r for r in scenario['routes']}
     frame=meta=None;forecast_error=None
-    try:frame,meta=forecast_cached(scenario['as_of'])
-    except (ValueError,OSError,KeyError,RuntimeError) as exc:forecast_error=str(exc)
+    if not real_view:
+        try:frame,meta=forecast_cached(scenario['as_of'])
+        except (ValueError,OSError,KeyError,RuntimeError) as exc:forecast_error=str(exc)
     policy=None;weather=None;policy_error=None
     if use_policy:
         if not basis.strip():policy_error='Укажите основание политики предосторожности.'
@@ -358,9 +379,14 @@ def render():
         else:policy=conditions.caution_policy(frame,threshold)
     action=st.container()
     main=st.tabs(['Яна','Индигирка','Недельный план и объяснения','Сценарии','Ввод данных',
-                  'Ретроспектива','Перевозки организации','Справка'],
+                  'Реальные поставки','Ретроспектива','Перевозки организации','Справка'],
                  key='planner_main_tab',on_change='rerun')
-    with main[7]:
+    if main[5].open:
+        with main[5]:
+            from app.real_shipments_view import render as show_real_shipments
+            show_real_shipments()
+        return
+    with main[8]:
         st.subheader('Как читать расчёт')
         st.write('Сначала снабжение и сроки грузов 1-й категории, затем 2-й, затем довоз остатка и расходы. '
                  'Недовоз всегда показан отдельно; отсутствие отправок не считается экономией.')
@@ -430,8 +456,8 @@ def render():
         st.subheader('Исходные обязательства')
         st.dataframe(table(scenario['orders'],nodes,routes),hide_index=True)
         if policy_error:action.error(policy_error)
-        run=action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run',
-                          help='Пересчитывает исходный план и корректировку по текущим данным и условиям.')
+        run=False if real_view else action.button('Рассчитать риск и корректировку',type='primary',disabled=bool(policy_error),key='case_run',
+                                                  help='Пересчитывает исходный план и корректировку по текущим данным и условиям.')
         if run or (result is None and not policy_error):
             try:
                 with action, st.spinner('Считаем: сначала сроки грузов 1-й категории, затем стоимость…'):
@@ -442,6 +468,16 @@ def render():
                 action.error(str(exc));result=None
         current=bool(result) and st.session_state.get('case_result_context')==context and not policy_error
         if result and not current:action.info('Данные изменились, прежний результат скрыт. Нажмите «Рассчитать риск и корректировку».')
+        if main[4].open:
+            # Keep the actual calculation, but do not render every hidden scenario/chart while editing.
+            with main[4]:
+                PV.data_tab(scenario,base_scenario=base_scenario)
+            return
+        if main[2].open:
+            with main[2]:
+                PV.weekly_tab(scenario,result if current else None)
+                PV.versions_section()
+            return
         if current:
             a,b=result['baseline'],result['proposal']
             columns=st.columns(4)
@@ -582,12 +618,12 @@ def render():
     with tabs[4]:
         PV.experiments_tab()
     with tabs[5]:
-        PV.data_tab(scenario)
-    if main[5].open:
-        with main[5]:
-            from app.retrospective_view import render as show_retrospective
-            show_retrospective(embedded=True)
+        PV.data_tab(scenario,base_scenario=base_scenario)
     if main[6].open:
         with main[6]:
+            from app.retrospective_view import render as show_retrospective
+            show_retrospective(embedded=True)
+    if main[7].open:
+        with main[7]:
             from app.company_shipments import render as show_shipments
             show_shipments(embedded=True)

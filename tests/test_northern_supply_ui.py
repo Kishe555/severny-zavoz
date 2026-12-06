@@ -22,6 +22,7 @@ class NorthernSupplyUITests(unittest.TestCase):
         self.assertFalse(app.exception)
         options=app.selectbox(key='case_bundled').options
         self.assertEqual(options[0],'Яна и Индигирка: навигация 2026')
+        self.assertFalse(any('2015' in o for o in options))
         self.assertFalse(any('Лена' in o for o in options))
 
     def test_initial_demo_runs_real_model_and_outputs_comparison(self):

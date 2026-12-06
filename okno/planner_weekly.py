@@ -184,7 +184,8 @@ def verdict(s, cmp):
         return f"План выполнен. Расчётная экономия {rub(e['saved_rub'])} при одинаковых объёмах и сроках."
     return (f"В срок: {t(sum(o['on_time_t'] for o in b['orders']))} → {t(sum(o['on_time_t'] for o in p['orders']))}; "
             f"осталось доставить {t(p['remaining_t'])}. Расходы {rub(b['remaining_cost_rub'])} → {rub(p['remaining_cost_rub'])}. "
-            'Выполнение вариантов различается; разница расходов не называется экономией.')
+            + ('Оба варианта выполняют обязательства не полностью; экономия не заявляется.' if cmp.get('same_service') else
+             'Выполнение вариантов различается; разница расходов не называется экономией.'))
 
 
 def _legs(result, oid):

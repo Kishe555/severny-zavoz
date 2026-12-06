@@ -19,7 +19,9 @@ def identity(scenario, order_id=None):
     selected = orders(scenario, order_id)
     start = day(scenario['as_of']) + timedelta(days=1)
     end = day(scenario['as_of']) + timedelta(days=scenario['horizon_days'])
-    if not scenario['synthetic']:
+    if scenario.get('data_mode')=='evidence_based_reconstruction':
+        basis = 'Реальные накладные или агрегированные объёмы из опубликованного источника + явно указанные допущения. Корректировка — условная реконструкция, не подтверждённая историческая экономия.'
+    elif not scenario['synthetic']:
         basis = 'План по введённым данным оператора.'
     elif scenario.get('organization_id') == 'energotranssnab':
         basis = 'Модельный пример снабжения АО «Энерготрансснаб»; заявки и параметры не являются утверждённым планом компании.'
@@ -110,3 +112,26 @@ def map_scope(scenario, comparison, order_id=None):
         result[variant] = dict(r,movements=[m for m in r['movements'] if m['order_id']==order_id],
                               locked_movements=[m for m in r.get('locked_movements',[]) if m['order_id']==order_id])
     return view,result
+
+
+def route_legs(scenario, result, order_id):
+    """Display one order's moved tonnes per leg; do not treat transfers as deliveries."""
+    orders(scenario, order_id)
+    from . import plan_digest as D
+    names={n['id']:n['name'] for n in scenario['nodes']}
+    routes={r['id']:r for r in scenario['routes']}
+    by=defaultdict(list)
+    for m in result['movements']+result.get('locked_movements',[]):
+        if m['order_id']==order_id and m['quantity_t']>1e-6:
+            by[m['route_id']].append(m)
+    rows=[]
+    for rid,moves in by.items():
+        r=routes[rid]
+        departures=[m.get('departure') or m.get('departed_on') for m in moves]
+        arrivals=[m.get('arrival') or m.get('arrived_on') or m.get('expected_arrival_on') for m in moves]
+        rows.append({'Участок':names[r['origin']]+' → '+names[r['destination']], 'Транспорт':D.transport(r),
+                     'Объём на плече, т':sum(m['quantity_t'] for m in moves),
+                     'Первая отправка':min(d for d in departures if d),
+                     'Последнее прибытие':max((d for d in arrivals if d), default=None)})
+    return pd.DataFrame(sorted(rows,key=lambda row:row['Первая отправка']),
+                        columns=['Участок','Транспорт','Объём на плече, т','Первая отправка','Последнее прибытие'])

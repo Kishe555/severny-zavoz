@@ -1,0 +1,1701 @@
+{
+  "baseline": {
+    "policy": "baseline_reactive",
+    "synthetic": true,
+    "as_of": "2026-08-01",
+    "horizon_days": 21,
+    "costs": {
+      "transport": 1199999.996,
+      "transfer": 149999.9995,
+      "storage": 19800.000002,
+      "idle": 9900.000001,
+      "revision": 24999.999900000003,
+      "trip_fixed": 0.0
+    },
+    "remaining_cost_rub": 1404699.995403,
+    "sunk_cost_rub": 0.0,
+    "total_cost_rub": 1404699.995403,
+    "service": {
+      "critical_due_gap_t": 0.0,
+      "critical_shortage_ton_days": 0.0,
+      "remaining_due_priority_1_t": 0.0,
+      "other_due_gap_t": 249.9999995,
+      "other_shortage_ton_days": 0.0,
+      "remaining_due_priority_2_t": 199.9999995
+    },
+    "status": "optimal_with_unavoidable_shortfall",
+    "horizon_end": "2026-08-22",
+    "orders_outside_horizon": [],
+    "movements": [
+      {
+        "order_id": "OTHER",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-02",
+        "arrival": "2026-08-04",
+        "quantity_t": 50.0,
+        "cost_rub": 225000.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-03",
+        "arrival": "2026-08-05",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-04",
+        "arrival": "2026-08-06",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-05",
+        "arrival": "2026-08-07",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-06",
+        "arrival": "2026-08-08",
+        "quantity_t": 49.9999995,
+        "cost_rub": 229999.9977,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "OTHER",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-07",
+        "arrival": "2026-08-09",
+        "quantity_t": 49.9999995,
+        "cost_rub": 229999.9977,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [],
+    "orders": [
+      {
+        "order_id": "CRITICAL",
+        "cargo": "diesel",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 200.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 199.9999995,
+        "on_time_t": 199.9999995,
+        "due_gap_t": 4.999999987376214e-07,
+        "deadline_assessed": true,
+        "remaining_t": 4.999999987376214e-07,
+        "first_arrival": "2026-08-05",
+        "complete_on": "2026-08-08",
+        "due_on": "2026-08-08",
+        "priority": 1
+      },
+      {
+        "order_id": "OTHER",
+        "cargo": "build",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 300.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 100.0,
+        "on_time_t": 50.0000005,
+        "due_gap_t": 249.9999995,
+        "deadline_assessed": true,
+        "remaining_t": 200.0,
+        "first_arrival": "2026-08-04",
+        "complete_on": null,
+        "due_on": "2026-08-08",
+        "priority": 2
+      }
+    ],
+    "trips": [],
+    "formulation": "LP: делимые тонны, без фиксированной стоимости рейса",
+    "inventory": [
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-02",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-02",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-03",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-03",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-04",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-04",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-05",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-05",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-06",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-06",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-07",
+        "stock_t": 150.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-07",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-08",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-08",
+        "stock_t": 50.0000005,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-09",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-09",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-10",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-10",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-11",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-11",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-12",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-12",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-13",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-13",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-14",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-14",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-15",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-15",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-16",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-16",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-17",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-17",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-18",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-18",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-19",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-19",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-20",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-20",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-21",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-21",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-22",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-22",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "shared",
+        "date": "2026-08-02",
+        "arrival": "2026-08-04",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-03",
+        "arrival": "2026-08-05",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-04",
+        "arrival": "2026-08-06",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-05",
+        "arrival": "2026-08-07",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-06",
+        "arrival": "2026-08-08",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-07",
+        "arrival": "2026-08-09",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-08",
+        "arrival": "2026-08-10",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-09",
+        "arrival": "2026-08-11",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-10",
+        "arrival": "2026-08-12",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-11",
+        "arrival": "2026-08-13",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-12",
+        "arrival": "2026-08-14",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-13",
+        "arrival": "2026-08-15",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-14",
+        "arrival": "2026-08-16",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-15",
+        "arrival": "2026-08-17",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-16",
+        "arrival": "2026-08-18",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-17",
+        "arrival": "2026-08-19",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-18",
+        "arrival": "2026-08-20",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-19",
+        "arrival": "2026-08-21",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-20",
+        "arrival": "2026-08-22",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-21",
+        "arrival": "2026-08-23",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-22",
+        "arrival": "2026-08-24",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария; Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      }
+    ],
+    "delivered_t": 299.9999995,
+    "due_gap_t": 250.0,
+    "shortage_ton_days": 0.0,
+    "air_t": 0,
+    "remaining_t": 200.0000005,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "4f03fd4e61d2a4de552123472d37e83929d8607fa1f4c2c508a1bbd7bd05bda2"
+  },
+  "proposal": {
+    "policy": "optimized",
+    "synthetic": true,
+    "as_of": "2026-08-01",
+    "horizon_days": 21,
+    "costs": {
+      "transport": 1199999.996,
+      "transfer": 149999.9995,
+      "storage": 19800.000002,
+      "idle": 9900.000001,
+      "revision": 24999.999900000003,
+      "trip_fixed": 0.0
+    },
+    "remaining_cost_rub": 1404699.995403,
+    "sunk_cost_rub": 0.0,
+    "total_cost_rub": 1404699.995403,
+    "service": {
+      "critical_due_gap_t": 0.0,
+      "critical_shortage_ton_days": 0.0,
+      "remaining_due_priority_1_t": 0.0,
+      "other_due_gap_t": 249.9999995,
+      "other_shortage_ton_days": 0.0,
+      "remaining_due_priority_2_t": 199.9999995
+    },
+    "status": "optimal_with_unavoidable_shortfall",
+    "horizon_end": "2026-08-22",
+    "orders_outside_horizon": [],
+    "movements": [
+      {
+        "order_id": "OTHER",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-02",
+        "arrival": "2026-08-04",
+        "quantity_t": 50.0,
+        "cost_rub": 225000.0,
+        "locked": false,
+        "changed": false
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-03",
+        "arrival": "2026-08-05",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-04",
+        "arrival": "2026-08-06",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-05",
+        "arrival": "2026-08-07",
+        "quantity_t": 50.0,
+        "cost_rub": 230000.0,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "CRITICAL",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-06",
+        "arrival": "2026-08-08",
+        "quantity_t": 49.9999995,
+        "cost_rub": 229999.9977,
+        "locked": false,
+        "changed": true
+      },
+      {
+        "order_id": "OTHER",
+        "route_id": "shared",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "mode": "river",
+        "departure": "2026-08-07",
+        "arrival": "2026-08-09",
+        "quantity_t": 49.9999995,
+        "cost_rub": 229999.9977,
+        "locked": false,
+        "changed": true
+      }
+    ],
+    "locked_movements": [],
+    "orders": [
+      {
+        "order_id": "CRITICAL",
+        "cargo": "diesel",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 200.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 199.9999995,
+        "on_time_t": 199.9999995,
+        "due_gap_t": 4.999999987376214e-07,
+        "deadline_assessed": true,
+        "remaining_t": 4.999999987376214e-07,
+        "first_arrival": "2026-08-05",
+        "complete_on": "2026-08-08",
+        "due_on": "2026-08-08",
+        "priority": 1
+      },
+      {
+        "order_id": "OTHER",
+        "cargo": "build",
+        "origin": "nizhneyansk",
+        "destination": "ust_kuyga",
+        "quantity_t": 300.0,
+        "already_delivered_t": 0.0,
+        "delivered_t": 100.0,
+        "on_time_t": 50.0000005,
+        "due_gap_t": 249.9999995,
+        "deadline_assessed": true,
+        "remaining_t": 200.0,
+        "first_arrival": "2026-08-04",
+        "complete_on": null,
+        "due_on": "2026-08-08",
+        "priority": 2
+      }
+    ],
+    "trips": [],
+    "formulation": "LP: делимые тонны, без фиксированной стоимости рейса",
+    "inventory": [
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-02",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-02",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-03",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-03",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-04",
+        "stock_t": 0.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-04",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-05",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-05",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-06",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-06",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-07",
+        "stock_t": 150.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-07",
+        "stock_t": 50.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-08",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-08",
+        "stock_t": 50.0000005,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-09",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-09",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-10",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-10",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-11",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-11",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-12",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-12",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-13",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-13",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-14",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-14",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-15",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-15",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-16",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-16",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-17",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-17",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-18",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-18",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-19",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-19",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-20",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-20",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-21",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-21",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "diesel",
+        "date": "2026-08-22",
+        "stock_t": 199.9999995,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      },
+      {
+        "node": "ust_kuyga",
+        "cargo": "build",
+        "date": "2026-08-22",
+        "stock_t": 100.0,
+        "backlog_t": 0.0,
+        "safety_stock_t": 0.0,
+        "below_reserve": false
+      }
+    ],
+    "capacity": [
+      {
+        "route_id": "shared",
+        "date": "2026-08-02",
+        "arrival": "2026-08-04",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-03",
+        "arrival": "2026-08-05",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-04",
+        "arrival": "2026-08-06",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-05",
+        "arrival": "2026-08-07",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-06",
+        "arrival": "2026-08-08",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-07",
+        "arrival": "2026-08-09",
+        "duration_days": 2,
+        "capacity_t": 50.0,
+        "full_capacity_t": 50.0,
+        "reason": "Введённые условия соблюдены",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-08",
+        "arrival": "2026-08-10",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-09",
+        "arrival": "2026-08-11",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-10",
+        "arrival": "2026-08-12",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-11",
+        "arrival": "2026-08-13",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-12",
+        "arrival": "2026-08-14",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-13",
+        "arrival": "2026-08-15",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-14",
+        "arrival": "2026-08-16",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-15",
+        "arrival": "2026-08-17",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-16",
+        "arrival": "2026-08-18",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-17",
+        "arrival": "2026-08-19",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-18",
+        "arrival": "2026-08-20",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-19",
+        "arrival": "2026-08-21",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-20",
+        "arrival": "2026-08-22",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-21",
+        "arrival": "2026-08-23",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      },
+      {
+        "route_id": "shared",
+        "date": "2026-08-22",
+        "arrival": "2026-08-24",
+        "duration_days": 2,
+        "capacity_t": 0.0,
+        "full_capacity_t": 50.0,
+        "reason": "Закрытие участка по условиям сценария; Нет известного подтверждения на весь период плеча; Прибытие за горизонтом",
+        "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+        "known_on": "2026-08-01"
+      }
+    ],
+    "delivered_t": 299.9999995,
+    "due_gap_t": 250.0,
+    "shortage_ton_days": 0.0,
+    "air_t": 0,
+    "remaining_t": 200.0000005,
+    "mass_balance_error_t": 0.0,
+    "input_hash": "4f03fd4e61d2a4de552123472d37e83929d8607fa1f4c2c508a1bbd7bd05bda2"
+  },
+  "same_service": true,
+  "kept_original_plan": true,
+  "cost_tolerance_rub": 1.404699995403,
+  "evaluation": {
+    "baseline": {
+      "name": "Исходный план",
+      "orders": [
+        {
+          "order_id": "CRITICAL",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Топливо первой необходимости",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-08",
+          "due_in_horizon": true,
+          "required_t": 200.0,
+          "delivered_t": 199.9999995,
+          "counted_t": 199.9999995,
+          "missing_t": 4.999999987376214e-07
+        },
+        {
+          "order_id": "OTHER",
+          "priority": 2,
+          "cargo": "build",
+          "cargo_name": "Некритичные стройматериалы",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-08",
+          "due_in_horizon": true,
+          "required_t": 300.0,
+          "delivered_t": 99.9999995,
+          "counted_t": 50.0,
+          "missing_t": 250.0
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 200.0,
+          "covered_t": 199.9999995,
+          "missing_t": 4.999999987376214e-07,
+          "share": 0.9999999975,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 300.0,
+          "covered_t": 50.0,
+          "missing_t": 250.0,
+          "share": 0.16666666666666666,
+          "closed": false,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 1404699.9954030002,
+        "movement_rub": 1349999.9955000002,
+        "other_rub": 54699.999903,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "proposal": {
+      "name": "Корректировка",
+      "orders": [
+        {
+          "order_id": "CRITICAL",
+          "priority": 1,
+          "cargo": "diesel",
+          "cargo_name": "Топливо первой необходимости",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-08",
+          "due_in_horizon": true,
+          "required_t": 200.0,
+          "delivered_t": 199.9999995,
+          "counted_t": 199.9999995,
+          "missing_t": 4.999999987376214e-07
+        },
+        {
+          "order_id": "OTHER",
+          "priority": 2,
+          "cargo": "build",
+          "cargo_name": "Некритичные стройматериалы",
+          "destination": "ust_kuyga",
+          "destination_name": "Усть-Куйга",
+          "due_on": "2026-08-08",
+          "due_in_horizon": true,
+          "required_t": 300.0,
+          "delivered_t": 99.9999995,
+          "counted_t": 50.0,
+          "missing_t": 250.0
+        }
+      ],
+      "coverage": {
+        "1": {
+          "required_t": 200.0,
+          "covered_t": 199.9999995,
+          "missing_t": 4.999999987376214e-07,
+          "share": 0.9999999975,
+          "closed": true,
+          "due_outside_horizon_t": 0
+        },
+        "2": {
+          "required_t": 300.0,
+          "covered_t": 50.0,
+          "missing_t": 250.0,
+          "share": 0.16666666666666666,
+          "closed": false,
+          "due_outside_horizon_t": 0
+        }
+      },
+      "cost": {
+        "rub": 1404699.9954030002,
+        "movement_rub": 1349999.9955000002,
+        "other_rub": 54699.999903,
+        "missing_tariffs": [],
+        "notes": []
+      }
+    },
+    "chosen": "Исходный план",
+    "reason": "покрытие и стоимость одинаковые",
+    "saving_note": "потребность закрыта не полностью — разница расходов не экономия",
+    "service_complete": false,
+    "shortfalls": [
+      {
+        "order_id": "OTHER",
+        "priority": 2,
+        "cargo": "Некритичные стройматериалы",
+        "destination": "Усть-Куйга",
+        "due_on": "2026-08-08",
+        "required_t": 300.0,
+        "delivered_t": 50.0,
+        "missing_t": 250.0,
+        "reason": "Нижнеянск → Усть-Куйга: открыто 5 из 5 сут, мощность до 50 т/сут — не хватило мощности, места на складе или груза на подходе"
+      }
+    ]
+  },
+  "savings_eligible": false,
+  "conditions": {
+    "engine_sha256": "75e01816e07bd887b692314749f0fb3b72eca4aa6c44e74717fd8e1d4c9b81e5",
+    "level_policy": null,
+    "weather_enabled": false,
+    "weather_capacity": [],
+    "provenance": {}
+  },
+  "calculation_hash": "34cf8490361b32bcfff994e9fe61a707a0b64db3dfe8e14bceec3869a95201f7",
+  "cost_difference_rub": 0.0,
+  "savings_rub": null,
+  "savings_percent": null,
+  "changes": [
+    {
+      "order_id": "CRITICAL",
+      "changed": true,
+      "reason": "Нижнеянск → Усть-Куйга: Нужна разбивка партии по суточной мощности; Введённые условия соблюдены; мощность 50 т",
+      "requires_approval": true
+    },
+    {
+      "order_id": "OTHER",
+      "changed": true,
+      "reason": "Нижнеянск → Усть-Куйга: Нужна разбивка партии по суточной мощности; Введённые условия соблюдены; мощность 50 т",
+      "requires_approval": true
+    }
+  ],
+  "notice": "Синтетический сценарий, не фактическая экономия"
+}

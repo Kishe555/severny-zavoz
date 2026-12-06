@@ -1,0 +1,72 @@
+{
+  "engine_sha256": "75e01816e07bd887b692314749f0fb3b72eca4aa6c44e74717fd8e1d4c9b81e5",
+  "disclaimer": "Реальные объёмы + синтетические условия; не доказанная историческая экономия.",
+  "results": [
+    {
+      "case": "yana_2015",
+      "condition": "normal",
+      "required_t": 12250,
+      "delivered_t": 12249.9999995,
+      "remaining_t": 4.999999418942025e-07,
+      "cost_rub": 99806349.99562101,
+      "savings_eligible": true,
+      "savings_rub": 0.0,
+      "calculation_hash": "3daae7c0ed1e80debdde6a015a1aba5879e81c04ead487a691dd9ab1cb7e92cd"
+    },
+    {
+      "case": "yana_2015",
+      "condition": "low_water",
+      "required_t": 12250,
+      "delivered_t": 7071.999999499999,
+      "remaining_t": 5178.000000500001,
+      "cost_rub": 59601915.99562098,
+      "savings_eligible": false,
+      "savings_rub": null,
+      "calculation_hash": "fc4da9a8a428367e54efa0c9871a66c7be9b6ee991f5887c08ec7e87b65f31b9"
+    },
+    {
+      "case": "yana_2015",
+      "condition": "closed",
+      "required_t": 12250,
+      "delivered_t": 0.0,
+      "remaining_t": 12250.0,
+      "cost_rub": 3601500.0,
+      "savings_eligible": false,
+      "savings_rub": null,
+      "calculation_hash": "5d2877a5fa8433e00986e4cd27d643fd6bb82ebad8403a4d90adccb16636bb83"
+    },
+    {
+      "case": "indigirka_2015",
+      "condition": "normal",
+      "required_t": 5100,
+      "delivered_t": 5099.9999995,
+      "remaining_t": 5.000001692678779e-07,
+      "cost_rub": 45575399.99562099,
+      "savings_eligible": true,
+      "savings_rub": 0.0,
+      "calculation_hash": "0c07559de9ea1c043f2d053f83af7ffaff410d7a525bcfb165190f7b1686366f"
+    },
+    {
+      "case": "indigirka_2015",
+      "condition": "low_water",
+      "required_t": 5100,
+      "delivered_t": 3519.9999995,
+      "remaining_t": 1580.0000005000002,
+      "cost_rub": 31779759.995621,
+      "savings_eligible": false,
+      "savings_rub": null,
+      "calculation_hash": "1b373c99b1e21af425ba483e5514a4c04bc2b375c015cd0c375b0def65ecb4e7"
+    },
+    {
+      "case": "indigirka_2015",
+      "condition": "closed",
+      "required_t": 5100,
+      "delivered_t": 0.0,
+      "remaining_t": 5100.0,
+      "cost_rub": 999600.0,
+      "savings_eligible": false,
+      "savings_rub": null,
+      "calculation_hash": "190a73718bcdea0ac01d524129afda97f7944768ee9c1da988fb2c68a3225958"
+    }
+  ]
+}

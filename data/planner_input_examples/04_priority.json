@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "id": "input_04_priority",
+  "title": "Общая мощность: сначала груз первой необходимости",
+  "synthetic": true,
+  "base_date": "2026-08-01",
+  "as_of": "2026-08-01",
+  "horizon_days": 21,
+  "description": "На срок доступно только 250 т. Проверка общего ограничения и приоритета 200 т топлива перед материалами. СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации. Стоимости в рублях, массы в тоннах; данные не являются рыночными средними.",
+  "nodes": [
+    {
+      "id": "nizhneyansk",
+      "name": "Нижнеянск",
+      "lat": 71.44,
+      "lon": 136.136,
+      "storage_capacity_t": 10000.0,
+      "handling_capacity_t_day": 1000.0,
+      "holding_rub_t_day": 2.0,
+      "idle_rub_t_day": 1.0,
+      "basis": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации; координаты округлены до центра посёлка"
+    },
+    {
+      "id": "ust_kuyga",
+      "name": "Усть-Куйга",
+      "lat": 70.002,
+      "lon": 135.549,
+      "storage_capacity_t": 10000.0,
+      "handling_capacity_t_day": 1000.0,
+      "holding_rub_t_day": 2.0,
+      "idle_rub_t_day": 1.0,
+      "basis": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации; координаты округлены до центра посёлка"
+    }
+  ],
+  "routes": [
+    {
+      "id": "shared",
+      "name": "Нижнеянск → Усть-Куйга",
+      "origin": "nizhneyansk",
+      "destination": "ust_kuyga",
+      "mode": "river",
+      "duration_days": 2,
+      "capacity_t_day": 50.0,
+      "transport_rub_t": 4000.0,
+      "transfer_rub_t": 500.0,
+      "handling_included": false,
+      "empty_draft_m": 0.6,
+      "loaded_draft_m": 1.4,
+      "under_keel_m": 0.2,
+      "allowed_cargo": [
+        "diesel",
+        "build"
+      ],
+      "basis": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    }
+  ],
+  "orders": [
+    {
+      "id": "CRITICAL",
+      "cargo": "diesel",
+      "cargo_name": "Топливо первой необходимости",
+      "origin": "nizhneyansk",
+      "destination": "ust_kuyga",
+      "quantity_t": 200.0,
+      "release_on": "2026-08-01",
+      "due_on": "2026-08-08",
+      "priority": 1,
+      "allowed_modes": [
+        "river"
+      ],
+      "planned_departure": "2026-08-02",
+      "planned_route": [
+        "shared"
+      ],
+      "change_rub_t": 100.0,
+      "basis": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+      "emergency_routes": []
+    },
+    {
+      "id": "OTHER",
+      "cargo": "build",
+      "cargo_name": "Некритичные стройматериалы",
+      "origin": "nizhneyansk",
+      "destination": "ust_kuyga",
+      "quantity_t": 300.0,
+      "release_on": "2026-08-01",
+      "due_on": "2026-08-08",
+      "priority": 2,
+      "allowed_modes": [
+        "river"
+      ],
+      "planned_departure": "2026-08-02",
+      "planned_route": [
+        "shared"
+      ],
+      "change_rub_t": 100.0,
+      "basis": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации",
+      "emergency_routes": []
+    }
+  ],
+  "inventory": [
+    {
+      "node": "ust_kuyga",
+      "cargo": "diesel",
+      "initial_t": 0.0,
+      "safety_stock_t": 0.0,
+      "priority": 1,
+      "daily_consumption_t": 0.0
+    },
+    {
+      "node": "ust_kuyga",
+      "cargo": "build",
+      "initial_t": 0.0,
+      "safety_stock_t": 0.0,
+      "priority": 2,
+      "daily_consumption_t": 0.0
+    }
+  ],
+  "execution": [],
+  "calendar": [
+    {
+      "route_id": "shared",
+      "date": "2026-08-02",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-03",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-04",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-05",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-06",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-07",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-08",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": false,
+      "capacity_t": 50.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-09",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-10",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-11",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-12",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-13",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-14",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-15",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-16",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-17",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-18",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-19",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-20",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-21",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    },
+    {
+      "route_id": "shared",
+      "date": "2026-08-22",
+      "published_on": "2026-08-01",
+      "kind": "synthetic",
+      "confirmed": true,
+      "closed": true,
+      "capacity_t": 0.0,
+      "depth_m": 3.5,
+      "delay_days": 0,
+      "source": "СИНТЕТИЧЕСКОЕ испытание ввода данных; не рейс или тариф организации"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S03",
+      "title": "Администрация Ленского бассейна: итоги арктической навигации 2026, закрытие обстановки на Яне и Индигирке (19.10.2026)",
+      "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/",
+      "kind": "event"
+    },
+    {
+      "id": "S04",
+      "title": "ЯСИА: итоги навигации 2026, авиадоставка 11 т продуктов в Усть-Куйгу 13 и 15 октября (24.10.2026)",
+      "url": "https://ysia.ru/v-yakutii-podveli-itogi-navigatsii-2026-goda-i-opredelili-zadachi-po-zimnemu-zavozu-gruzov/",
+      "kind": "event"
+    },
+    {
+      "id": "S06",
+      "title": "ЯСИА: суда «Сибирский» и «Ленанефть», осадка 2,2 м порожнём и до 2,9 м в грузу (19.10.2026)",
+      "url": "https://ysia.ru/s-nachala-navigatsii-2026-dlya-nuzhd-yakutii-otgruzheno-bolee-964-tysyach-tonn-gruzov/",
+      "kind": "fleet"
+    },
+    {
+      "id": "S07",
+      "title": "PortNews: последствия шторма, повреждение обстановки и замытие прорезей (10.09.2026)",
+      "url": "https://portnews.ru/news/396783/",
+      "kind": "signal"
+    },
+    {
+      "id": "S08",
+      "title": "PortNews: прогноз неблагоприятной погоды и снижения воды на ближайшую неделю (20.09.2026)",
+      "url": "https://portnews.ru/news/397223/",
+      "kind": "signal"
+    },
+    {
+      "id": "S09",
+      "title": "PortNews: календарь закрытия отдельных участков (22.09.2026)",
+      "url": "https://portnews.ru/news/397328/",
+      "kind": "signal"
+    },
+    {
+      "id": "S11",
+      "title": "«Полярные авиалинии»: грузовой тариф Якутск → Усть-Куйга 280 руб./кг с 24.09.2026",
+      "url": "https://polar-aero.ru/passazhiru/aviabilety/tarify/",
+      "kind": "tariff"
+    },
+    {
+      "id": "LORP",
+      "title": "ПАО «ЛОРП»: ранний ледостав и шуга 8 баллов у Нижнеянска с 5 октября 2026",
+      "url": "https://lorp.ru/about/news/lorp-zavez-v-arktiku-svyshe-350-tysyach-tonn-gruza/",
+      "kind": "event"
+    },
+    {
+      "id": "T-PAL-2023",
+      "title": "«Полярные авиалинии»: продукты Якутск → Белая Гора 198 руб./кг (тариф 2023)",
+      "url": "https://polar-aero.ru/upload/iblock/aa4/1usqxkqbfj78dmsz7v88h6qunfb1za21.pdf",
+      "kind": "tariff"
+    },
+    {
+      "id": "T-PAL-2026",
+      "title": "«Полярные авиалинии»: авиадоставка в арктические улусы 210–390 руб./кг (2026)",
+      "url": "https://polar-aero.ru/uslugi/osnovnye/gruzoperevozki/",
+      "kind": "tariff"
+    },
+    {
+      "id": "P-PORT",
+      "title": "Регулируемый тариф хранения грузов и угля в речных портах РС(Я): 522 руб./т·мес = 17,4 руб./т·сут (2024)",
+      "url": "https://docs.cntd.ru/document/815008591",
+      "kind": "price"
+    },
+    {
+      "id": "P-YKT",
+      "title": "Хранение на площадках Якутского речного порта: 28,1 руб./т·сут (2025)",
+      "url": "https://starway-ykt.ru/wp-content/uploads/2020/12/Prikaz-ob-ustanovlenii-tarifov-1.pdf",
+      "kind": "price"
+    },
+    {
+      "id": "P-SNGS",
+      "title": "АО «Саханефтегазсбыт»: приём-отпуск нефтепродуктов на нефтебазе от 1 625 руб./т (2024)",
+      "url": "https://aosngs.ru/",
+      "kind": "price"
+    }
+  ],
+  "price_sources": []
+}

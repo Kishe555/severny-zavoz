@@ -28,6 +28,11 @@ INK = ui.INK
 # ------------------------------------------------------------------ вкладка реки
 def river_tab(scenario, result, river):
     as_of = day(scenario['as_of'])
+    if scenario.get('parameter_provenance'):
+        from okno.real_shipments import provenance_table
+        st.warning('Реальные объёмы + сценарные условия. Это условная проверка, а не утверждённый план или разрешение на проход.')
+        with st.expander('Параметры смешанного примера: что реально, а что принято условно'):
+            st.dataframe(provenance_table(scenario), hide_index=True, width='stretch')
     st.subheader(f'{river}: условия на {as_of:%d.%m.%Y} и прогноз')
     relevant = RV.river_orders(scenario, river)
     st.info(f"Выбран план «{scenario.get('title', 'План оператора')}». Здесь показаны условия {river} и "
@@ -50,6 +55,8 @@ def river_tab(scenario, result, river):
         st.markdown('**Погодные ограничения**')
         st.dataframe(wl, hide_index=True, width='stretch') if len(wl) else st.caption('В условиях сценария погодных ограничений нет.')
     try:
+        if scenario.get('data_mode') == 'evidence_based_reconstruction':
+            raise ValueError('Этот расчёт использует явно заданный сценарный календарь; прогноз другого сезона не подставляется.')
         d = RV.daily(river, as_of)
         win = RV.navigation_window(river, as_of)
     except (ValueError, KeyError, OSError) as exc:
@@ -280,6 +287,36 @@ def _maps(s, c, key):
         components.html(PM.html(s, c['proposal'], 'proposal', c['baseline']), height=430, scrolling=False)
 
 
+
+def _delivery_maps(s, c, prefix, order_id=None):
+    """One visible route card per order; maps retain intent even with no departures."""
+    from app import lena_case_map as shipment_map
+    names={n['id']:n['name'] for n in s['nodes']}
+    selected=PC.orders(s, order_id)
+    results={o['order_id']:o for o in c['proposal']['orders']}
+    st.caption('У каждой заявки своя карта. Пунктир — исходное задание, цветная линия — результат корректировки. '
+               'Неделю можно переключить прямо на карте; нажмите на участок, чтобы увидеть тонны и даты.')
+    for i,o in enumerate(selected):
+        oid=o['id'];p=results[oid]
+        label=f"{o.get('cargo_name',o['cargo'])} · {names[o['origin']]} → {names[o['destination']]} · {W.t(o['quantity_t'])}"
+        with st.expander(label, expanded=i==0):
+            st.markdown('**Поставка '+oid+' · выбранный путь и способ перевозки**')
+            st.write('**Исходный путь:** '+D.chain(s,c['baseline'],oid))
+            if D.used_routes(c['proposal'],oid):
+                st.write('**Выбранный путь:** '+D.chain(s,c['proposal'],oid))
+            else:
+                st.warning('Отправок нет. На карте показан исходный путь, но он не является выбранной выполнимой перевозкой.')
+            st.caption(f"Доставлено получателю: {W.t(p['delivered_t'])} из {W.t(o['quantity_t'])}; "
+                       f"осталось: {W.t(p['remaining_t'])}. Срок: {day(o['due_on']):%d.%m.%Y}.")
+            components.html(shipment_map.html(s,c['baseline'],c['proposal'],order_id=oid), height=490, scrolling=False)
+            if s.get('data_mode')=='evidence_based_reconstruction':
+                st.caption('Схема связи, не фарватер. Точка отправления и условия этого смешанного примера — '
+                           'допущения; карта не подтверждает фактический рейс или разрешение на проход.')
+            with st.expander('По этапам: транспорт, отправки, прибытия и объём'):
+                st.dataframe(PC.route_legs(s,c['proposal'],oid), hide_index=True, width='stretch')
+                st.caption('На карте и в этапах показаны тонны на каждом плече. Перегрузки не увеличивают доставленный объём.')
+
+
 def _tons_chart(s, c):
     labels = [D.label(s, o) for o in s['orders']]
     b = {x['order_id']: x['on_time_t'] for x in c['baseline']['orders']}
@@ -339,9 +376,13 @@ def _timeline(s, c):
     return fig
 
 
-def plan_overview(s, c, prefix, title=None, order_id=None):
+def plan_overview(s, c, prefix, title=None, order_id=None, per_delivery_maps=False):
     """Наглядный разбор одного сравнения: итог, условия, карта, что поменяли, графики. Подробности — в файле."""
     plan_passport(s, order_id)
+    if s.get('parameter_provenance'):
+        from okno.real_shipments import provenance_table
+        with st.expander('Реальные данные, аналоги и синтетические допущения'):
+            st.dataframe(provenance_table(s), hide_index=True, width='stretch')
     view_s, view_c = PC.map_scope(s,c,order_id)
     h = D.headline(s,c) if order_id is None else PC.order_metrics(s,c,order_id)
     st.markdown('##### 2. Итог корректировки')
@@ -370,7 +411,10 @@ def plan_overview(s, c, prefix, title=None, order_id=None):
         st.markdown('##### Что случилось')
         st.dataframe(cond, hide_index=True, width='stretch')
     st.markdown('##### 4. Как изменились путь и загрузка')
-    _maps(view_s, view_c, prefix)
+    if per_delivery_maps:
+        _delivery_maps(s, c, prefix, order_id)
+    else:
+        _maps(view_s, view_c, prefix)
     st.markdown('##### Что поменяли по каждой заявке')
     changes = D.order_changes(s, c)
     if order_id is not None:
@@ -427,7 +471,7 @@ def plan_overview(s, c, prefix, title=None, order_id=None):
                            D.report_md(s, c, title), f"{s.get('id', 'plan')}_razbor.md", 'text/markdown', key=f'{prefix}_md')
 
 
-def weekly_tab(scenario, result, prefix='main'):
+def weekly_tab(scenario, result, prefix='main', per_delivery_maps=False):
     if not result:
         plan_passport(scenario)
         st.info('Рассчитайте план кнопкой «Рассчитать риск и корректировку» над вкладками.')
@@ -441,7 +485,7 @@ def weekly_tab(scenario, result, prefix='main'):
         st.session_state.pop(key,None)
     oid=st.selectbox('Что разбираем', [None,*ids],key=key,
                      format_func=lambda value:'Весь план: все заявки выбранного сценария' if value is None else labels[value])
-    plan_overview(scenario,result,prefix,order_id=oid)
+    plan_overview(scenario,result,prefix,order_id=oid,per_delivery_maps=per_delivery_maps)
 
 
 def weekly_section(scenario, result, prefix, order_id=None):
@@ -581,31 +625,45 @@ def experiments_tab():
 
 
 # ------------------------------------------------------------------ ввод данных
-def data_tab(scenario):
-    st.subheader('Ввод данных')
-    st.caption('Скачайте шаблон XLSX, заполните его и загрузите. Можно загрузить один лист в CSV или поправить таблицы прямо здесь. '
-               'Единица указана в заголовке столбца. Перевозку задайте в руб./т или в руб./т·км с расстоянием — одним способом. '
-               'Если значение неизвестно, впишите допущение и отметьте это в столбце «Основание».')
+def data_tab(scenario, base_scenario=None):
+    from app.planner_input_state import apply_plan, reset_plan
+    base_scenario=base_scenario or scenario
+    seed=st.session_state.get('planner_editor_seed',0)
+    st.subheader('Ввод данных: шаблоны, загрузка, редактирование')
+    notice=st.session_state.pop('planner_input_notice',None)
+    if notice:st.success(notice)
+    st.info('Лист «План» задаёт название, дату исходных запасов, дату решения и горизонт. Остатки в листе «Получатели» относятся к начальной дате, не к сегодняшнему дню. XLSX заменяет загруженные листы, CSV — один выбранный лист; остальные данные сохраняются.')
+    st.caption('Заполните шаблон XLSX (все листы) или CSV по одному листу, либо отредактируйте таблицы ниже. '
+               'У каждой стоимости — единица в заголовке. Перевозку задайте в руб./т или в руб./т·км с расстоянием, '
+               'но не обоими способами. Неизвестное можно задать вручную или синтетически — с пометкой в «Основании».')
+    with st.expander('Готовые примеры для проверки ввода'):
+        from okno.input_examples import CASES, example
+        key=st.selectbox('Пример входного плана',list(CASES),format_func=CASES.get,key='input_example')
+        st.caption('Все параметры учебные. Скачайте XLSX и загрузите его ниже; лист «План» перенесёт даты и горизонт.')
+        st.download_button('Скачать пример XLSX',PIO.template_xlsx(example(key)),key+'.xlsx',key='input_example_download',on_click='ignore')
     c1, c2 = st.columns(2)
-    c1.download_button('Скачать пустой шаблон XLSX', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty')
-    c2.download_button('Скачать текущие данные в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current')
-    up = st.file_uploader('Файл с данными: XLSX или CSV', type=['xlsx', 'csv'], key='planner_upload')
-    sheet = st.selectbox('Какой лист заменяет CSV', list(PIO.SHEETS), key='planner_csv_sheet')
-    tables = {}
+    c1.download_button('Шаблон XLSX (пустой)', PIO.template_xlsx(), 'planner_template.xlsx', key='tpl_empty',on_click='ignore')
+    c2.download_button('Текущий сценарий в XLSX', PIO.template_xlsx(scenario), 'planner_current.xlsx', key='tpl_current',on_click='ignore')
+    up = st.file_uploader('Загрузить XLSX или CSV', type=['xlsx', 'csv'], key=f'planner_upload_{seed}')
+    sheet = st.selectbox('Лист для CSV', list(PIO.SHEETS), index=list(PIO.SHEETS).index('Поставки'), key='planner_csv_sheet')
+    tables = {}; upload_error=False
     if up is not None:
         try:
             tables, unknown = PIO.read_upload(up.getvalue(), up.name, sheet)
             if unknown:
                 st.warning('Пропущены неизвестные листы: ' + ', '.join(unknown))
         except (ValueError, OSError) as exc:
-            st.error(str(exc))
+            st.error(str(exc));upload_error=True
+    source=up.getvalue()+sheet.encode() if up is not None else json.dumps(scenario,sort_keys=True,ensure_ascii=False).encode()
+    editor_context=hashlib.sha256(source).hexdigest()[:12]
+    st.caption('Замена файла или применение данных очищает неприменённые правки таблиц. После применения файл заново загружать не нужно.')
     frames = PIO.frames(scenario)
     edited = {}
     for name in PIO.SHEETS:
         base = tables.get(name, frames[name])
-        with st.expander(f'{name} ({len(base)} строк)', expanded=name == 'Поставки'):
-            edited[name] = st.data_editor(base, num_rows='dynamic', hide_index=True, width='stretch', key=f'edit_{name}')
-    if st.button('Проверить и применить', type='primary', key='planner_apply'):
+        with st.expander(f'{name} ({len(base)} строк)', expanded=name in ('План','Поставки')):
+            edited[name] = st.data_editor(base, num_rows='dynamic', hide_index=True, width='stretch', key=f'edit_{name}_{seed}_{editor_context}')
+    if st.button('Проверить и применить', type='primary', key='planner_apply',disabled=upload_error):
         s, errors, warnings = PIO.build_scenario(scenario, edited)
         for w in warnings:
             st.warning(w)
@@ -613,12 +671,9 @@ def data_tab(scenario):
             st.error(f'Найдено ошибок: {len(errors)}. План не пересчитан — исправьте строки и нажмите «Проверить и применить» снова:\n'
                      + '\n'.join(f'- {e}' for e in errors[:40]))
         else:
-            st.session_state['planner_override'] = dict(base=scenario.get('id'), scenario=s)
-            st.session_state.pop('case_result', None)
-            st.success('Данные приняты. Нажмите «Рассчитать риск и корректировку» над вкладками.')
+            apply_plan(st.session_state,base_scenario.get('id'),s)
             st.rerun()
     if st.session_state.get('planner_override'):
-        if st.button('Вернуть данные сценария', key='planner_reset'):
-            st.session_state.pop('planner_override', None)
-            st.session_state.pop('case_result', None)
+        if st.button('Вернуть исходные данные сценария', key='planner_reset'):
+            reset_plan(st.session_state,base_scenario)
             st.rerun()
