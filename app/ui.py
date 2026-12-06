@@ -202,7 +202,7 @@ SPLASH = f"""
   background:radial-gradient(120% 90% at 50% 0%, #ffffff 0%, {CANVAS} 60%, #e6edf0 100%);
   font-family:{FONT}; color:{INK};
   transition:opacity .55s ease, visibility 0s linear .55s;
-  animation:zv-splash-giveup .5s ease 40s forwards; }}
+  animation:zv-splash-giveup .5s ease 12s forwards; }}
 body:has(.zv-ready) .zv-splash {{ opacity:0; visibility:hidden; pointer-events:none; }}
 .zv-splash-card {{ display:flex; flex-direction:column; align-items:center; gap:18px; padding:24px;
   animation:zv-splash-in .6s cubic-bezier(.2,.7,.2,1) both; }}
