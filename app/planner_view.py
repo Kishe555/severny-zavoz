@@ -76,8 +76,6 @@ def river_tab(scenario, result, river):
         st.plotly_chart(_river_chart(river, d, scenario), width='stretch', key=f'river_chart_{river}')
         ui.caption(f"Пункт расхода: {d['point']}. {d['basis']}. Прогноз 1–21 сут; далее в условиях задачи — "
                    'сезонный сценарий (10-й процентиль расхода дня за 1997–2025), он подписан в источнике строки.')
-    from app.river_satellite_view import render as satellite_panel
-    satellite_panel(river, as_of)
     st.markdown('**Календарь условий по участкам**')
     if len(cond):
         st.plotly_chart(_calendar_chart(cond), width='stretch', key=f'river_cal_{river}')
@@ -86,8 +84,7 @@ def river_tab(scenario, result, river):
                    '. «Данных недостаточно» — нет подтверждения или глубины на весь путь по плечу, либо прибытие за горизонтом.')
     with st.expander('Гидропосты и точки данных'):
         st.dataframe(RV.gauges(river), hide_index=True, width='stretch')
-        ui.caption('Исторические посты не обозначаются действующими. Спутниковые снимки Яны и Индигирки показаны отдельным блоком выше; '
-                   'их даты и покрытие проверяются отдельно. Снимок не заменяет глубину и допуск ледовой переправы.')
+        ui.caption('Исторические посты не обозначаются действующими. Спутниковый снимок не заменяет глубину и допуск ледовой переправы.')
     with st.expander('Качество и свежесть данных'):
         st.dataframe(RV.freshness(river, as_of), hide_index=True, width='stretch')
     st.divider()
@@ -130,9 +127,14 @@ def _river_chart(river, d, scenario):
     if not ice['reached']:
         fig.add_vrect(x0=ice['q10'], x1=ice['q90'], fillcolor='rgba(27,94,122,.07)', line_width=0,
                       annotation_text='начало ледовых явлений 10–90 %', annotation_position='top left')
-    fig.update_layout(height=340, margin=dict(l=5, r=5, t=30, b=5), yaxis_title='м', xaxis_tickformat='%d.%m',
-                      legend=dict(orientation='h', y=-0.15), hovermode='x unified')
+    fig.update_layout(height=340, margin=dict(l=5, r=5, t=40, b=5), yaxis_title='м', xaxis_tickformat='%d.%m',
+                      legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, title=None), hovermode='x unified')
     return fig
+
+
+# Календарь: те же смыслы, что RV.STATUS, но мягче для глаза (зелёный/янтарный/красный без кислотности).
+CALENDAR_COLORS = {'доступен': '#8cc7a1', 'доступен с ограничениями': '#f2cf7a', 'закрыт': '#e58a7f',
+                   'данных недостаточно': '#d3d9de'}
 
 
 def _calendar_chart(cond):
@@ -146,13 +148,13 @@ def _calendar_chart(cond):
     scale = []
     n = len(order)
     for i, s in enumerate(order):
-        scale += [(i / n, RV.STATUS[s]), ((i + 1) / n, RV.STATUS[s])]
+        scale += [(i / n, CALENDAR_COLORS.get(s, RV.STATUS[s])), ((i + 1) / n, CALENDAR_COLORS.get(s, RV.STATUS[s]))]
     fig = go.Figure(go.Heatmap(z=z.values, x=[f'{day(c):%d.%m}' for c in pivot.columns], y=pivot.index, zmin=-0.5,
-                               zmax=n - 0.5, colorscale=scale, xgap=2, ygap=2, text=hover.values,
+                               zmax=n - 0.5, colorscale=scale, xgap=3, ygap=3, text=hover.values,
                                hovertemplate='%{y}<br>%{x}: %{text}<extra></extra>',
-                               colorbar=dict(tickvals=list(range(n)), ticktext=order, title='')))
+                               colorbar=dict(tickvals=list(range(n)), ticktext=order, title='', thickness=12, outlinewidth=0)))
     fig.update_layout(height=80 + 34 * len(pivot), margin=dict(l=5, r=5, t=10, b=5),
-                      xaxis=dict(type='category', tickangle=-60))
+                      xaxis=dict(type='category', tickangle=-60, showgrid=False), yaxis=dict(showgrid=False))
     return fig
 
 
@@ -328,9 +330,9 @@ def _tons_chart(s, c):
                 marker_color=PLAN_GREY, text=[f"{W.t(b[o['id']])} из {W.t(o['quantity_t'])}" for o in s['orders']], textposition='auto')
     fig.add_bar(y=labels, x=[100 * p[o['id']] / o['quantity_t'] for o in s['orders']], name='Корректировка', orientation='h',
                 marker_color=CORR_GREEN, text=[W.t(p[o['id']]) for o in s['orders']], textposition='auto')
-    fig.update_layout(barmode='group', height=90 + 62 * len(labels), margin=dict(l=5, r=5, t=30, b=5),
+    fig.update_layout(barmode='group', height=100 + 62 * len(labels), margin=dict(l=5, r=5, t=40, b=5),
                       xaxis=dict(range=[0, 104], dtick=25, ticksuffix=' %', title='доставлено к сроку, % заявки'),
-                      yaxis=dict(autorange='reversed'), legend=dict(orientation='h', y=1.08, x=0))
+                      yaxis=dict(autorange='reversed'), legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, title=None), bargap=.3)
     fig.update_traces(hovertemplate='%{y}: %{x:.0f} %%<extra>%{fullData.name}</extra>')
     return fig
 
@@ -344,8 +346,8 @@ def _cost_chart(s, c):
     for xi, v in zip(x, (c['baseline']['remaining_cost_rub'], c['proposal']['remaining_cost_rub'])):
         fig.add_annotation(x=xi, y=v / 1e6, text=f'<b>{v / 1e6:,.1f} млн ₽</b>'.replace(',', ' ').replace('.', ','),
                            showarrow=False, yanchor='bottom')
-    fig.update_layout(barmode='stack', height=320, margin=dict(l=5, r=5, t=30, b=5), yaxis_title='млн ₽',
-                      legend=dict(orientation='h', y=-0.12))
+    fig.update_layout(barmode='stack', height=340, margin=dict(l=5, r=5, t=50, b=5), yaxis_title='млн ₽',
+                      legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, title=None))
     return fig
 
 
@@ -372,8 +374,8 @@ def _timeline(s, c):
                     marker=dict(symbol='line-ns-open', size=20, color='#c0392b', line=dict(width=3, color='#c0392b')),
                     hoverinfo='skip')
     fig.add_vline(x=pd.Timestamp(s['as_of']).timestamp() * 1000, line=dict(color=ui.INK, width=1, dash='dot'))
-    fig.update_layout(height=90 + 30 * len(rows), margin=dict(l=5, r=5, t=10, b=5), xaxis_tickformat='%d.%m',
-                      yaxis_title=None, legend=dict(orientation='h', y=-0.1, title=None), bargap=.25)
+    fig.update_layout(height=110 + 30 * len(rows), margin=dict(l=5, r=5, t=40, b=5), xaxis_tickformat='%d.%m',
+                      yaxis_title=None, legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, title=None), bargap=.35)
     return fig
 
 
@@ -610,7 +612,7 @@ def experiments_tab():
     fig.add_bar(x=list(short.values()), y=[heads[n]['gap_prop'] for n in EXPERIMENTS], name='Корректировка', marker_color=CORR_GREEN,
                 text=[W.t(heads[n]['gap_prop']) for n in EXPERIMENTS], textposition='outside')
     fig.update_layout(barmode='group', height=300, margin=dict(l=5, r=5, t=40, b=5), yaxis_title='т',
-                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', y=-0.15, x=0),
+                      title=dict(text='Недовоз грузов к сроку', font=dict(size=14)), legend=dict(orientation='h', yanchor='top', y=-0.12, x=0, title=None),
                       xaxis=dict(tickangle=0))
     st.plotly_chart(fig, width='stretch', key='exp_overview')
     tabs = st.tabs([f'{i + 1}. {short[n]}' for i, n in enumerate(EXPERIMENTS)])

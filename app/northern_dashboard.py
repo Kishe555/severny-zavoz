@@ -63,7 +63,12 @@ def map_page():
                 f'@media (min-width:{MOBILE_MAX + 1}px){{[data-testid="stExpandSidebarButton"],'
                 f'[data-testid="stSidebarCollapsedControl"],section[data-testid="stSidebar"]{{display:none !important}}}}'
                 f'@media (max-width:{MOBILE_MAX}px){{.st-key-zv_map_nav{{display:flex}}'
-                f'.stIFrame iframe,iframe[title="st.iframe"]{{height:70vh !important}}}}</style>',
+                # Без белых полос: страница начинается сразу под шапкой, карта тянется до низа экрана.
+                f'.block-container{{padding-top:.9rem !important;padding-left:.4rem !important;padding-right:.4rem !important}}'
+                f'.st-key-zv_map_nav{{margin-left:3rem;position:relative;z-index:1000000}}'
+                f'[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{{gap:.4rem}}'
+                f'.st-key-zv_map_caption{{display:none}}'
+                f'.stIFrame iframe,iframe[title="st.iframe"]{{height:calc(100dvh - 3.9rem) !important}}}}</style>',
                 unsafe_allow_html=True)
     with st.container(key='zv_map_nav', horizontal=True):
         st.page_link(planner_entry, label='Планирование', icon=':material/local_shipping:')
@@ -82,8 +87,9 @@ def map_page():
         host = (st.context.headers.get('Host') or 'localhost').rsplit(':', 1)[0] or 'localhost'
         base = f'http://{host}:{MAP_PORT}'
     st.iframe(f'{base}/', height=880)
-    ui.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
-               f'прежняя карта погоды и навигации: {base}/conditions.html')
+    with st.container(key='zv_map_caption'):
+        ui.caption(f'Пути доставки, лёд и переправы, гидропосты. Открыть в отдельном окне: {base}/ · '
+                   f'прежняя карта погоды и навигации: {base}/conditions.html')
 
 
 ui.splash()
@@ -95,7 +101,5 @@ page = st.navigation([planner_entry,
                       st.Page(map_page, title='Карта путей доставки', icon=':material/map:', url_path='map'),
                       organization_entry],
                      position='top')
-from app.river_satellite_view import ensure_service
-ensure_service()  # one background collector even when a different top-level page is selected
 page.run()
 ui.splash_done()

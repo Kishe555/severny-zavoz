@@ -81,6 +81,7 @@ h1, h2, h3, h4, h5 {{ letter-spacing:-0.01em; text-wrap-style:balance; color:var
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{ color:var(--ink-2) !important; }}
 [data-testid="stPopover"] button[kind="tertiary"] {{ color:var(--fairway); font-size:13px; min-height:0; padding:0; }}
 [data-testid="stPopover"] button[kind="tertiary"]:hover {{ text-decoration:underline; }}
+.js-plotly-plot .modebar-container {{ display:none !important; }}
 [data-testid="stPopoverBody"] {{ max-width:min(520px, 92vw); font-size:14px; line-height:1.55; color:var(--ink); }}
 /* Цифры не прыгают при пересчёте */
 [data-testid="stMetricValue"], [data-testid="stDataFrame"], .zv-num {{ font-variant-numeric:tabular-nums; }}
